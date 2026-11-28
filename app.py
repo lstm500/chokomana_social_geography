@@ -2626,7 +2626,79 @@ def catalog():
                 assessment_method="automatic", correct_option_id=q["correct"]))
 
 
+REGION_TEST_MENU = "geography.regions.japan"
+REGION_TEST_VERSION = "geography-regions-1"
+REGION_TEST_KEYS = ("hokkaido", "tohoku", "kanto", "chubu", "kinki", "chugoku",
+                    "shikoku", "kyushu", "okinawa")
+
+
+def build_region_records(raw, profile, now=None):
+    attempt = UUID(raw["id"])
+    lo, hi = parse(raw["started"]), parse(raw["ended"])
+    questions, intervals = raw["questions"], raw["intervals"]
+    total = len(REGION_TEST_KEYS)
+    if (attempt.version != 4 or raw.get("content_version") != REGION_TEST_VERSION
+            or raw.get("status") != "completed" or not lo <= hi <= (now or datetime.now(timezone.utc)) + timedelta(minutes=5)
+            or not isinstance(questions, list) or len(questions) != total
+            or not isinstance(intervals, list) or len(intervals) > 500):
+        raise ValueError("invalid region test")
+    events = []
+
+    def add(when, kind, payload, question=None, occurrence=None, segment=None):
+        events.append((when, kind, payload, question, occurrence, segment))
+
+    add(lo, "session_started", dict(menu_id=REGION_TEST_MENU, category_id="japan_regions",
+        difficulty_id="regions", planned_question_count=total, mode="challenge",
+        settings_snapshot={"activity": "japan_regions", "question_count": total}))
+    previous, seen, correct = lo, set(), 0
+    for index, question in enumerate(questions, 1):
+        target, choice = question["target"], question["choice"]
+        shown, answered = parse(question["shown"]), parse(question["answered"])
+        if (target not in REGION_TEST_KEYS or target in seen or choice not in REGION_TEST_KEYS
+                or not previous <= shown <= answered <= hi):
+            raise ValueError("invalid region answer")
+        previous = answered
+        seen.add(target)
+        question_id = REGION_TEST_MENU + "." + target
+        occurrence = str(uuid5(attempt, question_id))
+        add(shown, "item_presented", dict(presentation_kind="first", parent_occurrence_id=None,
+            order=index, answer_exposed_before=False, choice_order=list(REGION_TEST_KEYS)), question_id, occurrence)
+        correct += int(target == choice)
+        add(answered, "response_submitted", dict(response_index=1, response_status="answered",
+            assessment_method="automatic", is_correct=target == choice, input_method="speech",
+            response_value={"choice_id": choice, "region_id": target, "skill": "region"},
+            support_before_response={"hint_count": 0, "explanation_seen": False, "answer_seen": False,
+                                     "worked_example_seen": False, "parent_help": False},
+            answer_latency_ms=int((answered - shown).total_seconds() * 1000)), question_id, occurrence)
+    previous = lo
+    for index, pair in enumerate(intervals):
+        a, b = map(parse, pair)
+        duration = round((b - a).total_seconds() * 1000)
+        if not previous <= a < b <= hi or duration > 180_000:
+            raise ValueError("invalid region interval")
+        previous = b
+        add(b, "time_interval_closed", dict(start_at=iso(a), end_at=iso(b), active_ms=duration,
+            timing_quality="complete", phase="other"), segment=str(uuid5(attempt, f"interval:{index}")))
+    add(hi, "session_ended", dict(status="completed", answered_count=total, first_correct_count=correct))
+    records = []
+    for sequence, (when, kind, payload, question, occurrence, segment) in enumerate(
+            sorted(events, key=lambda event: event[0]), 1):
+        event = dict(schema_version=1, source_app=SOURCE, profile_id=profile, attempt_id=str(attempt),
+            event_id=str(uuid5(attempt, f"event:{sequence}")), app_version="6.0.0",
+            content_version=REGION_TEST_VERSION, event_type=kind, occurred_at=iso(when), sequence=sequence,
+            question_id=question, occurrence_id=occurrence, segment_id=segment, payload=payload)
+        event["event_hash"] = hashlib.sha256(json.dumps(event, sort_keys=True, ensure_ascii=False,
+            separators=(",", ":")).encode()).hexdigest()
+        records.append(event)
+    medal = dict(source_app=SOURCE, profile_id=profile, attempt_id=str(attempt), category_key="japan_regions",
+        category_label="日本列島の種類", stamp_char="地", reading="ち", difficulty="regions",
+        correct_count=correct, total_count=total, grade=medal_grade(correct, total), finished_at=iso(hi))
+    return records, medal
+
+
 def build_records(raw, profile, assignment=None, now=None):
+    if raw.get("menu") == REGION_TEST_MENU:
+        return build_region_records(raw, profile, now)
     if raw.get("menu") in LEGACY_MENUS:
         return build_legacy_records(raw, profile, assignment, now)
     attempt = UUID(raw["id"])
@@ -2973,8 +3045,10 @@ body:has(#medal-dialog[open]){min-height:365px}
 .medal-stamp{box-sizing:border-box;display:grid;place-content:center;gap:0;width:106px;height:106px;margin:8px auto;border:5px double;border-radius:50%;line-height:1.12;box-shadow:inset 0 6px 13px #ffffffa1,0 6px 14px #10283022}
 .medal-stamp.gold{background:radial-gradient(circle at 28% 18%,#fff9cf,#f5d361 49%,#c38d1d);border-color:#bd8c26;color:#69470a}
 .medal-stamp.silver{background:radial-gradient(circle at 28% 18%,#fff,#d8e0e8 53%,#9aa8b8);border-color:#9aa9b8;color:#3d5266}
+.medal-stamp.bronze{background:radial-gradient(circle at 28% 18%,#fff3e2,#d99c6e 53%,#a4653d);border-color:#ad7044;color:#60391e}
+.medal-stamp.white{background:radial-gradient(circle at 28% 18%,#fff,#f8f9fb 53%,#d7dde2);border-color:#aebdc5;color:#4c5b6a}
 .medal-stamp b{font-size:37px}
-#medal-status,#result-sync{color:var(--muted);font-size:.85rem}
+#medal-status,#result-sync,#region-test-sync{color:var(--muted);font-size:.85rem}
 .feature-keys{display:flex;flex-wrap:wrap;gap:6px;padding:8px 0}
 .feature-keys button[aria-pressed=true]{background:#e5f2e9;border-color:var(--dark)}
 .fact,#quiz-feedback{background:#fffef5;border:1px solid var(--edge);padding:9px 13px;margin:4px 0 12px;border-radius:11px}
@@ -3049,12 +3123,13 @@ body:has(#medal-dialog[open]){min-height:365px}
             <p id="region-test-voice-status" role="status"></p>
           </div>
           <p id="region-test-feedback" role="status" hidden></p>
+          <button id="region-test-next" type="button" hidden>つぎの問題</button>
         </div>
       </div>
     </div>
     <h2 id="region-test-score" tabindex="-1" hidden></h2>
+    <p id="region-test-sync" role="status" hidden></p>
     <div class="region-test-actions">
-      <button id="region-test-next" type="button" hidden>つぎの問題</button>
       <button id="region-test-retry" type="button" hidden>もう一度</button>
       <button id="region-test-back" type="button" class="secondary">トップへ戻る</button>
     </div>
@@ -3254,7 +3329,7 @@ function sync() {
 }
 function selectOwner(next) {
   if (cache && next === owner) return;
-  if (attempt && cache) { stopTime(); persist(); }
+  if (cache) { stopTime(); persist(); }
   owner = next;
   cache = load(owner) || {queue:[], history:[], active:null};
   attempt = cache.active;
@@ -3365,15 +3440,20 @@ function beginRegionTest() {
     outlines.replaceChildren(...[...prefectures.values()].map(pref =>
       svgNode("path", {d:pref.path, "fill-rule":"evenodd", "data-prefecture":pref.id})));
   }
-  regionTest = {order:shuffled(areas), index:0, correct:0, answer:null};
+  regionTest = {id:uuid(), started:time(), questions:[], intervals:[],
+    order:shuffled(areas), index:0, correct:0, answer:null};
+  medalResult = null;
   $("region-test-question").hidden = false;
   $("region-test-score").hidden = true;
+  $("region-test-sync").hidden = true;
   $("region-test-retry").hidden = true;
   display("region-test");
   drawRegionTestQuestion();
 }
 function drawRegionTestQuestion() {
   const target = regionTest.order[regionTest.index];
+  regionTest.questions.push({target:target.key, shown:time()});
+  wake();
   const highlighted = new Set(target.ids);
   for (const path of $("region-test-outlines").children) {
     path.classList.toggle("region-target", highlighted.has(path.dataset.prefecture));
@@ -3401,6 +3481,9 @@ function answerRegionTest(key) {
   if (stage !== "region-test" || regionTest.answer !== null) return;
   const target = regionTest.order[regionTest.index].key;
   regionTest.answer = key;
+  Object.assign(regionTest.questions.at(-1), {choice:key, answered:time()});
+  if (regionTest.index + 1 === regionTest.order.length) stopTime();
+  else wake();
   const correct = key === target;
   if (correct) regionTest.correct++;
   for (const choice of $("region-test-choices").children) {
@@ -3433,6 +3516,19 @@ function nextRegionTestQuestion() {
   score.textContent = `${regionTest.order.length}問中 ${regionTest.correct}問 せいかい！`;
   score.hidden = false;
   score.focus({preventScroll:true});
+  const {id, started, questions, intervals, correct} = regionTest;
+  const grade = ["gold","silver","bronze"][questions.length-correct] || "white";
+  const record = {id, started, questions, intervals, ended:time(), status:"completed",
+    menu:args.region_test_menu, content_version:args.region_test_version};
+  cache.history.push(record);
+  if (profile) cache.queue.push(record);
+  medalResult = {id,grade,mode:profile ? "saving" : "local",regionTest:true};
+  $("medal-score").textContent = "日本列島の種類　" + score.textContent;
+  $("region-test-sync").hidden = false;
+  persist();
+  sync();
+  updateMedal();
+  $("medal-dialog").showModal();
   readCurrent();
 }
 function courseAreas(menu) {
@@ -3450,7 +3546,7 @@ function availableCourses() {
 }
 function completedPrefectures(regionalOnly) {
   return new Set(cache.history.filter(item => {
-    if (item.status !== "completed") return false;
+    if (item.status !== "completed" || !item.pref) return false;
     if (!regionalOnly) return true;
     const menu = menus.get(item.menu);
     return menu && menu.region !== "all" && menu.prefectures.includes(item.pref);
@@ -3568,7 +3664,10 @@ function areaForAttempt() {
     || areas.find(area=>area.ids.includes(attempt.pref));
 }
 function wake() {
-  if (stage !== "game" || !attempt || document.hidden) return;
+  const playingRegions = stage === "region-test" && regionTest &&
+    (regionTest.index < regionTest.order.length - 1 ||
+      (regionTest.index === regionTest.order.length - 1 && regionTest.answer === null));
+  if (document.hidden || (!(stage === "game" && attempt) && !playingRegions)) return;
   clearTimeout(idleTimer);
   const now = Date.now();
   if (activeSince !== undefined && now - lastActivity >= IDLE) stopTime();
@@ -3578,12 +3677,13 @@ function wake() {
 }
 function stopTime() {
   clearTimeout(idleTimer);
-  if (activeSince === undefined || !attempt) return;
+  const round = stage === "region-test" ? regionTest : attempt;
+  if (activeSince === undefined || !round) return;
   let cursor = activeSince;
   const end = Math.min(Date.now(), lastActivity + IDLE);
   while (cursor < end) {
     const next = Math.min(cursor + IDLE, end);
-    attempt.intervals.push([new Date(cursor).toISOString(),new Date(next).toISOString()]);
+    round.intervals.push([new Date(cursor).toISOString(),new Date(next).toISOString()]);
     cursor = next;
   }
   activeSince = undefined;
@@ -4196,19 +4296,20 @@ function readCurrent({announcePrefecture = false} = {}) {
 }
 function updateMedal() {
   if (!medalResult) return;
-  const {grade,mode} = medalResult, label = grade === "gold" ? "金" : "銀";
+  const {grade,mode,regionTest:regions} = medalResult;
+  const label = {gold:"金",silver:"銀",bronze:"銅",white:"白"}[grade];
   const pendingSave = mode==="saving";
   $("medal-stamp").className = "medal-stamp "+grade;
   $("medal-tier").textContent = label;
   $("medal-title").textContent = mode==="saved" ? `${label}メダルを ゲット！` :
-    mode==="local" ? `${label}メダル！` : "都道府県たんけん クリア！";
+    mode==="local" ? `${label}メダル！` : regions ? "日本列島の種類 クリア！" : "都道府県たんけん クリア！";
   const status = ({saved:"ちょこまなの「今日の成果」に保存しました。",saving:"メダルを ちょこまなに保存しています。",
     retry:"同期できませんでした。記録は端末に残っています。再同期できます。",
     relink:"ちょこまなから開き直すと、この記録を送れます。",
     invalid:"記録形式を確認できません。記録は端末に残っています。",
     local:"この端末の記録です。" })[mode];
   $("medal-status").textContent = status;
-  $("result-sync").textContent = status;
+  $(regions ? "region-test-sync" : "result-sync").textContent = status;
   $("medal-retry").hidden = mode !== "retry";
   $("medal-stamp").setAttribute("aria-label",label+"メダル");
   $("medal-dialog").setAttribute("aria-busy",String(pendingSave));
@@ -4663,6 +4764,7 @@ $("region-test-voice-confirm").onclick = confirmSpokenChoice;
 $("region-test-retry").onclick = beginRegionTest;
 $("region-test-next").onclick = nextRegionTestQuestion;
 $("region-test-back").onclick = () => {
+  stopTime();
   regionTest = null;
   showMenu();
   $("region-test-start").focus({preventScroll:true});
@@ -4975,6 +5077,7 @@ def main():
     check_graduation()
     message = component(graduated_units=state.get('_cm_graduation_units', []), map=MAP, discovery=DISCOVERY, menus=list(MENUS.values()),
         version=VERSION, previous_version=TWO_QUESTION_VERSION, previous_menus=list(TWO_QUESTION_MENUS.values()),
+        region_test_menu=REGION_TEST_MENU, region_test_version=REGION_TEST_VERSION,
         build=build, age=state.get("age"),
         configured=configured, profile=state.get("profile"),
         plan_launch=bool(state.get("launch")), assignment=state.get("assignment"), ack=state.get("ack"), catalog_status=state.get("catalog_status"),
