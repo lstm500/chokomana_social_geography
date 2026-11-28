@@ -2818,16 +2818,18 @@ button:disabled{cursor:default}
 #region-test-map .region-target{fill:#ffbb4c;stroke:#895013;stroke-width:1.2}
 #region-test-map .region-inset{fill:none;stroke:#668c8b;stroke-width:1.4;stroke-dasharray:5 4}
 #region-test-map text{fill:#365e54;font-size:20px}
-#region-test-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-#region-test-choices button{min-width:0;padding:4px 2px;white-space:nowrap}
-#region-test-choices button.region-correct{background:#dcefdf;border-color:#317951;color:#155238}
-#region-test-choices button.region-incorrect{background:#fce7df;border-color:#a9442e;color:#812f1e}
+#region-test-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0;padding:0;list-style:none}
+#region-test-choices li{display:grid;place-items:center;min-height:42px;min-width:0;padding:4px 2px;text-align:center;
+ background:var(--panel);border:1px solid var(--edge);border-radius:11px;font-weight:700;white-space:nowrap}
+#region-test-choices .region-correct{background:#dcefdf;border-color:#317951;color:#155238}
+#region-test-choices .region-incorrect{background:#fce7df;border-color:#a9442e;color:#812f1e}
+#region-test-voice p{margin:5px 0;color:var(--muted);font-size:.85rem}
 #region-test-feedback{margin:6px 0;font-weight:700}
 .region-test-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 @media(max-width:640px){
  .region-test-grid{grid-template-columns:1fr;gap:7px}
  #region-test-map{max-height:min(40dvh,280px)}
- #region-test-choices button{font-size:.85rem}
+ #region-test-choices li{font-size:.85rem}
 }
 .progress,.actions{display:flex;justify-content:space-between;gap:12px;align-items:center}
 .instruction{font-weight:750;margin:10px 0 6px}
@@ -2884,9 +2886,13 @@ footer{margin-top:13px;padding-top:8px;border-top:1px solid var(--edge);font-siz
 #phase-explore,#phase-quiz{margin-top:12px}
 #pref-name,#quiz-prompt{margin:0 0 5px;font-size:clamp(1.2rem,3vw,1.7rem)}
 #pref-capital,#quiz-name{margin:0 0 6px;color:var(--muted);font-weight:700}
-.voice-tools{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+.voice-tools{display:flex;flex-wrap:wrap;column-gap:14px;align-items:center;justify-content:flex-end}
 .voice-tools label{display:inline-flex;align-items:center;gap:7px;min-height:44px;color:var(--muted);font-size:.85rem;cursor:pointer}
-.voice-tools input{width:18px;height:18px;accent-color:var(--dark)}
+.voice-tools input{accent-color:var(--dark)}
+#voice-toggle{width:18px;height:18px}
+#voice-volume{width:clamp(82px,16vw,180px);height:28px;margin:0}
+#voice-volume-value{min-width:3.4em;text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:540px){.voice-tools{justify-content:flex-start}}
 .discovery-map{background:linear-gradient(#d0ecea,#e4f4f0);border:1px solid #94bcbb;border-radius:13px;overflow:hidden}
 #phase-explore{--explanation-accent:#8b4e23}
 #fact-map{display:block;width:100%;height:auto;max-height:428px}
@@ -2994,6 +3000,9 @@ body:has(#medal-dialog[open]){min-height:365px}
   <div><div class="subject">ちょこまな　しゃかい・ちり</div><h1>日本地図パズル</h1></div>
   <div class="voice-tools">
     <label><input type="checkbox" id="voice-toggle" checked><span id="voice-label">自動読み上げ</span></label>
+    <label for="voice-volume">音量 <input type="range" id="voice-volume" min="0" max="100" step="1" value="100">
+      <output id="voice-volume-value" for="voice-volume">100%</output>
+    </label>
   </div>
 </header>
 <div class="sync"><output id="connection">学習記録を準備中…</output><button id="retry" hidden>再接続・同期</button></div>
@@ -3028,7 +3037,12 @@ body:has(#medal-dialog[open]){min-height:365px}
           </svg>
         </div>
         <div>
-          <div id="region-test-choices" role="group" aria-label="地方の選択肢"></div>
+          <ul id="region-test-choices" role="list" aria-label="地方の選択肢"></ul>
+          <div id="region-test-voice">
+            <p id="region-test-format">選んだ地方の名前を言ってね。</p>
+            <button id="region-test-mic" type="button" aria-describedby="region-test-format region-test-voice-status">🎙 声で答える</button>
+            <p id="region-test-voice-status" role="status"></p>
+          </div>
           <p id="region-test-feedback" role="status" hidden></p>
         </div>
       </div>
@@ -3178,6 +3192,9 @@ let pending, hello = "waiting", attempt, stage = "menu", armed, drag, options;
 let zoomed = false, keyboard = -1, activeSince, lastActivity, idleTimer, paths = new Map(), prefectures, menus;
 let cache, medalResult, planLaunchHandled = false;
 let autoVoice = true;
+const savedVoiceVolume = load("voice-volume");
+let voiceVolume = Number.isInteger(savedVoiceVolume) && savedVoiceVolume >= 0 && savedVoiceVolume <= 100
+  ? savedVoiceVolume : 100;
 let quizListener, regionTest;
 const QuizRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
 
@@ -3313,7 +3330,7 @@ function init() {
 }
 function display(next) {
   if (stage !== next) {
-    if (next !== "game") stopQuizListening();
+    stopQuizListening();
     if (next === "menu") cancelSpeech();
     diagnostic("screen",{view:next});
   }
@@ -3355,17 +3372,15 @@ function drawRegionTestQuestion() {
   }
   // Every region can be selected each time. Use the same order as the course menu.
   $("region-test-choices").replaceChildren(...Object.entries(AREA_LABELS).map(([key,label]) => {
-    const button = document.createElement("button"), ruby = document.createElement("ruby"), reading = document.createElement("rt");
-    button.type = "button";
-    button.className = "secondary";
-    button.dataset.region = key;
-    button.setAttribute("aria-label", REGION_TEST_READINGS[key]);
+    const choice = document.createElement("li"), ruby = document.createElement("ruby"), reading = document.createElement("rt");
+    choice.dataset.region = key;
     reading.textContent = REGION_TEST_READINGS[key];
     ruby.append(label, reading);
-    button.append(ruby);
-    button.onclick = () => answerRegionTest(key);
-    return button;
+    choice.append(ruby);
+    return choice;
   }));
+  $("region-test-voice").hidden = false;
+  updateQuizMic(QuizRecognition ? "" : "このブラウザーでは音声認識を使えません。音声認識に対応したブラウザーで開いてね。");
   $("region-test-count").textContent = `${regionTest.index + 1} / ${regionTest.order.length}`;
   $("region-test-feedback").hidden = true;
   $("region-test-next").hidden = true;
@@ -3378,11 +3393,11 @@ function answerRegionTest(key) {
   regionTest.answer = key;
   const correct = key === target;
   if (correct) regionTest.correct++;
-  for (const button of $("region-test-choices").children) {
-    button.disabled = true;
-    if (button.dataset.region === target) button.classList.add("region-correct");
-    else if (button.dataset.region === key) button.classList.add("region-incorrect");
+  for (const choice of $("region-test-choices").children) {
+    if (choice.dataset.region === target) choice.classList.add("region-correct");
+    else if (choice.dataset.region === key) choice.classList.add("region-incorrect");
   }
+  $("region-test-voice").hidden = true;
   const feedback = $("region-test-feedback");
   feedback.textContent = `${correct ? "せいかい！" : "こたえは"} ${AREA_LABELS[target]}（${REGION_TEST_READINGS[target]}）`;
   feedback.hidden = false;
@@ -4093,7 +4108,7 @@ function cancelSpeech() {
   if (speechAvailable()) speechSynthesis.cancel();
 }
 function speakText(text, item = null) {
-  if (stage === "menu" || quizListener || !autoVoice || !speechAvailable() || !text || document.hidden) return;
+  if (stage === "menu" || quizListener || !autoVoice || !voiceVolume || !speechAvailable() || !text || document.hidden) return;
   const voices = speechSynthesis.getVoices();
   if (!voices.length) { waitingSpeech={text,item}; return; }
   const voice = japaneseVoice(voices);
@@ -4110,6 +4125,7 @@ function speakText(text, item = null) {
   const speech = new SpeechSynthesisUtterance(text);
   speech.voice = voice;
   speech.lang = voice.lang.replace("_","-"); speech.rate = .96;
+  speech.volume = voiceVolume / 100;
   speech.onerror = event => {
     if (!["canceled","interrupted"].includes(event.error)) diagnostic("speech",{outcome:"error",code:event.error});
   };
@@ -4129,6 +4145,9 @@ function updateVoiceControl() {
   const available = speechAvailable(), voices = available ? speechSynthesis.getVoices() : [];
   $("voice-toggle").disabled = !available;
   $("voice-toggle").checked = available && autoVoice;
+  $("voice-volume").disabled = !available;
+  $("voice-volume").value = String(voiceVolume);
+  $("voice-volume-value").textContent = `${voiceVolume}%`;
   $("voice-label").textContent = !available ? "読み上げ未対応" :
     voices.length && !japaneseVoice(voices) ? "日本語音声なし" : "自動読み上げ";
 }
@@ -4332,6 +4351,12 @@ function parseQuizSpeech(text, question, recorded, pref) {
   });
   return matches.length === 1 ? {key:matches[0]} : {reason:"choice"};
 }
+function parseRegionTestSpeech(text) {
+  const phrase = normalizeQuizSpeech(text).replace(/です$/u, "").replace(/(?:地方|ちほう)$/u, "");
+  const key = Object.keys(AREA_LABELS).find(id =>
+    phrase === normalizeQuizSpeech(AREA_LABELS[id]) || phrase === REGION_TEST_READINGS[id]);
+  return key === undefined ? {reason:"choice"} : {key};
+}
 function drawQuiz() {
   const question = quizQuestions()[attempt.questions.length-1], recorded = attempt.questions.at(-1);
   const answered = recorded.choice !== undefined;
@@ -4358,9 +4383,11 @@ function drawQuiz() {
   $("next").textContent = attempt.questions.length === menuForVersion(attempt.menu, attempt.content_version).planned_question_count ? "けっかを 見る" : "つぎの問題";
 }
 function updateQuizMic(message) {
-  $("quiz-voice-status").textContent = message;
-  $("quiz-mic").disabled = !QuizRecognition || !!quizListener && !quizListener.started;
-  $("quiz-mic").textContent = quizListener?.started ? "聞き取りを終える" :
+  const prefix = stage === "region-test" ? "region-test" : "quiz";
+  $(prefix+"-voice-status").textContent = message;
+  const mic = $(prefix+"-mic");
+  mic.disabled = !QuizRecognition || !!quizListener && !quizListener.started;
+  mic.textContent = quizListener?.started ? "聞き取りを終える" :
     quizListener ? "マイクを準備中…" : "🎙 声で答える";
 }
 function stopQuizListening(message = "") {
@@ -4372,16 +4399,27 @@ function stopQuizListening(message = "") {
   updateQuizMic(message);
 }
 function listenForQuizAnswer() {
-  if (stage!=="game" || attempt?.phase!=="quiz" || document.hidden || !QuizRecognition) return;
-  const recorded = attempt.questions.at(-1);
-  if (!recorded || recorded.choice!==undefined) return;
+  if (document.hidden || !QuizRecognition) return;
+  if (stage === "region-test") {
+    const test = regionTest, index = test.index;
+    if (test.answer !== null || index >= test.order.length) return;
+    listenForSpokenChoice(() => stage === "region-test" && regionTest === test && test.index === index,
+      parseRegionTestSpeech, answerRegionTest);
+  } else if (stage === "game" && attempt?.phase === "quiz") {
+    const recorded = attempt.questions.at(-1);
+    if (!recorded || recorded.choice !== undefined) return;
+    const question = quizQuestions()[attempt.questions.length-1], pref = info();
+    listenForSpokenChoice(() => stage === "game" && attempt?.questions.at(-1) === recorded,
+      text => parseQuizSpeech(text,question,recorded,pref), key => answer(key,recorded));
+  }
+}
+function listenForSpokenChoice(isCurrentQuestion, parse, accept) {
   if (quizListener) {
     if (quizListener.started) {
       try { quizListener.recognition.stop(); } catch {}
     }
     return;
   }
-  const question = quizQuestions()[attempt.questions.length-1], pref = info();
   cancelSpeech();
   wake();
   let recognition;
@@ -4393,7 +4431,7 @@ function listenForQuizAnswer() {
   recognition.maxAlternatives = 1;
   const listener = {recognition, started:false};
   quizListener = listener;
-  const current = () => quizListener===listener && stage==="game" && attempt?.questions.at(-1)===recorded;
+  const current = () => quizListener === listener && isCurrentQuestion();
   const retry = (message, code) => {
     if (!current()) return;
     diagnostic("speech_answer",{outcome:"retry",code});
@@ -4411,14 +4449,14 @@ function listenForQuizAnswer() {
     if (!current()) return;
     const result = event.results[event.resultIndex ?? 0];
     if (!result?.isFinal || !result[0]?.transcript) return;
-    const {key,reason} = parseQuizSpeech(result[0].transcript,question,recorded,pref);
+    const {key,reason} = parse(result[0].transcript);
     if (key===undefined) {
       retry("選択肢にある名前を、もう一度言ってね。",reason);
       return;
     }
     stopQuizListening();
     diagnostic("speech_answer",{outcome:"accepted"});
-    answer(key,recorded);
+    accept(key);
   };
   recognition.onerror = event => {
     const denied = ["not-allowed","service-not-allowed"].includes(event.error);
@@ -4555,6 +4593,7 @@ $("zoom").onclick = () => {
 };
 $("age").onchange = () => { cache.age = Number($("age").value); persist(); showMenu(); };
 $("region-test-start").onclick = beginRegionTest;
+$("region-test-mic").onclick = listenForQuizAnswer;
 $("region-test-retry").onclick = beginRegionTest;
 $("region-test-next").onclick = nextRegionTestQuestion;
 $("region-test-back").onclick = () => {
@@ -4582,6 +4621,12 @@ $("voice-toggle").onchange = () => {
   autoVoice = $("voice-toggle").checked;
   if (autoVoice) { stopQuizListening(); readCurrent(); } else cancelSpeech();
 };
+$("voice-volume").oninput = () => {
+  voiceVolume = Number($("voice-volume").value);
+  $("voice-volume-value").textContent = `${voiceVolume}%`;
+  if (voiceVolume === 0) cancelSpeech();
+};
+$("voice-volume").onchange = () => save("voice-volume", voiceVolume);
 $("medal-retry").onclick = () => { setMedalMode("saving"); sync(); };
 $("again").onclick = showMenu;
 $("retry").onclick = () => {
