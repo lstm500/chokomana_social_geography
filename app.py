@@ -2825,6 +2825,8 @@ button:disabled{cursor:default}
 #region-test-choices .region-incorrect{background:#fce7df;border-color:#a9442e;color:#812f1e}
 #region-test-voice p{margin:5px 0;color:var(--muted);font-size:.85rem}
 #region-test-feedback{margin:6px 0;font-weight:700}
+.voice-answer{margin:6px 0;color:var(--muted);font-size:.88rem;overflow-wrap:anywhere}
+.voice-answer strong{color:var(--ink)}
 .region-test-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 @media(max-width:640px){
  .region-test-grid{grid-template-columns:1fr;gap:7px}
@@ -3043,6 +3045,7 @@ body:has(#medal-dialog[open]){min-height:365px}
             <button id="region-test-mic" type="button" aria-describedby="region-test-format region-test-voice-status">🎙 声で答える</button>
             <p id="region-test-voice-status" role="status"></p>
           </div>
+          <p id="region-test-voice-answer" class="voice-answer" role="status" hidden></p>
           <p id="region-test-feedback" role="status" hidden></p>
         </div>
       </div>
@@ -3138,6 +3141,7 @@ body:has(#medal-dialog[open]){min-height:365px}
         <button id="quiz-mic" type="button" aria-describedby="quiz-format quiz-voice-status">🎙 声で答える</button>
         <p id="quiz-voice-status" role="status"></p>
       </div>
+      <p id="quiz-voice-answer" class="voice-answer" role="status" hidden></p>
       <p id="quiz-feedback" role="status" hidden></p>
       <button id="next" hidden>つぎの問題</button>
     </div>
@@ -3380,6 +3384,7 @@ function drawRegionTestQuestion() {
     return choice;
   }));
   $("region-test-voice").hidden = false;
+  $("region-test-voice-answer").hidden = true;
   updateQuizMic(QuizRecognition ? "" : "このブラウザーでは音声認識を使えません。音声認識に対応したブラウザーで開いてね。");
   $("region-test-count").textContent = `${regionTest.index + 1} / ${regionTest.order.length}`;
   $("region-test-feedback").hidden = true;
@@ -4338,24 +4343,40 @@ const QUIZ_SPELLINGS = {
   "ねぎ": ["葱"], "たまねぎ": ["玉ねぎ", "玉葱"], "だいこん": ["大根"],
   "なす": ["茄子"], "のり": ["海苔"], "わかめ": ["若布"], "さつまいも": ["薩摩芋"],
 };
+function completeSpokenChoice(phrase, choices) {
+  const exact = choices.filter(choice => choice.forms.includes(phrase));
+  if (exact.length === 1) return {...exact[0], completed:false};
+  if (exact.length > 1 || phrase.length < 2) return null;
+  const partial = choices.filter(choice => choice.forms.some(form =>
+    form.startsWith(phrase) && phrase.length * 2 >= form.length));
+  return partial.length === 1 ? {...partial[0], completed:true} : null;
+}
 function parseQuizSpeech(text, question, recorded, pref) {
-  let phrase = normalizeQuizSpeech(text);
+  let phrase = normalizeQuizSpeech(text).replace(/です$/u, "");
   const prefix = [pref.name, pref.reading].filter(Boolean).map(normalizeQuizSpeech)
     .flatMap(name=>[name+"は",name+"わ"]).find(name=>phrase.startsWith(name));
   if (prefix) phrase = phrase.slice(prefix.length);
-  const matches = recorded.options.filter(key=>{
+  const choices = recorded.options.map(key=>{
     const index = Number(key);
     const forms = choiceVoiceForms(question.options[index]);
     forms.push(...(QUIZ_SPELLINGS[forms[0]] || []), ...question.readings[index].split("、"));
-    return forms.map(normalizeQuizSpeech).some(form=>form && (phrase===form || phrase===form+"です"));
+    return {key, label:forms[0], forms:forms.map(normalizeQuizSpeech).filter(Boolean)};
   });
-  return matches.length === 1 ? {key:matches[0]} : {reason:"choice"};
+  return completeSpokenChoice(phrase, choices);
 }
 function parseRegionTestSpeech(text) {
   const phrase = normalizeQuizSpeech(text).replace(/です$/u, "").replace(/(?:地方|ちほう)$/u, "");
-  const key = Object.keys(AREA_LABELS).find(id =>
-    phrase === normalizeQuizSpeech(AREA_LABELS[id]) || phrase === REGION_TEST_READINGS[id]);
-  return key === undefined ? {reason:"choice"} : {key};
+  const choices = Object.entries(AREA_LABELS).map(([key,label]) =>
+    ({key,label,forms:[normalizeQuizSpeech(label),REGION_TEST_READINGS[key]]}));
+  return completeSpokenChoice(phrase, choices);
+}
+function showSpokenChoice(transcript, choice) {
+  const output = $(stage === "region-test" ? "region-test-voice-answer" : "quiz-voice-answer");
+  const answerLabel = document.createElement("strong");
+  answerLabel.textContent = `回答「${choice.label}」`;
+  const heard = transcript.trim();
+  output.replaceChildren(...(heard === choice.label ? [] : [`聞き取り「${heard}」 → `]), answerLabel);
+  output.hidden = false;
 }
 function drawQuiz() {
   const question = quizQuestions()[attempt.questions.length-1], recorded = attempt.questions.at(-1);
@@ -4371,6 +4392,7 @@ function drawQuiz() {
     return item;
   }));
   $("quiz-voice").hidden = answered;
+  if (!answered) $("quiz-voice-answer").hidden = true;
   $("quiz-format").textContent = "選んだ名前を言ってね。「〇〇です」でも答えられるよ。";
   updateQuizMic(QuizRecognition ? "" : "このブラウザーでは音声認識を使えません。音声認識に対応したブラウザーで開いてね。");
   $("quiz-feedback").hidden = !answered;
@@ -4428,7 +4450,7 @@ function listenForSpokenChoice(isCurrentQuestion, parse, accept) {
   recognition.lang = "ja-JP";
   recognition.interimResults = false;
   recognition.continuous = false;
-  recognition.maxAlternatives = 1;
+  recognition.maxAlternatives = 3;
   const listener = {recognition, started:false};
   quizListener = listener;
   const current = () => quizListener === listener && isCurrentQuestion();
@@ -4449,14 +4471,23 @@ function listenForSpokenChoice(isCurrentQuestion, parse, accept) {
     if (!current()) return;
     const result = event.results[event.resultIndex ?? 0];
     if (!result?.isFinal || !result[0]?.transcript) return;
-    const {key,reason} = parse(result[0].transcript);
-    if (key===undefined) {
-      retry("選択肢にある名前を、もう一度言ってね。",reason);
+    const matches = [];
+    for (const alternative of Array.from(result).slice(0, recognition.maxAlternatives)) {
+      if (!alternative?.transcript) continue;
+      const choice = parse(alternative.transcript);
+      if (choice) matches.push({transcript:alternative.transcript,choice});
+    }
+    const exact = matches.find(match => !match.choice.completed);
+    const first = matches[0];
+    const resolved = exact || (first && matches.every(match => match.choice.key === first.choice.key) ? first : null);
+    if (!resolved) {
+      retry("選択肢にある名前を、もう一度言ってね。","choice");
       return;
     }
     stopQuizListening();
-    diagnostic("speech_answer",{outcome:"accepted"});
-    accept(key);
+    showSpokenChoice(resolved.transcript, resolved.choice);
+    diagnostic("speech_answer",{outcome:"accepted",completed:resolved.choice.completed});
+    accept(resolved.choice.key);
   };
   recognition.onerror = event => {
     const denied = ["not-allowed","service-not-allowed"].includes(event.error);
