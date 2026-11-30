@@ -4467,6 +4467,10 @@ function parseQuizSpeech(text, question, recorded, pref) {
     const index = Number(key);
     const forms = choiceVoiceForms(question.options[index]);
     forms.push(...(QUIZ_SPELLINGS[forms[0]] || []), ...question.readings[index].split("、"));
+    if (forms[0] === "根釧台地") {
+      const reading = phrase.replace(/^(?:混線|混戦|根釧|こんせん)(?:台地|大地|だいち)$/u, "こんせんだいち");
+      if (reading === "こんせんだいち") forms.push(phrase);
+    }
     return {key, label:forms[0], forms:forms.map(normalizeQuizSpeech).filter(Boolean)};
   });
   return completeSpokenChoice(phrase, choices);
@@ -4561,7 +4565,7 @@ function listenForQuizAnswer() {
     if (!recorded || recorded.choice !== undefined) return;
     const question = quizQuestions()[attempt.questions.length-1], pref = info();
     listenForSpokenChoice(() => stage === "game" && attempt?.questions.at(-1) === recorded,
-      text => parseQuizSpeech(text,question,recorded,pref), key => answer(key,recorded));
+      text => parseQuizSpeech(text,question,recorded,pref), (key, method) => answer(key,recorded,method));
   }
 }
 function listenForSpokenChoice(isCurrentQuestion, parse, accept) {
@@ -4571,6 +4575,7 @@ function listenForSpokenChoice(isCurrentQuestion, parse, accept) {
     }
     return;
   }
+  if (stage === "game") drawQuiz();
   clearSpokenChoice();
   cancelSpeech();
   wake();
@@ -4605,17 +4610,34 @@ function listenForSpokenChoice(isCurrentQuestion, parse, accept) {
     for (const alternative of Array.from(result).slice(0, recognition.maxAlternatives)) {
       if (!alternative?.transcript) continue;
       const choice = parse(alternative.transcript);
-      if (choice) matches.push(choice);
+      if (choice) matches.push({...choice, transcript:alternative.transcript});
     }
     const exact = matches.find(match => !match.completed);
     const first = matches[0];
     const choice = exact || (first && matches.every(match => match.key === first.key) ? first : null);
     if (!choice) {
-      retry("選択肢にある名前を、もう一度言ってね。","choice");
+      if (stage === "game") {
+        retry("言い直すか、言った名前をタップしてね。","choice");
+        const heard = result[0].transcript;
+        const output = $("quiz-voice-answer");
+        output.textContent = "聞き取り「" + heard + "」";
+        output.hidden = false;
+        for (const item of $("choices").children) {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.textContent = item.textContent;
+          button.onclick = () => {
+            if (isCurrentQuestion()) accept(item.dataset.answerKey, "choice");
+          };
+          item.replaceChildren(button);
+        }
+      } else {
+        retry("選択肢にある名前を、もう一度言ってね。","choice");
+      }
       return;
     }
     stopQuizListening();
-    const transcript = result[0].transcript;
+    const transcript = choice.transcript;
     pendingSpokenChoice = {transcript, choice, isCurrentQuestion, accept};
     showSpokenChoice(transcript, choice);
     highlightSpokenChoice(choice.key);
@@ -4636,13 +4658,13 @@ function listenForSpokenChoice(isCurrentQuestion, parse, accept) {
   try { recognition.start(); }
   catch { retry("マイクを開けませんでした。もう一度試してね。","start-error"); }
 }
-function answer(id, recorded) {
+function answer(id, recorded, method = "speech") {
   if (attempt?.phase!=="quiz" || attempt.questions.at(-1)!==recorded ||
       recorded.choice!==undefined || !recorded.options.includes(id)) return;
   wake();
   recorded.choice = id;
   recorded.answered = time();
-  recorded.input_method = "speech";
+  recorded.input_method = method;
   drawQuiz();
   $("next").focus();
   readCurrent();
