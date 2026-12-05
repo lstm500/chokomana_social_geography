@@ -2606,6 +2606,22 @@ RIVER_READINGS = dict(row.split(":") for row in """
 """.split())
 
 
+for _area in VERIFIED_MAP.values():
+    for _river in _area.get("rivers", []):
+        _river.setdefault("reading", RIVER_READINGS.get(_river["name"], ""))
+
+# Short explanations for the landform cards. Others fall back to climate, height or a map note.
+LAND_NOTES = {
+    "01": {
+        "根釧台地": "北海道の東にある、広くて平らな台地です。夏でもすずしく霧が多いため、米づくりよりも牧草を育てて乳牛を飼う酪農に向いています。",
+        "石狩川": "大雪山国立公園の石狩岳から流れ出し、石狩平野を通って日本海に注ぐ、北海道でいちばん長い川です。長さは約268キロメートルで、全国でも3番目に長い川です。",
+        "天塩川": "北海道の北部を北へ流れ、日本海に注ぐ川です。長さは約256キロメートルで、北海道で2番目に長い川です。",
+        "大雪山": "北海道のまん中にある、たくさんの山の集まりです。いちばん高い旭岳（2,291メートル）は、北海道でいちばん高い山です。",
+        "利尻山": "北海道の北の海にうかぶ利尻島にある山（1,721メートル）です。島そのものが1つの火山でできていて、海の上に大きくそびえています。",
+    },
+}
+
+
 def quiz_label(name, reading):
     return name if not reading or name == reading or "（" in name or re.fullmatch(r"[ぁ-ヿー]+", name) else f"{name}（{reading}）"
 
@@ -2713,6 +2729,7 @@ DISCOVERY = {
           "land_point": project(pid, info["place"]), "questions": prefecture_quiz(pid),
           "question_pool": prefecture_question_pool(pid, prefecture_quiz(pid)),
           "photos": FEATURE_PHOTOS.get(pid, {}),
+          "land_notes": LAND_NOTES.get(pid, {}),
           "previous_questions": [
               {**q, "prompt": prefecture_prompt(info["name"], q["prompt"])} for q in EXAM_QUESTIONS[pid]
           ],
@@ -3173,7 +3190,7 @@ body:has(#medal-dialog[open]){min-height:365px}
 .feature-keys{display:flex;flex-wrap:wrap;gap:6px;padding:8px 0}
 .feature-keys button[aria-pressed=true]{background:#e5f2e9;border-color:var(--dark)}
 .fact,#quiz-feedback{background:#fffef5;border:1px solid var(--edge);padding:9px 13px;margin:4px 0 12px;border-radius:11px}
-#industry-stories{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:8px;margin-top:10px}
+#land-stories,#industry-stories{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:8px;margin-top:10px}
 #relief-list-title{margin-top:8px;font-weight:700}
 .feature-photo{margin:10px 0 0}.feature-photo img{display:block;width:100%;max-height:280px;object-fit:contain;background:#eef3ef;border-radius:10px}.feature-photo figcaption{font-size:.8rem;color:#55665f;margin-top:4px}.feature-photo figcaption a{color:#6b7c75;font-size:.72rem}
 .local-story{padding:9px 11px;background:#edf5e9;border-radius:9px}
@@ -3327,6 +3344,7 @@ body:has(#medal-dialog[open]){min-height:365px}
         <h3 id="fact-title"></h3>
         <p id="fact-text"></p>
         <figure id="fact-photo" class="feature-photo" hidden><img id="fact-photo-img" alt="" loading="lazy"><figcaption><span id="fact-photo-caption"></span> <a id="fact-photo-credit" target="_blank" rel="noopener noreferrer"></a></figcaption></figure>
+        <div id="land-stories" hidden></div>
         <div id="industry-stories" hidden></div>
       </article>
       <p class="map-note" id="quiz-unlock-hint" role="status">「地形」と「産業・特産品」を ひらいてから クイズへ。</p>
@@ -4193,6 +4211,8 @@ function renderFactMap(pref, item, selected) {
   const projection = factMapProjection(pref);
   const {scale,tx,ty,transform,toMap} = projection;
   const industry = selected === "industry";
+  $("map-industry-shortcuts").hidden = true;
+  $("fact-map-panel").classList.remove("has-industry-shortcuts");
   $("fact-map").classList.toggle("terrain-context",industry);
   $("fact-shape").setAttribute("d",pref.path);
   $("fact-shape").setAttribute("transform",transform);
@@ -4331,6 +4351,79 @@ function renderTerrain(item,{transform,toMap},industry) {
     button.onclick = () => openRelief(kind,index);
     $("relief-controls").append(button);
   }
+  renderLandCards(item,overlay,controls,selectedRelief,mainRiver,mainPeak);
+}
+// Landforms use the same layout as industries: shortcuts beside the map and one card per landform.
+function landCardData(item,overlay,controls) {
+  return controls.map(([kind,index,name],i)=>{
+    const feature = kind==="river" ? item.rivers[index] : kind==="peak" ? item.peaks[index] : null;
+    const label = kind==="river" ? "川" : kind==="peak" ? "山" : (overlay?.kind==="river" ? "川" : item.kind);
+    const reading = kind==="main" ? item.land_reading : feature?.reading || "";
+    const fallback = kind==="main" ? item.climate+"。" : kind==="peak" ? `標高は${feature.height}メートルです。` :
+      `${item.name}の地図で、青い線で示した川です。`;
+    return {kind,index,name,number:i+1,label,reading,text:item.land_notes?.[name]||fallback,photo:item.photos?.[name]};
+  });
+}
+function renderLandCards(item,overlay,controls,selectedRelief,mainRiver,mainPeak) {
+  const pref = prefectures.get(attempt.pref);
+  const cards = landCardData(item,overlay,controls);
+  const isActive = c => selectedRelief ? selectedRelief.kind===c.kind && selectedRelief.index===c.index :
+    c.kind==="main" || (c.kind==="river" && item.rivers[c.index]===mainRiver) || (c.kind==="peak" && item.peaks[c.index]===mainPeak);
+  const active = cards.find(isActive) || cards[0];
+  $("relief-controls").hidden = $("relief-list-title").hidden = true;
+  const shortcuts = $("map-industry-shortcuts"), host = $("land-stories");
+  host.hidden = !cards.length;
+  if (!cards.length) return;
+  $("fact-map-panel").classList.add("has-industry-shortcuts");
+  shortcuts.hidden = false;
+  const key = pref.id+":land";
+  if (shortcuts.dataset.prefecture !== key) {
+    shortcuts.dataset.prefecture = key;
+    shortcuts.replaceChildren(...cards.map(c=>{
+      const pick = document.createElement("button");
+      pick.type = "button";
+      pick.className = "secondary";
+      pick.dataset.story = c.kind+":"+c.index;
+      pick.textContent = `${c.number}. ${c.name}`;
+      pick.onclick = () => openRelief(c.kind,c.index);
+      return pick;
+    }));
+  }
+  if (host.dataset.prefecture !== pref.id) {
+    host.dataset.prefecture = pref.id;
+    host.replaceChildren(...cards.map(c=>{
+      const card = document.createElement("section");
+      card.className = "local-story";
+      card.dataset.story = c.kind+":"+c.index;
+      card.dataset.speech = `${c.reading || c.name}。${c.text}`;
+      const category = document.createElement("p");
+      category.className = "story-category";
+      category.textContent = c.label;
+      const heading = document.createElement("h4");
+      const pick = document.createElement("button");
+      pick.type = "button";
+      pick.className = "story-pick";
+      pick.textContent = `${c.number}. ${c.name}${c.reading && c.reading !== c.name ? `（${c.reading}）` : ""}`;
+      pick.onclick = () => openRelief(c.kind,c.index);
+      heading.append(pick);
+      const text = document.createElement("p");
+      text.textContent = c.text;
+      const source = document.createElement("a");
+      source.href = "https://maps.gsi.go.jp/";
+      source.target = "_blank";
+      source.rel = "noopener noreferrer";
+      source.textContent = "国土地理院｜地理院地図";
+      card.append(category,heading,...(c.photo ? [photoFigure(c.photo)] : []),text,source);
+      return card;
+    }));
+  }
+  const activeKey = active.kind+":"+active.index;
+  for (const pick of shortcuts.children) pick.setAttribute("aria-pressed",String(pick.dataset.story===activeKey));
+  for (const card of host.children) {
+    const on = card.dataset.story === activeKey;
+    card.classList.toggle("active",on);
+    card.querySelector("button").setAttribute("aria-pressed",String(on));
+  }
 }
 function openRelief(kind,index) {
   if (attempt?.phase !== "explore" || attempt.view !== "land") return;
@@ -4422,6 +4515,8 @@ function readCurrent({announcePrefecture = false} = {}) {
     } else if (attempt.view === "industry") {
       const {name, reading, intro} = selectedMapStory(mapStories(item));
       speakText(`${reading || name}。${intro}`,item);
+    } else if (attempt.view === "land" && $("land-stories").querySelector(".local-story.active")) {
+      speakText($("land-stories").querySelector(".local-story.active").dataset.speech,item);
     } else {
       speakText([$("fact-title").textContent,$("fact-text").textContent].filter(Boolean).join("。"),item);
     }
@@ -4499,12 +4594,14 @@ function drawExplore(pref) {
     photoName = relief?.kind === "river" ? item.rivers[relief.index]?.name :
       relief?.kind === "peak" ? item.peaks[relief.index]?.name : item.land;
   }
-  showPhoto($("fact-photo"), item.photos?.[photoName]);
-  $("fact-title").textContent = title;
-  $("fact-text").textContent = text;
-  $("fact-text").hidden = !text;
+  const landCards = selected === "land" && !$("land-stories").hidden && $("land-stories").childElementCount > 0;
+  showPhoto($("fact-photo"), landCards ? null : item.photos?.[photoName]);
+  $("fact-title").textContent = landCards ? "地形" : title;
+  $("fact-text").textContent = landCards ? "" : text;
+  $("fact-text").hidden = landCards || !text;
   $("explore-fact").hidden = selected === "capital";
   $("industry-stories").hidden = selected !== "industry";
+  if (selected !== "land") $("land-stories").hidden = true;
   for (const key of ["capital","land","industry"]) {
     const control = $("discover-"+key);
     control.setAttribute("aria-pressed", String(selected === key));
