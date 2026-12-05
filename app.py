@@ -2691,11 +2691,28 @@ def quiz_question(pid, index, ident):
     raise ValueError("invalid question")
 
 
+# Photos of the landforms and industries introduced for each prefecture (Wikimedia Commons, credited).
+FEATURE_PHOTOS = {
+    "01": {
+        "根釧台地": {"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/Konsen_Plateau.JPG/960px-Konsen_Plateau.JPG", "page": "https://commons.wikimedia.org/wiki/File:Konsen_Plateau.JPG", "caption": "武佐岳から見た根釧台地", "credit": "写真：Highten31／CC BY-SA 3.0（Wikimedia Commons）"},
+        "石狩川": {"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Ishikari-gawa-at-shintosukawa.jpg/960px-Ishikari-gawa-at-shintosukawa.jpg", "page": "https://commons.wikimedia.org/wiki/File:Ishikari-gawa-at-shintosukawa.jpg", "caption": "新十津川町付近の石狩川", "credit": "写真：SN74LS00／CC BY-SA 3.0（Wikimedia Commons）"},
+        "天塩川": {"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Teshio_River-01.jpg/960px-Teshio_River-01.jpg", "page": "https://commons.wikimedia.org/wiki/File:Teshio_River-01.jpg", "caption": "列車から見た天塩川", "credit": "写真：Tnk3a／CC BY-SA 3.0（Wikimedia Commons）"},
+        "大雪山": {"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/140724_Asahi-dake_and_Sugatami-no-ike_Hokkaido_Japan01bs3.jpg/960px-140724_Asahi-dake_and_Sugatami-no-ike_Hokkaido_Japan01bs3.jpg", "page": "https://commons.wikimedia.org/wiki/File:140724_Asahi-dake_and_Sugatami-no-ike_Hokkaido_Japan01bs3.jpg", "caption": "大雪山の最高峰・旭岳と姿見の池", "credit": "写真：663highland／CC BY 2.5（Wikimedia Commons）"},
+        "利尻山": {"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Mt_Rishiri.jpg/960px-Mt_Rishiri.jpg", "page": "https://commons.wikimedia.org/wiki/File:Mt_Rishiri.jpg", "caption": "利尻島にそびえる利尻山", "credit": "写真：Japanexperterna.se／CC BY-SA 3.0（Wikimedia Commons）"},
+        "十勝平野の畑作": {"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Tokachi_Plain_aerial_view_near_Obihiro_Hokkaido.jpg/960px-Tokachi_Plain_aerial_view_near_Obihiro_Hokkaido.jpg", "page": "https://commons.wikimedia.org/wiki/File:Tokachi_Plain_aerial_view_near_Obihiro_Hokkaido.jpg", "caption": "空から見た帯広市付近の十勝平野の畑", "credit": "写真：T.Kiya／CC BY-SA 2.0（Wikimedia Commons）"},
+        "根釧台地の酪農": {"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/%E6%AD%A6%E4%BD%90%E5%B2%B3%E3%81%A8%E7%89%9B_-_Mount_Musa_with_cows_-_panoramio.jpg/960px-%E6%AD%A6%E4%BD%90%E5%B2%B3%E3%81%A8%E7%89%9B_-_Mount_Musa_with_cows_-_panoramio.jpg", "page": "https://commons.wikimedia.org/wiki/File:%E6%AD%A6%E4%BD%90%E5%B2%B3%E3%81%A8%E7%89%9B_-_Mount_Musa_with_cows_-_panoramio.jpg", "caption": "中標津町の牧草地で草を食べる乳牛", "credit": "写真：shinohal／CC BY-SA 3.0（Wikimedia Commons）"},
+        "石狩平野の米": {"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/Takikawa_view_from_glider.jpg/960px-Takikawa_view_from_glider.jpg", "page": "https://commons.wikimedia.org/wiki/File:Takikawa_view_from_glider.jpg", "caption": "滝川市の上空から見た石狩川と色づいた田んぼ", "credit": "写真：Soica2001／パブリックドメイン（Wikimedia Commons）"},
+        "ホタテガイ": {"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Japan_sea_animal%2C_Ezo_giant_scallop_%28Mizuhopecten_yessoensis%29_%2815152229484%29.jpg/960px-Japan_sea_animal%2C_Ezo_giant_scallop_%28Mizuhopecten_yessoensis%29_%2815152229484%29.jpg", "page": "https://commons.wikimedia.org/wiki/File:Japan_sea_animal%2C_Ezo_giant_scallop_%28Mizuhopecten_yessoensis%29_%2815152229484%29.jpg", "caption": "生きているホタテガイ", "credit": "写真：harum.koh／CC BY-SA 2.0（Wikimedia Commons）"},
+    },
+}
+
+
 DISCOVERY = {
     pid: {**{key: info[key] for key in ("name", "reading", "capital", "capital_reading", "land", "land_reading", "kind", "climate")},
           "capital_point": project(pid, CAPITAL_POINTS[pid]),
           "land_point": project(pid, info["place"]), "questions": prefecture_quiz(pid),
           "question_pool": prefecture_question_pool(pid, prefecture_quiz(pid)),
+          "photos": FEATURE_PHOTOS.get(pid, {}),
           "previous_questions": [
               {**q, "prompt": prefecture_prompt(info["name"], q["prompt"])} for q in EXAM_QUESTIONS[pid]
           ],
@@ -3158,6 +3175,7 @@ body:has(#medal-dialog[open]){min-height:365px}
 .fact,#quiz-feedback{background:#fffef5;border:1px solid var(--edge);padding:9px 13px;margin:4px 0 12px;border-radius:11px}
 #industry-stories{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:8px;margin-top:10px}
 #relief-list-title{margin-top:8px;font-weight:700}
+.feature-photo{margin:10px 0 0}.feature-photo img{display:block;width:100%;max-height:280px;object-fit:contain;background:#eef3ef;border-radius:10px}.feature-photo figcaption{font-size:.8rem;color:#55665f;margin-top:4px}.feature-photo figcaption a{color:#6b7c75;font-size:.72rem}
 .local-story{padding:9px 11px;background:#edf5e9;border-radius:9px}
 .local-story.active{background:#fff4de;box-shadow:inset 0 0 0 2px #a15a29}
 .local-story h4{margin:0;color:#214f41;font-size:1.05rem}
@@ -3308,6 +3326,7 @@ body:has(#medal-dialog[open]){min-height:365px}
       <article id="explore-fact" class="fact" aria-live="polite">
         <h3 id="fact-title"></h3>
         <p id="fact-text"></p>
+        <figure id="fact-photo" class="feature-photo" hidden><img id="fact-photo-img" alt="" loading="lazy"><figcaption><span id="fact-photo-caption"></span> <a id="fact-photo-credit" target="_blank" rel="noopener noreferrer"></a></figcaption></figure>
         <div id="industry-stories" hidden></div>
       </article>
       <p class="map-note" id="quiz-unlock-hint" role="status">「地形」と「産業・特産品」を ひらいてから クイズへ。</p>
@@ -4475,6 +4494,12 @@ function drawExplore(pref) {
     facts.land[1] = "有田川の下流には、日当たりのよい斜面にみかんの段々畑が広がります。";
   }
   const [title, text] = facts[selected];
+  let photoName = null;
+  if (selected === "land") {
+    photoName = relief?.kind === "river" ? item.rivers[relief.index]?.name :
+      relief?.kind === "peak" ? item.peaks[relief.index]?.name : item.land;
+  }
+  showPhoto($("fact-photo"), item.photos?.[photoName]);
   $("fact-title").textContent = title;
   $("fact-text").textContent = text;
   $("fact-text").hidden = !text;
@@ -4491,6 +4516,28 @@ function drawExplore(pref) {
   const guide = $("quiz-unlock-hint");
   const message = canStart ? "地形と産業・特産品を たしかめたよ。" : remaining.join("と")+"を ひらいてから クイズへ。";
   if (guide.textContent !== message) guide.textContent = message;
+}
+function showPhoto(figure, photo) {
+  figure.hidden = !photo;
+  if (!photo) return;
+  const img = figure.querySelector("img");
+  if (img.getAttribute("src") !== photo.src) img.src = photo.src;
+  img.alt = photo.caption;
+  figure.querySelector("figcaption span").textContent = photo.caption;
+  const credit = figure.querySelector("figcaption a");
+  credit.href = photo.page;
+  credit.textContent = photo.credit;
+}
+function photoFigure(photo) {
+  const figure = document.createElement("figure");
+  figure.className = "feature-photo";
+  const img = document.createElement("img");
+  img.loading = "lazy";
+  const caption = document.createElement("figcaption");
+  caption.append(document.createElement("span"), " ", Object.assign(document.createElement("a"), {target:"_blank", rel:"noopener noreferrer"}));
+  figure.append(img, caption);
+  showPhoto(figure, photo);
+  return figure;
 }
 function renderIndustryStories(pref, stories, active) {
   const cards = $("industry-stories");
@@ -4518,7 +4565,8 @@ function renderIndustryStories(pref, stories, active) {
       source.target = "_blank";
       source.rel = "noopener noreferrer";
       source.textContent = story.source_label;
-      card.append(category,heading,pitch,source);
+      const photo = info().photos?.[story.name];
+      card.append(category,heading,...(photo ? [photoFigure(photo)] : []),pitch,source);
       return card;
     }));
   }
