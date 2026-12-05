@@ -2648,6 +2648,41 @@ LAND_NOTES = {
         "阿武隈川": "福島県の南部から北へ流れ、福島盆地を通って、宮城県で太平洋に注ぐ川です。",
         "磐梯山": "猪苗代湖の北にそびえる火山（1,816メートル）です。明治時代の大きな噴火で山の形が変わり、たくさんの湖や沼ができました。",
         "燧ヶ岳": "尾瀬にある火山で、東北地方でいちばん高い山（2,356メートル）です。",
+    },    "08": {
+        "霞ヶ浦": "茨城県の南東部にある、日本で2番目に大きい湖です。周りの低い土地では、レンコンづくりや漁業が行われています。",
+        "那珂川": "栃木県の那須岳から流れ出し、茨城県を通って太平洋に注ぐ川です。アユがたくさんとれる川として知られています。",
+        "筑波山": "関東平野にそびえる山（877メートル）で、頂上が男体山と女体山の2つに分かれています。",
+    },
+    "09": {
+        "那須高原": "栃木県の北部、那須岳のふもとに広がる高原です。夏でもすずしく、牧場や観光地がたくさんあります。",
+        "鬼怒川": "日光の山々から流れ出し、栃木県を南へ流れて、茨城県で利根川に合流する川です。",
+        "那珂川": "那須岳から流れ出し、栃木県の東部を通って、茨城県で太平洋に注ぐ川です。",
+        "男体山": "日光にある火山（2,486メートル）です。ふもとの中禅寺湖は、男体山の噴火で川がせき止められてできました。",
+        "三本槍岳": "栃木県と福島県のさかいにある、那須岳の山々の中でいちばん高い山（1,917メートル）です。",
+    },
+    "10": {
+        "嬬恋高原": "浅間山のふもとに広がる、標高が高くすずしい高原です。夏のすずしさをいかして、キャベツづくりがさかんです。",
+        "利根川": "群馬県の北の山から流れ出し、関東平野を通って太平洋に注ぐ川です。流域の広さは日本でいちばんです。",
+        "赤城山": "群馬県のまん中にある、すそ野の広い火山（1,828メートル）です。冬にふく冷たい「からっ風」は、赤城おろしとも呼ばれます。",
+    },
+    "11": {
+        "利根川": "埼玉県の北のさかいを流れる、流域の広さが日本でいちばんの川です。まわりの平らな土地では、米や野菜づくりがさかんです。",
+        "荒川": "秩父の山から流れ出し、長瀞の美しい谷を通って、埼玉県と東京都を流れ、東京湾に注ぐ川です。",
+    },
+    "12": {
+        "九十九里浜": "千葉県の太平洋側に、約60キロメートルも続く長い砂浜の海岸です。",
+        "大山": "千葉県鴨川市にある山です。ふもとには、山の斜面に小さな田んぼが階段のように並ぶ「大山千枚田」があります。",
+    },
+    "13": {
+        "狭山丘陵": "東京都と埼玉県のさかいにある、緑の多い丘陵です。中には、水道の水をためる多摩湖や狭山湖があります。",
+        "多摩川": "山梨県の山から流れ出し、東京都と神奈川県のさかいを通って東京湾に注ぐ川です。",
+        "高尾山": "東京都の西部、八王子市にある山（599メートル）です。都心から近く、山登りを楽しむ人がとても多い山です。",
+    },
+    "14": {
+        "相模湾": "神奈川県の南に広がる湾です。海岸ぞいには鎌倉や小田原などの町が並び、漁業もさかんです。",
+        "相模川": "富士山のふもとの山中湖から流れ出し、神奈川県のまん中を通って相模湾に注ぐ川です。",
+        "丹沢山": "神奈川県の北西部に連なる丹沢の山々の1つ（1,567メートル）です。",
+        "箱根山": "神奈川県の南西部にある火山です。大昔の噴火でできた大きなくぼ地（カルデラ）の中に芦ノ湖があり、温泉も多くあります。",
     },
 }
 
@@ -2792,6 +2827,60 @@ FEATURE_PHOTOS = {
         "燧ヶ岳": {"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Mt.Hiuchigatake_17.jpg/960px-Mt.Hiuchigatake_17.jpg", "page": "https://commons.wikimedia.org/wiki/File:Mt.Hiuchigatake_17.jpg", "caption": "尾瀬沼から見た燧ヶ岳", "credit": "写真：Σ64／CC BY 3.0（Wikimedia Commons）"},
         "桃": {"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/%E3%82%82%E3%82%82_%282756080445%29.jpg/960px-%E3%82%82%E3%82%82_%282756080445%29.jpg", "page": "https://commons.wikimedia.org/wiki/File:%E3%82%82%E3%82%82_%282756080445%29.jpg", "caption": "箱に入った桃（撮影地は不明）", "credit": "写真：Tamaki Sono／CC BY 2.0（Wikimedia Commons）"},
         "会津盆地の米": {"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/%E4%BC%9A%E6%B4%A5%E7%9B%86%E5%9C%B0_%E4%BC%9A%E6%B4%A5%E8%8B%A5%E6%9D%BE_-_panoramio.jpg/960px-%E4%BC%9A%E6%B4%A5%E7%9B%86%E5%9C%B0_%E4%BC%9A%E6%B4%A5%E8%8B%A5%E6%9D%BE_-_panoramio.jpg", "page": "https://commons.wikimedia.org/wiki/File:%E4%BC%9A%E6%B4%A5%E7%9B%86%E5%9C%B0_%E4%BC%9A%E6%B4%A5%E8%8B%A5%E6%9D%BE_-_panoramio.jpg", "caption": "会津若松市付近の会津盆地の田んぼ", "credit": "写真：Arichika Taniguchi／CC BY-SA 3.0（Wikimedia Commons）"},
+    },
+    "08": {
+        "霞ヶ浦": {"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Lake_Kasumigaura_from_Kasumigaura_City_04.jpg/960px-Lake_Kasumigaura_from_Kasumigaura_City_04.jpg", "page": "https://commons.wikimedia.org/wiki/File:Lake_Kasumigaura_from_Kasumigaura_City_04.jpg", "caption": "かすみがうら市から見た霞ヶ浦", "credit": "写真：Σ64／CC BY 4.0（Wikimedia Commons）"},
+        "那珂川": {"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Naka_River_%28Tochigi_and_Ibaraki%29_11.jpg/960px-Naka_River_%28Tochigi_and_Ibaraki%29_11.jpg", "page": "https://commons.wikimedia.org/wiki/File:Naka_River_%28Tochigi_and_Ibaraki%29_11.jpg", "caption": "城里町を流れる那珂川", "credit": "写真：Σ64／CC BY 3.0（Wikimedia Commons）"},
+        "筑波山": {"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Mount_Tsukuba_seen_from_the_WSW_%282006%29.jpg/960px-Mount_Tsukuba_seen_from_the_WSW_%282006%29.jpg", "page": "https://commons.wikimedia.org/wiki/File:Mount_Tsukuba_seen_from_the_WSW_%282006%29.jpg", "caption": "西から見た筑波山", "credit": "写真：RESPITE／パブリックドメイン（Wikimedia Commons）"},
+        "メロン": {"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Asahi_Melons%2C_Hokota%2C_Ibaraki.jpg/960px-Asahi_Melons%2C_Hokota%2C_Ibaraki.jpg", "page": "https://commons.wikimedia.org/wiki/File:Asahi_Melons%2C_Hokota%2C_Ibaraki.jpg", "caption": "鉾田市でとれたメロン", "credit": "写真：Miyuki Meinaka／CC BY-SA 4.0（Wikimedia Commons）"},
+        "鹿島臨海工業地域": {"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Gasometer_in_Kashima_coastal_industrial_zone_01.jpg/960px-Gasometer_in_Kashima_coastal_industrial_zone_01.jpg", "page": "https://commons.wikimedia.org/wiki/File:Gasometer_in_Kashima_coastal_industrial_zone_01.jpg", "caption": "鹿島臨海工業地域のガスタンク", "credit": "写真：Ken OHYAMA／CC BY-SA 2.0（Wikimedia Commons）"},
+        "水戸の納豆": {"src": "https://upload.wikimedia.org/wikipedia/commons/4/40/Natto_wrapped_in_straw.jpg", "page": "https://commons.wikimedia.org/wiki/File:Natto_wrapped_in_straw.jpg", "caption": "わらに包まれた納豆（わら納豆）", "credit": "写真：Bakkai／CC BY-SA 3.0（Wikimedia Commons）"},
+    },
+    "09": {
+        "那須高原": {"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/20090321%E9%82%A3%E9%A0%88%E5%B2%B3.jpg/960px-20090321%E9%82%A3%E9%A0%88%E5%B2%B3.jpg", "page": "https://commons.wikimedia.org/wiki/File:20090321%E9%82%A3%E9%A0%88%E5%B2%B3.jpg", "caption": "空から見た那須岳と那須高原", "credit": "写真：BehBeh／CC BY-SA 3.0（Wikimedia Commons）"},
+        "鬼怒川": {"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Tochigi%2C_Utsunomiya%2C_Kinu_river_%286243914032%29.jpg/960px-Tochigi%2C_Utsunomiya%2C_Kinu_river_%286243914032%29.jpg", "page": "https://commons.wikimedia.org/wiki/File:Tochigi%2C_Utsunomiya%2C_Kinu_river_%286243914032%29.jpg", "caption": "宇都宮市を流れる鬼怒川", "credit": "写真：motoshi ohmori／CC BY 2.0（Wikimedia Commons）"},
+        "那珂川": {"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/Naka_River_%28Tochigi_and_Ibaraki%29_06.jpg/960px-Naka_River_%28Tochigi_and_Ibaraki%29_06.jpg", "page": "https://commons.wikimedia.org/wiki/File:Naka_River_%28Tochigi_and_Ibaraki%29_06.jpg", "caption": "茂木町を流れる那珂川", "credit": "写真：Σ64／CC BY 3.0（Wikimedia Commons）"},
+        "男体山": {"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Mount_nantai_and_lake_chuzenji.jpg/960px-Mount_nantai_and_lake_chuzenji.jpg", "page": "https://commons.wikimedia.org/wiki/File:Mount_nantai_and_lake_chuzenji.jpg", "caption": "南から見た男体山と中禅寺湖", "credit": "写真：Uraomote yamaneko／CC BY-SA 3.0（Wikimedia Commons）"},
+        "三本槍岳": {"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Sanbonyaridake_080811.JPG/960px-Sanbonyaridake_080811.JPG", "page": "https://commons.wikimedia.org/wiki/File:Sanbonyaridake_080811.JPG", "caption": "西から見た三本槍岳", "credit": "写真：Qwert1234／CC BY-SA 4.0（Wikimedia Commons）"},
+        "いちご": {"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/%E3%81%A8%E3%81%A1%E3%81%8A%E3%81%A8%E3%82%81_2017_%2833281580752%29.jpg/960px-%E3%81%A8%E3%81%A1%E3%81%8A%E3%81%A8%E3%82%81_2017_%2833281580752%29.jpg", "page": "https://commons.wikimedia.org/wiki/File:%E3%81%A8%E3%81%A1%E3%81%8A%E3%81%A8%E3%82%81_2017_%2833281580752%29.jpg", "caption": "栃木県で生まれたいちご「とちおとめ」", "credit": "写真：L1NDUS／CC BY 2.0（Wikimedia Commons）"},
+        "自動車工業": {"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Nissan_Motor_Tochigi_Plant_aerial_shot.jpg/960px-Nissan_Motor_Tochigi_Plant_aerial_shot.jpg", "page": "https://commons.wikimedia.org/wiki/File:Nissan_Motor_Tochigi_Plant_aerial_shot.jpg", "caption": "空から見た上三川町の自動車工場", "credit": "写真：ブルーノ・プラス／CC BY 4.0（Wikimedia Commons）"},
+    },
+    "10": {
+        "嬬恋高原": {"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/%E6%B5%85%E9%96%93%E5%B1%B1%EF%BD%9E%E5%AC%AC%E6%81%8B%E6%9D%91%E3%81%8B%E3%82%89_-_panoramio.jpg/960px-%E6%B5%85%E9%96%93%E5%B1%B1%EF%BD%9E%E5%AC%AC%E6%81%8B%E6%9D%91%E3%81%8B%E3%82%89_-_panoramio.jpg", "page": "https://commons.wikimedia.org/wiki/File:%E6%B5%85%E9%96%93%E5%B1%B1%EF%BD%9E%E5%AC%AC%E6%81%8B%E6%9D%91%E3%81%8B%E3%82%89_-_panoramio.jpg", "caption": "嬬恋村の高原と浅間山", "credit": "写真：shinohal／CC BY-SA 3.0（Wikimedia Commons）"},
+        "利根川": {"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/261011_Tone_River_Maebashi_Japan03s3.jpg/960px-261011_Tone_River_Maebashi_Japan03s3.jpg", "page": "https://commons.wikimedia.org/wiki/File:261011_Tone_River_Maebashi_Japan03s3.jpg", "caption": "前橋市を流れる利根川", "credit": "写真：663highland／CC BY-SA 4.0（Wikimedia Commons）"},
+        "赤城山": {"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/MountAkagi.jpg/960px-MountAkagi.jpg", "page": "https://commons.wikimedia.org/wiki/File:MountAkagi.jpg", "caption": "南東から見た赤城山（手前は桐生市）", "credit": "写真：Javbw／CC BY-SA 3.0（Wikimedia Commons）"},
+        "キャベツ": {"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Tsumagoi_Cabbage%26Asamayama.JPG/960px-Tsumagoi_Cabbage%26Asamayama.JPG", "page": "https://commons.wikimedia.org/wiki/File:Tsumagoi_Cabbage%26Asamayama.JPG", "caption": "嬬恋村のキャベツ畑と浅間山", "credit": "写真：On-chan／CC BY-SA 3.0（Wikimedia Commons）"},
+        "自動車工業": {"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Subaru-Gunma-Main-Plant-2018032501.jpg/960px-Subaru-Gunma-Main-Plant-2018032501.jpg", "page": "https://commons.wikimedia.org/wiki/File:Subaru-Gunma-Main-Plant-2018032501.jpg", "caption": "太田市にある自動車工場の入り口", "credit": "写真：Hasec／CC0（Wikimedia Commons）"},
+    },
+    "11": {
+        "利根川": {"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Kazo_Tone_River_From_Saitama_Bridge_1.JPG/960px-Kazo_Tone_River_From_Saitama_Bridge_1.JPG", "page": "https://commons.wikimedia.org/wiki/File:Kazo_Tone_River_From_Saitama_Bridge_1.JPG", "caption": "埼玉大橋から見た利根川（加須市）", "credit": "写真：京浜にけ／CC BY-SA 3.0（Wikimedia Commons）"},
+        "荒川": {"src": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Nagatoro_Arakawa_Kanaisisuikankyou_1.jpg", "page": "https://commons.wikimedia.org/wiki/File:Nagatoro_Arakawa_Kanaisisuikankyou_1.jpg", "caption": "長瀞町を流れる荒川", "credit": "写真：京浜にけ／CC BY-SA 3.0（Wikimedia Commons）"},
+        "ねぎ": {"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/JA%E3%81%B5%E3%81%8B%E3%82%84_%E6%B7%B1%E8%B0%B7%E3%81%AD%E3%81%8E_%284100531049%29.jpg/960px-JA%E3%81%B5%E3%81%8B%E3%82%84_%E6%B7%B1%E8%B0%B7%E3%81%AD%E3%81%8E_%284100531049%29.jpg", "page": "https://commons.wikimedia.org/wiki/File:JA%E3%81%B5%E3%81%8B%E3%82%84_%E6%B7%B1%E8%B0%B7%E3%81%AD%E3%81%8E_%284100531049%29.jpg", "caption": "箱に入った深谷ねぎ", "credit": "写真：Martin Abegglen／CC BY-SA 2.0（Wikimedia Commons）"},
+        "内陸の自動車工業": {"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/HONDA_saitama_factory_-_panoramio.jpg/960px-HONDA_saitama_factory_-_panoramio.jpg", "page": "https://commons.wikimedia.org/wiki/File:HONDA_saitama_factory_-_panoramio.jpg", "caption": "埼玉県にある自動車工場", "credit": "写真：panoramio投稿者／CC BY-SA 3.0（Wikimedia Commons）"},
+        "狭山茶": {"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Iruma_Sayama_Tea_Field_1.JPG/960px-Iruma_Sayama_Tea_Field_1.JPG", "page": "https://commons.wikimedia.org/wiki/File:Iruma_Sayama_Tea_Field_1.JPG", "caption": "入間市の狭山茶の茶畑", "credit": "写真：京浜にけ／CC BY-SA 3.0（Wikimedia Commons）"},
+    },
+    "12": {
+        "九十九里浜": {"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Kujukuri_be%EF%B8%8F%EF%B8%8F%EF%B8%8Fach_6.jpg/960px-Kujukuri_be%EF%B8%8F%EF%B8%8F%EF%B8%8Fach_6.jpg", "page": "https://commons.wikimedia.org/wiki/File:Kujukuri_be%EF%B8%8F%EF%B8%8F%EF%B8%8Fach_6.jpg", "caption": "九十九里浜の砂浜", "credit": "写真：Syced／CC0（Wikimedia Commons）"},
+        "大山": {"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/%E5%A4%A7%E5%B1%B1%E5%8D%83%E6%9E%9A%E7%94%B0_%E5%8D%83%E8%91%89%E7%9C%8C%E9%B4%A8%E5%B7%9D%E5%B8%82_%E7%94%B0%E6%A4%8D%E3%81%88%E7%9B%B4%E5%BE%8C_-_panoramio.jpg/960px-%E5%A4%A7%E5%B1%B1%E5%8D%83%E6%9E%9A%E7%94%B0_%E5%8D%83%E8%91%89%E7%9C%8C%E9%B4%A8%E5%B7%9D%E5%B8%82_%E7%94%B0%E6%A4%8D%E3%81%88%E7%9B%B4%E5%BE%8C_-_panoramio.jpg", "page": "https://commons.wikimedia.org/wiki/File:%E5%A4%A7%E5%B1%B1%E5%8D%83%E6%9E%9A%E7%94%B0_%E5%8D%83%E8%91%89%E7%9C%8C%E9%B4%A8%E5%B7%9D%E5%B8%82_%E7%94%B0%E6%A4%8D%E3%81%88%E7%9B%B4%E5%BE%8C_-_panoramio.jpg", "caption": "大山のふもとの大山千枚田（鴨川市）", "credit": "写真：Toshihiro Matsui／CC BY-SA 3.0（Wikimedia Commons）"},
+        "落花生（ピーナッツ）": {"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Bocchi_in_Tako_town%2C_Chiba.jpg/960px-Bocchi_in_Tako_town%2C_Chiba.jpg", "page": "https://commons.wikimedia.org/wiki/File:Bocchi_in_Tako_town%2C_Chiba.jpg", "caption": "畑で落花生をかわかす「ぼっち」（多古町）", "credit": "写真：On-chan／CC0（Wikimedia Commons）"},
+        "京葉工業地域": {"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Keiyo_Coastal_Industrial_Region_02.jpg/960px-Keiyo_Coastal_Industrial_Region_02.jpg", "page": "https://commons.wikimedia.org/wiki/File:Keiyo_Coastal_Industrial_Region_02.jpg", "caption": "京葉工業地域の工場と港", "credit": "写真：Σ64／CC BY 4.0（Wikimedia Commons）"},
+        "銚子の漁業": {"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Choshi_Fishing_Port_02.jpg/960px-Choshi_Fishing_Port_02.jpg", "page": "https://commons.wikimedia.org/wiki/File:Choshi_Fishing_Port_02.jpg", "caption": "銚子漁港", "credit": "写真：Higa4／CC0（Wikimedia Commons）"},
+    },
+    "13": {
+        "狭山丘陵": {"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Sayama-from-rokudousan.JPG/960px-Sayama-from-rokudousan.JPG", "page": "https://commons.wikimedia.org/wiki/File:Sayama-from-rokudousan.JPG", "caption": "六道山公園から見た狭山丘陵", "credit": "写真：Nyao148／CC BY-SA 3.0（Wikimedia Commons）"},
+        "多摩川": {"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Tama_River%2C_Japan%3B_August_2016_%2801%29.jpg/960px-Tama_River%2C_Japan%3B_August_2016_%2801%29.jpg", "page": "https://commons.wikimedia.org/wiki/File:Tama_River%2C_Japan%3B_August_2016_%2801%29.jpg", "caption": "多摩川の上流", "credit": "写真：雷太／CC BY 2.0（Wikimedia Commons）"},
+        "高尾山": {"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Mt.Takao_03.jpg/960px-Mt.Takao_03.jpg", "page": "https://commons.wikimedia.org/wiki/File:Mt.Takao_03.jpg", "caption": "城山から見た高尾山", "credit": "写真：Σ64／CC BY 3.0（Wikimedia Commons）"},
+        "印刷・出版": {"src": "https://upload.wikimedia.org/wikipedia/commons/0/05/Toppan_Plinting_%28Koishikawa_Bldg.%29.jpg", "page": "https://commons.wikimedia.org/wiki/File:Toppan_Plinting_%28Koishikawa_Bldg.%29.jpg", "caption": "文京区にある印刷会社のビル", "credit": "写真：Lombroso／パブリックドメイン（Wikimedia Commons）"},
+        "小松菜": {"src": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Komatsuna.jpg", "page": "https://commons.wikimedia.org/wiki/File:Komatsuna.jpg", "caption": "小松菜", "credit": "写真：日陰猫Joga／CC BY-SA 3.0（Wikimedia Commons）"},
+        "金融・商業": {"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Tokyo_Marunouchi01s3872.jpg/960px-Tokyo_Marunouchi01s3872.jpg", "page": "https://commons.wikimedia.org/wiki/File:Tokyo_Marunouchi01s3872.jpg", "caption": "丸の内のビル街", "credit": "写真：663highland／CC BY 2.5（Wikimedia Commons）"},
+    },
+    "14": {
+        "相模湾": {"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/SagamiBay.jpg/960px-SagamiBay.jpg", "page": "https://commons.wikimedia.org/wiki/File:SagamiBay.jpg", "caption": "鎌倉の近くから見た相模湾", "credit": "写真：P. Hughes／CC BY-SA 4.0（Wikimedia Commons）"},
+        "相模川": {"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/Sagamigawa.JPG/960px-Sagamigawa.JPG", "page": "https://commons.wikimedia.org/wiki/File:Sagamigawa.JPG", "caption": "高田橋から見た相模川", "credit": "写真：Σ64／CC BY-SA 3.0（Wikimedia Commons）"},
+        "丹沢山": {"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Mt.Tanzawa_from_Mt.Hudounomine.JPG/960px-Mt.Tanzawa_from_Mt.Hudounomine.JPG", "page": "https://commons.wikimedia.org/wiki/File:Mt.Tanzawa_from_Mt.Hudounomine.JPG", "caption": "不動ノ峰から見た丹沢山", "credit": "写真：Σ64／CC BY-SA 3.0（Wikimedia Commons）"},
+        "箱根山": {"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Hakone_Volcano_20121110.jpg/960px-Hakone_Volcano_20121110.jpg", "page": "https://commons.wikimedia.org/wiki/File:Hakone_Volcano_20121110.jpg", "caption": "箱根山のカルデラの中の山々", "credit": "写真：Batholith／パブリックドメイン（Wikimedia Commons）"},
+        "京浜工業地帯": {"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Keihin-Industrial-Area.jpg/960px-Keihin-Industrial-Area.jpg", "page": "https://commons.wikimedia.org/wiki/File:Keihin-Industrial-Area.jpg", "caption": "京浜工業地帯の工場と海", "credit": "写真：MaedaAkihiko／CC0（Wikimedia Commons）"},
+        "だいこん": {"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Miura_daikon_01.jpg/960px-Miura_daikon_01.jpg", "page": "https://commons.wikimedia.org/wiki/File:Miura_daikon_01.jpg", "caption": "三浦市の直売所の三浦だいこん", "credit": "写真：KQuhen／CC BY-SA 4.0（Wikimedia Commons）"},
     },
 }
 
