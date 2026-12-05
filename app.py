@@ -1000,7 +1000,7 @@ ARCHIVE_VERSION = "geography-prefecture-discovery-3"
 DESCRIPTIVE_VERSION = "geography-prefecture-discovery-4"
 TWO_QUESTION_VERSION = "geography-prefecture-discovery-5"
 VERSION = "geography-prefecture-discovery-6"
-CATALOG_REVISION = f"{VERSION}:prefecture-prompts"
+CATALOG_REVISION = f"{VERSION}:question-pools-1"
 # 年齢の帯は、ホームの年齢設定と単独利用の年齢選択で共通。
 AGE_BANDS = [(1, 6, 2), (7, 7, 4), (8, 9, 6), (10, 10, 8), (11, 100, 10)]
 SKILLS = {
@@ -2024,6 +2024,11 @@ VERIFIED_MAP_DATA = (
     "as9XaEVxWJzDnMfFf/mX/wPAMMp/"
 )
 VERIFIED_MAP = json.loads(decompress(b64decode(VERIFIED_MAP_DATA)))
+# Show only the common name of each mountain: drop other names in （） and the summit name in ＜＞.
+for _feature in (peak for _area in VERIFIED_MAP.values() for peak in _area.get("peaks", [])):
+    _feature["name"] = re.split("[（＜(<]", _feature["name"])[0].strip()
+    if _feature.get("reading"):
+        _feature["reading"] = re.split("[（＜(<]", _feature["reading"])[0].strip()
 
 # Shared land boundaries in the app's prefecture geometry.
 LAND_NEIGHBORS = {
@@ -2588,10 +2593,109 @@ def prefecture_quiz(pid):
     return [capital, terrain, industry]
 
 
+RIVER_READINGS = dict(row.split(":") for row in """
+九頭竜川:くずりゅうがわ 信濃川:しなのがわ 利根川:とねがわ 北上川:きたかみがわ 千代川:せんだいがわ
+吉井川:よしいがわ 吉野川:よしのがわ 多摩川:たまがわ 大井川:おおいがわ 大和川:やまとがわ
+大淀川:おおよどがわ 大野川:おおのがわ 天塩川:てしおがわ 天竜川:てんりゅうがわ 太田川:おおたがわ
+宮川:みやがわ 富士川:ふじかわ 岩木川:いわきがわ 川内川:せんだいがわ 庄川:しょうがわ
+手取川:てどりがわ 斐伊川:ひいかわ 旭川:あさひがわ 最上川:もがみがわ 木曽川:きそがわ
+江の川:ごうのかわ 淀川:よどがわ 渡川:わたりがわ 熊野川:くまのがわ 球磨川:くまがわ
+相模川:さがみがわ 矢作川:やはぎがわ 石狩川:いしかりがわ 筑後川:ちくごがわ 米代川:よねしろがわ
+紀の川:きのかわ 肱川:ひじかわ 荒川:あらかわ 那珂川:なかがわ 阿武隈川:あぶくまがわ
+阿賀野川:あがのがわ 雄物川:おものがわ 鬼怒川:きぬがわ 黒部川:くろべがわ
+""".split())
+
+
+def quiz_label(name, reading):
+    return name if not reading or name == reading or "（" in name or re.fullmatch(r"[ぁ-ヿー]+", name) else f"{name}（{reading}）"
+
+
+def prefecture_question_pool(pid, base):
+    """Every landform and industry shown for the prefecture can be asked; the app rotates them."""
+    info = PREFECTURE_INFO[pid]
+    name = info["name"]
+    region = region_of(pid)[0]
+    others = sorted((other for other in PREFECTURE_INFO if other != pid),
+                    key=lambda other: (region_of(other)[0] != region, abs(int(other) - int(pid))))
+    capital, terrain, industry = base
+    rivers = [r for r in VERIFIED_MAP[pid]["rivers"] if r["name"] in CORE_RIVERS and r["name"] != info["land"]]
+    peaks = [p for p in VERIFIED_MAP[pid]["peaks"] if p["name"] in CORE_PEAKS and p["name"] != info["land"]]
+    own_rivers = {r["name"] for r in VERIFIED_MAP[pid]["rivers"]}
+    own_peaks = {p["name"] for p in VERIFIED_MAP[pid]["peaks"]}
+
+    def feature_question(code, index, kind, feature, reading, other_features, explanation):
+        choices = {feature: reading}
+        for other in others:
+            for item, item_reading in other_features(other):
+                choices.setdefault(item, item_reading)
+                if len(choices) == 3:
+                    break
+            if len(choices) == 3:
+                break
+        return dict(id=f"geography.discovery.{pid}.quiz3.{code}.{index}",
+                    prompt=f"{name}の地図にあった{kind}は？",
+                    options=[quiz_label(n, r) for n, r in choices.items()], readings=list(choices.values()),
+                    correct="0", skill="map", explanation=explanation)
+
+    map_pool = [terrain]
+    seen = set()
+    for index, river in enumerate(rivers, 1):
+        if river["name"] in seen:
+            continue
+        seen.add(river["name"])
+        map_pool.append(feature_question("river", index, "川", river["name"], RIVER_READINGS.get(river["name"], ""),
+            lambda other: [(r["name"], RIVER_READINGS.get(r["name"], "")) for r in VERIFIED_MAP[other]["rivers"]
+                           if r["name"] in CORE_RIVERS and r["name"] not in own_rivers],
+            f"{river['name']}は、{name}の地図で青い線で示した川です。"))
+    for index, peak in enumerate(peaks, 1):
+        if peak["name"] in seen:
+            continue
+        seen.add(peak["name"])
+        map_pool.append(feature_question("peak", index, "山", peak["name"], peak.get("reading", ""),
+            lambda other: [(p["name"], p.get("reading", "")) for p in VERIFIED_MAP[other]["peaks"]
+                           if p["name"] in CORE_PEAKS and p["name"] not in own_peaks],
+            f"{peak['name']}は、{name}の地図で山のマークで示した山です。"))
+
+    stories = EXAM_STORIES[pid]
+    if pid in INDUSTRY_QUIZ_QUESTIONS:
+        covered = INDUSTRY_QUIZ_QUESTIONS[pid][0]
+    else:
+        covered = next((i for i, q in enumerate(EXAM_QUESTIONS[pid])
+                        if q["explanation"] == industry["explanation"]), None)
+    industry_pool = [industry]
+    own_names = {story["name"] for story in stories}
+    for index, story in enumerate(stories):
+        if index == covered:
+            continue
+        choices = {story["name"]: story["reading"]}
+        for other in others:
+            for item in EXAM_STORIES[other]:
+                if item["category"] != story["category"] and item["name"] not in own_names:
+                    choices.setdefault(item["name"], item["reading"])
+                    break
+            if len(choices) == 3:
+                break
+        industry_pool.append(dict(
+            id=f"geography.discovery.{pid}.quiz3.industry.{index + 1}",
+            prompt=prefecture_prompt(name, f"{story['place']['label']}で、地図で学んだ産業・特産品は？"),
+            options=[quiz_label(n, r) for n, r in choices.items()], readings=list(choices.values()),
+            correct="0", skill="industry", explanation=story["intro"]))
+    return {"capital": [capital], "map": map_pool, "industry": industry_pool}
+
+
+def quiz_question(pid, index, ident):
+    pool = DISCOVERY[pid]["question_pool"][QUIZ_SKILLS[index]]
+    for question in pool:
+        if question["id"] == ident:
+            return question
+    raise ValueError("invalid question")
+
+
 DISCOVERY = {
     pid: {**{key: info[key] for key in ("name", "reading", "capital", "capital_reading", "land", "land_reading", "kind", "climate")},
           "capital_point": project(pid, CAPITAL_POINTS[pid]),
           "land_point": project(pid, info["place"]), "questions": prefecture_quiz(pid),
+          "question_pool": prefecture_question_pool(pid, prefecture_quiz(pid)),
           "previous_questions": [
               {**q, "prompt": prefecture_prompt(info["name"], q["prompt"])} for q in EXAM_QUESTIONS[pid]
           ],
@@ -2618,7 +2722,7 @@ def catalog():
     for ident, menu in MENUS.items():
         yield entry("menu", ident, menu)
     for pid, info in DISCOVERY.items():
-        for q in info["questions"]:
+        for q in [q for skill in QUIZ_SKILLS for q in info["question_pool"][skill]]:
             yield entry("question", q["id"], dict(
                 question_id=q["id"], prompt=q["prompt"], label=q["prompt"], skill_ids=[f"geography.discovery.{q['skill']}"],
                 question_family_id=f"geography.discovery.{q['skill']}", prefecture_id=pid,
@@ -2780,7 +2884,7 @@ def build_records(raw, profile, assignment=None, now=None):
     else:
         sources = DISCOVERY[pid]["questions"]
     for index, item in enumerate(items):
-        question = sources[index]
+        question = quiz_question(pid, index, item.get("id")) if content_version == VERSION else sources[index]
         at = parse(item["shown"])
         options = item["options"]
         if (not previous <= at <= hi or item["id"] != question["id"]
@@ -3693,7 +3797,26 @@ function placed() { return attempt.actions.some(a => a.type === "placement" && a
 function containsHint() { return attempt.actions.some(a => a.type === "hint"); }
 function info() { return args.discovery[attempt.pref]; }
 function quizQuestions() {
-  return attempt.content_version === args.previous_version ? info().previous_questions : info().questions;
+  if (attempt.content_version === args.previous_version) return info().previous_questions;
+  const pool = info().question_pool;
+  // Attempts begun before rotation keep their fixed questions.
+  if (!pool || (!attempt.quiz_ids && attempt.questions.length)) return info().questions;
+  if (!attempt.quiz_ids) attempt.quiz_ids = chooseQuizIds(pool);
+  const skills = ["capital", "map", "industry"];
+  return attempt.quiz_ids.map((id, i) => pool[skills[i]].find(q => q.id === id) || pool[skills[i]][0]);
+}
+// Least-asked question first in each group (ties at random), so every landform and industry comes up.
+function chooseQuizIds(pool) {
+  const counts = load("quiz-counts") || {};
+  const ids = ["capital", "map", "industry"].map(skill => {
+    const group = pool[skill];
+    const least = Math.min(...group.map(q => counts[q.id] || 0));
+    const candidates = group.filter(q => (counts[q.id] || 0) === least);
+    return candidates[Math.floor(Math.random() * candidates.length)].id;
+  });
+  for (const id of ids) counts[id] = (counts[id] || 0) + 1;
+  save("quiz-counts", counts);
+  return ids;
 }
 function canStartQuiz() { return attempt?.phase === "explore" && didOpen("land") && didOpen("industry"); }
 function didOpen(key) { return attempt.actions.some(a => a.type === "explore" && a.feature === key); }
@@ -4430,6 +4553,7 @@ function nextQuestion() {
   if (attempt.questions.length >= total) { finish("completed"); return; }
   const q = quizQuestions()[attempt.questions.length];
   attempt.questions.push({id:q.id, shown:time(), options:shuffled(["0","1","2"])});
+  persist();
   showQuestion();
   $("quiz-prompt").focus({preventScroll:true});
   readCurrent();
