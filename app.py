@@ -3483,10 +3483,23 @@ function selectOwner(next) {
   }
   showMenu();
 }
+let lastGoTop = null;
 function receive(event) {
   if (event.source !== parent || event.data?.type !== "streamlit:render") return;
   const oldGraduation = JSON.stringify(args?.graduated_units || []);
   args = event.data.args;
+  const goTop = args.go_top || 0;
+  if (lastGoTop === null) lastGoTop = goTop;
+  else if (goTop !== lastGoTop) {
+    lastGoTop = goTop;
+    if (prefectures && stage !== "menu") {
+      stopTime();
+      regionTest = null;
+      persist();
+      showMenu();
+      $("region-heading")?.focus({preventScroll:true});
+    }
+  }
   if (!prefectures) init();
   else if (stage === "menu" && oldGraduation !== JSON.stringify(args.graduated_units || [])) showMenu();
   const ack = args.ack;
@@ -5358,7 +5371,13 @@ def main():
         state["catalog_status"] = dict(operation="catalog", stage="catalog", outcome=outcome,
                                        code=fields.pop("http_status", None),
                                        ms=round((perf_counter()-start)*1000), **fields)
-    st.link_button("← ちょこまなへ", hub_return_url())
+    back_col, top_col, _ = st.columns([1.3, 1.3, 5], gap="small")
+    with back_col:
+        st.link_button("← ちょこまなへ", hub_return_url(), use_container_width=True)
+    with top_col:
+        # Tells the map app to return to its course menu; the current attempt stays resumable.
+        if st.button("⌂ トップに戻る", key="geography_go_top", use_container_width=True):
+            state["go_top"] = state.get("go_top", 0) + 1
     build = hashlib.sha256(FRONTEND_HTML.encode("utf-8")).hexdigest()[:16]
     component = declare_component(f"chokomana_geography_{build}", path=frontend_folder(FRONTEND_HTML).name)
     profile = state.get('profile') if configured else None
@@ -5369,7 +5388,7 @@ def main():
     message = component(graduated_units=state.get('_cm_graduation_units', []), map=MAP, discovery=DISCOVERY, menus=list(MENUS.values()),
         version=VERSION, previous_version=TWO_QUESTION_VERSION, previous_menus=list(TWO_QUESTION_MENUS.values()),
         region_test_menu=REGION_TEST_MENU, region_test_version=REGION_TEST_VERSION,
-        build=build, age=state.get("age"),
+        build=build, age=state.get("age"), go_top=state.get("go_top", 0),
         configured=configured, profile=state.get("profile"),
         plan_launch=bool(state.get("launch")), assignment=state.get("assignment"), ack=state.get("ack"), catalog_status=state.get("catalog_status"),
         key="geography_" + state.get("launch", "standalone")[:16], default=None)
