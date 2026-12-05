@@ -2618,6 +2618,36 @@ LAND_NOTES = {
         "天塩川": "北海道の北部を北へ流れ、日本海に注ぐ川です。長さは約256キロメートルで、北海道で2番目に長い川です。",
         "大雪山": "北海道のまん中にある、たくさんの山の集まりです。いちばん高い旭岳（2,291メートル）は、北海道でいちばん高い山です。",
         "利尻山": "北海道の北の海にうかぶ利尻島にある山（1,721メートル）です。島そのものが1つの火山でできていて、海の上に大きくそびえています。",
+    },    "02": {
+        "津軽平野": "青森県の西部、岩木川の流れにそって広がる平野です。米づくりがさかんで、まわりの山すそではりんごも育てられています。",
+        "岩木川": "白神山地から流れ出し、津軽平野を通って十三湖から日本海に注ぐ、青森県のおもな川です。",
+        "岩木山": "津軽平野に1つだけ高くそびえる、青森県でいちばん高い山です。形が整っていて、どこから見てもよく目立ちます。",
+    },
+    "03": {
+        "北上川": "岩手県の北部から南へ流れ、宮城県を通って太平洋に注ぐ、東北地方でいちばん長い川です。長さは約249キロメートルです。",
+        "岩手山": "盛岡市の北西にそびえる火山で、岩手県でいちばん高い山（2,038メートル）です。",
+        "栗駒山": "岩手県・宮城県・秋田県の3つの県にまたがる火山です。秋の紅葉がとても美しい山です。",
+    },
+    "04": {
+        "仙台平野": "宮城県の太平洋側に広がる、東北地方でいちばん大きな平野です。北上川や阿武隈川などが運んだ土でできていて、米づくりがさかんです。",
+        "蔵王山": "宮城県と山形県のさかいにある火山の集まりです。山頂の近くには「お釜」とよばれる火口にできた湖があります。",
+    },
+    "05": {
+        "横手盆地": "秋田県の内陸にある、山にかこまれた広い盆地です。雪がたくさんふりますが、雪どけ水と夏の暑さをいかして米づくりがさかんです。",
+        "雄物川": "秋田県の南の山から北へ流れ、横手盆地や秋田平野を通って、秋田市で日本海に注ぐ川です。",
+        "米代川": "秋田県の北部を西へ流れ、能代市で日本海に注ぐ川です。流域は秋田杉の産地として知られています。",
+    },
+    "06": {
+        "山形盆地": "山形県のまん中にある、山にかこまれた盆地です。夏は暑く、昼と夜の気温の差が大きいので、さくらんぼなどの果物づくりがさかんです。",
+        "最上川": "山形県だけを流れて日本海に注ぐ川です。1つの県だけを流れる川としては、日本でいちばん長い川です。",
+        "月山": "山形県のまん中にある、なだらかな形の大きな火山（1,984メートル）です。夏まで雪が残ります。",
+        "鳥海山": "山形県と秋田県のさかいにある火山（2,236メートル）で、東北地方で2番目に高い山です。",
+    },
+    "07": {
+        "福島盆地": "福島県の北部にある、山にかこまれた盆地です。阿武隈川が流れ、水はけのよい土地と夏の暑さをいかして、桃などの果物づくりがさかんです。",
+        "阿武隈川": "福島県の南部から北へ流れ、福島盆地を通って、宮城県で太平洋に注ぐ川です。",
+        "磐梯山": "猪苗代湖の北にそびえる火山（1,816メートル）です。明治時代の大きな噴火で山の形が変わり、たくさんの湖や沼ができました。",
+        "燧ヶ岳": "尾瀬にある火山で、東北地方でいちばん高い山（2,356メートル）です。",
     },
 }
 
@@ -2719,6 +2749,49 @@ FEATURE_PHOTOS = {
         "根釧台地の酪農": {"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/%E6%AD%A6%E4%BD%90%E5%B2%B3%E3%81%A8%E7%89%9B_-_Mount_Musa_with_cows_-_panoramio.jpg/960px-%E6%AD%A6%E4%BD%90%E5%B2%B3%E3%81%A8%E7%89%9B_-_Mount_Musa_with_cows_-_panoramio.jpg", "page": "https://commons.wikimedia.org/wiki/File:%E6%AD%A6%E4%BD%90%E5%B2%B3%E3%81%A8%E7%89%9B_-_Mount_Musa_with_cows_-_panoramio.jpg", "caption": "中標津町の牧草地で草を食べる乳牛", "credit": "写真：shinohal／CC BY-SA 3.0（Wikimedia Commons）"},
         "石狩平野の米": {"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/Takikawa_view_from_glider.jpg/960px-Takikawa_view_from_glider.jpg", "page": "https://commons.wikimedia.org/wiki/File:Takikawa_view_from_glider.jpg", "caption": "滝川市の上空から見た石狩川と色づいた田んぼ", "credit": "写真：Soica2001／パブリックドメイン（Wikimedia Commons）"},
         "ホタテガイ": {"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Japan_sea_animal%2C_Ezo_giant_scallop_%28Mizuhopecten_yessoensis%29_%2815152229484%29.jpg/960px-Japan_sea_animal%2C_Ezo_giant_scallop_%28Mizuhopecten_yessoensis%29_%2815152229484%29.jpg", "page": "https://commons.wikimedia.org/wiki/File:Japan_sea_animal%2C_Ezo_giant_scallop_%28Mizuhopecten_yessoensis%29_%2815152229484%29.jpg", "caption": "生きているホタテガイ", "credit": "写真：harum.koh／CC BY-SA 2.0（Wikimedia Commons）"},
+    },
+    "02": {
+        "津軽平野": {"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Find47_Aomori-Golden_carpet_and_Mt._Iwaki-m.jpg/960px-Find47_Aomori-Golden_carpet_and_Mt._Iwaki-m.jpg", "page": "https://commons.wikimedia.org/wiki/File:Find47_Aomori-Golden_carpet_and_Mt._Iwaki-m.jpg", "caption": "色づいた田んぼの向こうにそびえる岩木山と津軽平野", "credit": "写真：mko294／CC BY 4.0（Wikimedia Commons）"},
+        "岩木川": {"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/Iwaki_River_Goshogawara.jpg/960px-Iwaki_River_Goshogawara.jpg", "page": "https://commons.wikimedia.org/wiki/File:Iwaki_River_Goshogawara.jpg", "caption": "五所川原市から見た岩木川", "credit": "写真：Bakkai／CC BY-SA 3.0（Wikimedia Commons）"},
+        "岩木山": {"src": "https://upload.wikimedia.org/wikipedia/commons/d/d9/Iwakisan_02.jpg", "page": "https://commons.wikimedia.org/wiki/File:Iwakisan_02.jpg", "caption": "弘前市から見た岩木山", "credit": "写真：ak15／CC BY 3.0（Wikimedia Commons）"},
+        "りんご": {"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Apple_orchard_and_Mt._Iwaki%2C_autumn_2018.jpg/960px-Apple_orchard_and_Mt._Iwaki%2C_autumn_2018.jpg", "page": "https://commons.wikimedia.org/wiki/File:Apple_orchard_and_Mt._Iwaki%2C_autumn_2018.jpg", "caption": "岩木山のふもとのりんご畑", "credit": "写真：掬茶／CC BY-SA 4.0（Wikimedia Commons）"},
+        "ホタテガイ養殖": {"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Aomori_prefecture_Hiranai_town_Mutsu_Bay_scallops_IMG_6893.jpg/960px-Aomori_prefecture_Hiranai_town_Mutsu_Bay_scallops_IMG_6893.jpg", "page": "https://commons.wikimedia.org/wiki/File:Aomori_prefecture_Hiranai_town_Mutsu_Bay_scallops_IMG_6893.jpg", "caption": "陸奥湾（平内町）でとれたホタテガイ", "credit": "写真：あおもりくま／CC BY-SA 4.0（Wikimedia Commons）"},
+    },
+    "03": {
+        "北上川": {"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Morioka_and_Mount_Iwate_and_River_Kitakami_in_May_2019.jpg/960px-Morioka_and_Mount_Iwate_and_River_Kitakami_in_May_2019.jpg", "page": "https://commons.wikimedia.org/wiki/File:Morioka_and_Mount_Iwate_and_River_Kitakami_in_May_2019.jpg", "caption": "盛岡市を流れる北上川と岩手山", "credit": "写真：Yuichi Shiraishi／CC BY-SA 4.0（Wikimedia Commons）"},
+        "岩手山": {"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Mount_Iwate_seen_from_Shiwa_Castle_202505.jpg/960px-Mount_Iwate_seen_from_Shiwa_Castle_202505.jpg", "page": "https://commons.wikimedia.org/wiki/File:Mount_Iwate_seen_from_Shiwa_Castle_202505.jpg", "caption": "盛岡市の志波城跡から見た岩手山", "credit": "写真：掬茶／CC BY-SA 4.0（Wikimedia Commons）"},
+        "栗駒山": {"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/%E5%90%8D%E6%AE%8B%E3%83%B6%E5%8E%9F%E3%81%8B%E3%82%89%E3%81%AE%E9%A0%88%E5%B7%9D%E5%B2%B3%EF%BC%88%E6%A0%97%E9%A7%92%E5%B1%B1%EF%BC%89_Peak_Sukawa%28Mt._Kurikoma%29_from_Nagoriga-hara_marsh_-_panoramio.jpg/960px-%E5%90%8D%E6%AE%8B%E3%83%B6%E5%8E%9F%E3%81%8B%E3%82%89%E3%81%AE%E9%A0%88%E5%B7%9D%E5%B2%B3%EF%BC%88%E6%A0%97%E9%A7%92%E5%B1%B1%EF%BC%89_Peak_Sukawa%28Mt._Kurikoma%29_from_Nagoriga-hara_marsh_-_panoramio.jpg", "page": "https://commons.wikimedia.org/wiki/File:%E5%90%8D%E6%AE%8B%E3%83%B6%E5%8E%9F%E3%81%8B%E3%82%89%E3%81%AE%E9%A0%88%E5%B7%9D%E5%B2%B3%EF%BC%88%E6%A0%97%E9%A7%92%E5%B1%B1%EF%BC%89_Peak_Sukawa%28Mt._Kurikoma%29_from_Nagoriga-hara_marsh_-_panoramio.jpg", "caption": "名残ヶ原から見た栗駒山", "credit": "写真：Tomofumi Sato／CC BY-SA 3.0（Wikimedia Commons）"},
+        "わかめ養殖": {"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/CSIRO_ScienceImage_952_Undaria_pinnatifida_Japanese_kelp.jpg/960px-CSIRO_ScienceImage_952_Undaria_pinnatifida_Japanese_kelp.jpg", "page": "https://commons.wikimedia.org/wiki/File:CSIRO_ScienceImage_952_Undaria_pinnatifida_Japanese_kelp.jpg", "caption": "海藻のわかめ（撮影は日本以外）", "credit": "写真：CSIRO／CC BY 3.0（Wikimedia Commons）"},
+        "南部鉄器": {"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Nambu_Tetsubin.jpg/960px-Nambu_Tetsubin.jpg", "page": "https://commons.wikimedia.org/wiki/File:Nambu_Tetsubin.jpg", "caption": "南部鉄器の鉄びん", "credit": "写真：Misakubo／CC BY-SA 3.0（Wikimedia Commons）"},
+    },
+    "04": {
+        "仙台平野": {"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/20090719%E4%BB%99%E5%8F%B0%E5%B9%B3%E9%87%8E.jpg/960px-20090719%E4%BB%99%E5%8F%B0%E5%B9%B3%E9%87%8E.jpg", "page": "https://commons.wikimedia.org/wiki/File:20090719%E4%BB%99%E5%8F%B0%E5%B9%B3%E9%87%8E.jpg", "caption": "空から見た仙台平野（手前は仙台空港）", "credit": "写真：BehBeh／CC BY-SA 3.0（Wikimedia Commons）"},
+        "蔵王山": {"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Mount_Za%C5%8D_and_Sakura_01.jpg/960px-Mount_Za%C5%8D_and_Sakura_01.jpg", "page": "https://commons.wikimedia.org/wiki/File:Mount_Za%C5%8D_and_Sakura_01.jpg", "caption": "白石川の桜並木と雪の蔵王山", "credit": "写真：ChampagneFight／パブリックドメイン（Wikimedia Commons）"},
+        "大崎平野の米": {"src": "https://upload.wikimedia.org/wikipedia/commons/1/18/%C5%8Csaki_K%C5%8Ddo.jpeg", "page": "https://commons.wikimedia.org/wiki/File:%C5%8Csaki_K%C5%8Ddo.jpeg", "caption": "大崎市古川付近の田んぼ（大崎耕土）", "credit": "写真：Indiana jo／CC0（Wikimedia Commons）"},
+        "カキ養殖": {"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Matsushima_%282005%29_17.jpg/960px-Matsushima_%282005%29_17.jpg", "page": "https://commons.wikimedia.org/wiki/File:Matsushima_%282005%29_17.jpg", "caption": "松島湾のカキの養殖いかだ", "credit": "写真：LBM1948／CC BY-SA 4.0（Wikimedia Commons）"},
+    },
+    "05": {
+        "横手盆地": {"src": "https://upload.wikimedia.org/wikipedia/commons/b/b0/Yokote_Basin_Relief_Map%2C_SRTM-1.jpg", "page": "https://commons.wikimedia.org/wiki/File:Yokote_Basin_Relief_Map%2C_SRTM-1.jpg", "caption": "色で高さを表した横手盆地の地形図（緑が低い土地）", "credit": "写真：Batholith／パブリックドメイン（Wikimedia Commons）"},
+        "雄物川": {"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Omono_River_at_Yuwa%2C_Akita.jpg/960px-Omono_River_at_Yuwa%2C_Akita.jpg", "page": "https://commons.wikimedia.org/wiki/File:Omono_River_at_Yuwa%2C_Akita.jpg", "caption": "秋田市雄和を流れる雄物川", "credit": "写真：掬茶／CC BY-SA 4.0（Wikimedia Commons）"},
+        "米代川": {"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Yoneshiro_River_201911.jpg/960px-Yoneshiro_River_201911.jpg", "page": "https://commons.wikimedia.org/wiki/File:Yoneshiro_River_201911.jpg", "caption": "大きく曲がって流れる米代川（能代市二ツ井町）", "credit": "写真：Wc018／CC BY-SA 4.0（Wikimedia Commons）"},
+        "秋田平野の米": {"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Akita_Plain_and_Oga_Mountains_002.jpg/960px-Akita_Plain_and_Oga_Mountains_002.jpg", "page": "https://commons.wikimedia.org/wiki/File:Akita_Plain_and_Oga_Mountains_002.jpg", "caption": "秋田平野の田んぼ", "credit": "写真：掬茶／CC BY-SA 4.0（Wikimedia Commons）"},
+        "秋田杉": {"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Sugi_plantation_along_the_Yoneshiro_River%2C_Akita_Pref%2C_Japan.jpg/960px-Sugi_plantation_along_the_Yoneshiro_River%2C_Akita_Pref%2C_Japan.jpg", "page": "https://commons.wikimedia.org/wiki/File:Sugi_plantation_along_the_Yoneshiro_River%2C_Akita_Pref%2C_Japan.jpg", "caption": "米代川ぞいの秋田杉の林（能代市）", "credit": "写真：掬茶／CC BY-SA 4.0（Wikimedia Commons）"},
+    },
+    "06": {
+        "山形盆地": {"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Yachiyo-dai-park_view_JIONJI_SAGAE_YAMAGATA2015.jpg/960px-Yachiyo-dai-park_view_JIONJI_SAGAE_YAMAGATA2015.jpg", "page": "https://commons.wikimedia.org/wiki/File:Yachiyo-dai-park_view_JIONJI_SAGAE_YAMAGATA2015.jpg", "caption": "寒河江市の公園から見た山形盆地", "credit": "写真：Tourisu-garin／パブリックドメイン（Wikimedia Commons）"},
+        "最上川": {"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Tozawa_Mogami_Gorge_Of_Mogami_River_1.JPG/960px-Tozawa_Mogami_Gorge_Of_Mogami_River_1.JPG", "page": "https://commons.wikimedia.org/wiki/File:Tozawa_Mogami_Gorge_Of_Mogami_River_1.JPG", "caption": "戸沢村の最上峡を流れる最上川", "credit": "写真：京浜にけ／CC BY-SA 3.0（Wikimedia Commons）"},
+        "月山": {"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Gassan_%285693125340%29.jpg/960px-Gassan_%285693125340%29.jpg", "page": "https://commons.wikimedia.org/wiki/File:Gassan_%285693125340%29.jpg", "caption": "鶴岡市側から見た月山", "credit": "写真：Jun K／CC BY-SA 2.0（Wikimedia Commons）"},
+        "鳥海山": {"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Mount_Ch%C5%8Dkai_%282017-05-19%29_-_Flickr.jpg/960px-Mount_Ch%C5%8Dkai_%282017-05-19%29_-_Flickr.jpg", "page": "https://commons.wikimedia.org/wiki/File:Mount_Ch%C5%8Dkai_%282017-05-19%29_-_Flickr.jpg", "caption": "南西から見た鳥海山", "credit": "写真：kyohei ito／CC BY-SA 2.0（Wikimedia Commons）"},
+        "さくらんぼ": {"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/%E5%93%81%E7%A8%AE%E4%BD%90%E8%97%A4%E9%8C%A6.JPG/960px-%E5%93%81%E7%A8%AE%E4%BD%90%E8%97%A4%E9%8C%A6.JPG", "page": "https://commons.wikimedia.org/wiki/File:%E5%93%81%E7%A8%AE%E4%BD%90%E8%97%A4%E9%8C%A6.JPG", "caption": "さくらんぼ（佐藤錦）", "credit": "写真：Qwert1234／CC BY-SA 4.0（Wikimedia Commons）"},
+        "庄内平野の米": {"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/%E5%BA%84%E5%86%85%E5%B9%B3%E9%87%8E%EF%BC%9AShonai_Plains_-_panoramio.jpg/960px-%E5%BA%84%E5%86%85%E5%B9%B3%E9%87%8E%EF%BC%9AShonai_Plains_-_panoramio.jpg", "page": "https://commons.wikimedia.org/wiki/File:%E5%BA%84%E5%86%85%E5%B9%B3%E9%87%8E%EF%BC%9AShonai_Plains_-_panoramio.jpg", "caption": "山の上から見た庄内平野", "credit": "写真：purivve／CC BY-SA 3.0（Wikimedia Commons）"},
+    },
+    "07": {
+        "福島盆地": {"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Fukushima_Basin_from_Mt.Azuma-kofuji_01.jpg/960px-Fukushima_Basin_from_Mt.Azuma-kofuji_01.jpg", "page": "https://commons.wikimedia.org/wiki/File:Fukushima_Basin_from_Mt.Azuma-kofuji_01.jpg", "caption": "吾妻小富士から見た福島盆地", "credit": "写真：Σ64／CC BY 3.0（Wikimedia Commons）"},
+        "阿武隈川": {"src": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Abukuma_River%2C_Fukushima_City%2C_Japan.JPG", "page": "https://commons.wikimedia.org/wiki/File:Abukuma_River%2C_Fukushima_City%2C_Japan.JPG", "caption": "福島市を流れる阿武隈川", "credit": "写真：Brian Adler／パブリックドメイン（Wikimedia Commons）"},
+        "磐梯山": {"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Mt.Bandai_10.jpg/960px-Mt.Bandai_10.jpg", "page": "https://commons.wikimedia.org/wiki/File:Mt.Bandai_10.jpg", "caption": "磐梯山", "credit": "写真：Σ64／CC BY 3.0（Wikimedia Commons）"},
+        "燧ヶ岳": {"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Mt.Hiuchigatake_17.jpg/960px-Mt.Hiuchigatake_17.jpg", "page": "https://commons.wikimedia.org/wiki/File:Mt.Hiuchigatake_17.jpg", "caption": "尾瀬沼から見た燧ヶ岳", "credit": "写真：Σ64／CC BY 3.0（Wikimedia Commons）"},
+        "桃": {"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/%E3%82%82%E3%82%82_%282756080445%29.jpg/960px-%E3%82%82%E3%82%82_%282756080445%29.jpg", "page": "https://commons.wikimedia.org/wiki/File:%E3%82%82%E3%82%82_%282756080445%29.jpg", "caption": "箱に入った桃（撮影地は不明）", "credit": "写真：Tamaki Sono／CC BY 2.0（Wikimedia Commons）"},
+        "会津盆地の米": {"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/%E4%BC%9A%E6%B4%A5%E7%9B%86%E5%9C%B0_%E4%BC%9A%E6%B4%A5%E8%8B%A5%E6%9D%BE_-_panoramio.jpg/960px-%E4%BC%9A%E6%B4%A5%E7%9B%86%E5%9C%B0_%E4%BC%9A%E6%B4%A5%E8%8B%A5%E6%9D%BE_-_panoramio.jpg", "page": "https://commons.wikimedia.org/wiki/File:%E4%BC%9A%E6%B4%A5%E7%9B%86%E5%9C%B0_%E4%BC%9A%E6%B4%A5%E8%8B%A5%E6%9D%BE_-_panoramio.jpg", "caption": "会津若松市付近の会津盆地の田んぼ", "credit": "写真：Arichika Taniguchi／CC BY-SA 3.0（Wikimedia Commons）"},
     },
 }
 
