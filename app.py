@@ -4598,6 +4598,21 @@ FEATURE_PHOTOS = {
     },
 }
 
+# 県章の由来から加えた山の写真（Wikimedia Commons）。
+FEATURE_PHOTOS.setdefault("10", {}).update({
+    "榛名山": {"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Mount_Haruna_view_from_Hokkitsu_Onsen_Tachibana_no_sato_Shiroyama.jpg/960px-Mount_Haruna_view_from_Hokkitsu_Onsen_Tachibana_no_sato_Shiroyama.jpg",
+              "page": "https://commons.wikimedia.org/wiki/File:Mount_Haruna_view_from_Hokkitsu_Onsen_Tachibana_no_sato_Shiroyama.jpg",
+              "caption": "渋川市から見た榛名山", "credit": "写真：Qurren／CC BY-SA 4.0（Wikimedia Commons）"},
+    "妙義山": {"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Mt-myogi-in-summer.jpg/960px-Mt-myogi-in-summer.jpg",
+              "page": "https://commons.wikimedia.org/wiki/File:Mt-myogi-in-summer.jpg",
+              "caption": "南から見た妙義山のごつごつした岩山", "credit": "写真：Jesse Fuller／GFDL（Wikimedia Commons）"},
+})
+FEATURE_PHOTOS.setdefault("46", {}).update({
+    "桜島": {"src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Sakurajima_from_kagoshima.jpg/960px-Sakurajima_from_kagoshima.jpg",
+            "page": "https://commons.wikimedia.org/wiki/File:Sakurajima_from_kagoshima.jpg",
+            "caption": "鹿児島市から見た桜島", "credit": "写真：Douglas Perkins／パブリックドメイン（Wikimedia Commons）"},
+})
+
 
 DISCOVERY = {
     pid: {**{key: info[key] for key in ("name", "reading", "capital", "capital_reading", "land", "land_reading", "kind", "climate")},
