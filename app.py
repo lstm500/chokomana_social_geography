@@ -2207,6 +2207,57 @@ EMBLEM_DATA = (
     "Ad3WphVOmG5MxmqWeqTC0QID4WSkB4MHvvc94LztZXzgP8ySaIRlbJxTbVmuKtlA8IlJgXWxg/MYZMGf5GH1VYb+XMeULK4haaanAssWHNm7nu9NPYWdrKdr"
     "qmgabKD/tXQ2yrz5W7n6f/8DhJlj6A=="
 )
+# 県章の意味。各都道府県の公式サイト・全国知事会「都道府県のシンボル」の説明を、子ども向けに短く言いかえたもの。
+EMBLEM_MEANINGS = dict(row.split("|", 1) for row in """
+01|開拓使（かいたくし）のころの旗の星を、7つの光をもつ「七光星（しちこうせい）」にしたもの。きびしい冬にたえた人たちの心と、北海道の未来を表しているよ。
+02|青森県の地形（ちけい）をもとにしたマーク。深い緑色は、のびていく希望と未来を表しているよ。
+03|「岩」の字をもとにしたマーク。住みよいふるさとへ進む岩手県を表しているよ。
+04|県の花「ミヤギノハギ」を図にして、「み」の字を表しているよ。3枚の葉には、発展・協力・ふるさとを大切にする心がこめられているよ。
+05|カタカナの「ア」をもとにしたマーク。県が発展していく姿を表しているよ。
+06|3つの山の形で、県の山々を表しているよ。同時に、最上川（もがみがわ）の流れも表しているよ。
+07|「ふくしま」の「ふ」の字をもとにしたマーク。みんなが仲よく協力して、発展していく姿を表しているよ。
+08|開きはじめたバラのつぼみの形。茨城の「茨（うばら）」はバラのことで、県の名前とつながりがあるよ。
+09|「栃」の字をもとにしたマーク。3本の矢印は、「木」の昔の字の形からとったものだよ。
+10|まん中に「群」の古い字、まわりに赤城山（あかぎさん）・榛名山（はるなさん）・妙義山（みょうぎさん）の3つの山をおいているよ。
+11|まが玉16個を丸くならべた形。まが玉は昔の人が大切にした玉で、太陽や力強さを表しているよ。
+12|カタカナの「チ」と「ハ」を組み合わせた形だよ。
+13|太陽を中心に、6つの方向へ光が出ているようす。日本の中心として発展する東京を表しているよ。
+14|「神奈川」の「神」の字をもとにしたマークだよ。
+15|まん中に「新」の字、そのまわりに「ガタ」の字を丸くならべた形。みんなの和と希望を表しているよ。
+16|富山のシンボルの立山（たてやま）の形のまん中に、「と」の字をおいているよ。
+17|「石川」の字と、石川県の形をもとにしたマーク。県の旗にも使われているよ。
+18|カタカナの「フクイ」を丸くしたマーク。ふた葉から若葉が出てくる姿に似ていて、発展の願いがこめられているよ。
+19|まわりは富士山と武田菱（たけだびし）。まん中は3つの「人」の字で「山」の形を作り、和と協力を表しているよ。
+20|カタカナの「ナ」を丸くして、飛ぶ鳥の形にしたもの。上は山、下は湖にうつる山を表しているよ。
+21|「岐」の字をもとにして、丸でかこんだマーク。丸は平和とまるくおさまることを表しているよ。
+22|富士山と静岡県の形を、曲線で表したマーク。力強く前に進む姿を表しているよ。
+23|「あいち」の字をもとにしたマーク。太平洋からのぼる朝日と波を表しているよ。
+24|「みえ」の「み」の字を力強くデザインしたもの。有名な真珠（しんじゅ）も表しているよ。
+25|カタカナの「シガ」を図にしたもの。まん中の丸いところは琵琶湖（びわこ）だよ。
+26|6枚の葉の形のまん中に、「京」の字を人の形のようにおいているよ。みんなのまとまりを表しているよ。
+27|豊臣秀吉（とよとみひでよし）の「千成（せんなり）びょうたん」を図にしたもの。上にのびる3つの丸は、希望・繁栄（はんえい）・調和を表しているよ。
+28|「兵庫」の「兵」の字をもとにしたマークだよ。
+29|カタカナの「ナ」をもとにしたマーク。外の丸は大和（やまと）の自然、内の丸は和の心を表しているよ。
+30|「わかやま」の「ワ」の字をデザインしたもの。みんなの和と、どんどん広がる発展を表しているよ。
+31|飛ぶ鳥の姿を、「とっとり」の「と」の字の形にしたもの。自由と平和を表しているよ。
+32|雲の形にした「マ」の字を4つ組み合わせて、「シマ」と読むよ。みんなのまとまりを表しているよ。
+33|「岡」の字を丸くデザインしたもの。みんなが力を合わせることを表しているよ。
+34|「ひろしま」の「ヒ」の字をもとにしたマーク。丸は、みんなの和と団結（だんけつ）を表しているよ。
+35|「山口」の字を、はばたく鳥の形にしたものだよ。
+36|「とくしま」の「とく」の字と、飛ぶ鳥を組み合わせた形だよ。
+37|「カガワ」の「カ」の字をもとに、香川の山の形と、オリーブの葉を表しているよ。
+38|赤は太陽とみかん、緑は石鎚山（いしづちさん）などの自然、青は瀬戸内海（せとないかい）を表しているよ。
+39|「とさ」の字をもとにしたマーク。まん中の白いところは「高知」の「コ」だよ。
+40|ひらがなの「ふ」と「く」を、梅の花の形にしたもの。5枚の花びらには平和や発展の願いがこめられているよ。
+41|3つの力を合わせた形。「三つの力（さか）」で「さが」を表しているよ。
+42|「ながさき」の「N」と、平和の鳥「はと」をデザインしたものだよ。
+43|カタカナの「ク」の字と、九州の形をもとにしたマーク。まん中の丸は、九州のまん中にある熊本県だよ。
+44|「大」の字を3つ組み合わせて丸くしたもの。力を合わせて平和に発展することを表しているよ。
+45|「日向（ひゅうが）」の字をもとに、「日」から「向」が3つの方向にのびる形だよ。
+46|鹿児島県の形をもとにしたマーク。まん中の丸は、火の島「桜島（さくらじま）」だよ。
+47|外の丸は海、白い丸は「おきなわ」の「O」と人の輪、内の丸は発展を表しているよ。
+""".strip().splitlines())
+EMBLEM_NAMES = {"13": ("紋章", "もんしょう"), "17": ("マーク", "まーく")}
 EMBLEMS = {
     pid: {"src": "data:image/png;base64," + data,
           "credit_url": "https://commons.wikimedia.org/wiki/File:" + file}
@@ -4148,12 +4199,20 @@ def prefecture_question_pool(pid, base):
                            for other in emblem_choices],
                   readings=[PREFECTURE_INFO[other]["reading"] for other in emblem_choices],
                   correct="0", skill="emblem", image="emblem",
-                  explanation=f"これは{name}の{emblem_label(name)}です。")
+                  explanation=f"これは{name}の{emblem_label(name, pid)}です。{EMBLEM_MEANINGS[pid]}")
     return {"capital": [capital], "emblem": [emblem], "map": map_pool, "industry": industry_pool}
 
 
-def emblem_label(name):
+def emblem_label(name, pid=None):
+    if pid in EMBLEM_NAMES:
+        return EMBLEM_NAMES[pid][0]
     return name[-1] + "章"
+
+
+def emblem_reading(name, pid=None):
+    if pid in EMBLEM_NAMES:
+        return EMBLEM_NAMES[pid][1]
+    return {"都": "としょう", "道": "どうしょう", "府": "ふしょう"}.get(name[-1], "けんしょう")
 
 
 def quiz_question(pid, index, ident, skills=QUIZ_SKILLS):
@@ -4510,8 +4569,11 @@ DISCOVERY = {
           "land_point": project(pid, info["place"]), "questions": prefecture_quiz(pid),
           "question_pool": prefecture_question_pool(pid, prefecture_quiz(pid)),
           "photos": FEATURE_PHOTOS.get(pid, {}),
-          "emblem": {**EMBLEMS[pid], "label": emblem_label(info["name"]),
-                     "reading": {"都": "としょう", "道": "どうしょう", "府": "ふしょう"}.get(info["name"][-1], "けんしょう")},
+          "emblem": {**EMBLEMS[pid], "label": emblem_label(info["name"], pid),
+                     "reading": emblem_reading(info["name"], pid), "meaning": EMBLEM_MEANINGS[pid],
+                     "near": sorted((other for other in PREFECTURE_INFO if other != pid),
+                                    key=lambda other: (region_of(other)[0] != region_of(pid)[0],
+                                                       abs(int(other) - int(pid))))[:6]},
           "land_notes": LAND_NOTES.get(pid, {}),
           "previous_questions": [
               {**q, "prompt": prefecture_prompt(info["name"], q["prompt"])} for q in EXAM_QUESTIONS[pid]
@@ -4617,7 +4679,83 @@ def build_region_records(raw, profile, now=None):
     return records, medal
 
 
+EMBLEM_TEST_MENU = "geography.emblems.japan"
+EMBLEM_TEST_VERSION = "geography-emblems-1"
+EMBLEM_TEST_COUNT = 5
+
+
+def build_emblem_records(raw, profile, now=None):
+    """県章名人: 県章を見て、3つの都道府県名から選ぶ。"""
+    attempt = UUID(raw["id"])
+    lo, hi = parse(raw["started"]), parse(raw["ended"])
+    questions, intervals = raw["questions"], raw["intervals"]
+    total = EMBLEM_TEST_COUNT
+    if (attempt.version != 4 or raw.get("content_version") != EMBLEM_TEST_VERSION
+            or raw.get("status") != "completed" or not lo <= hi <= (now or datetime.now(timezone.utc)) + timedelta(minutes=5)
+            or not isinstance(questions, list) or len(questions) != total
+            or not isinstance(intervals, list) or len(intervals) > 500):
+        raise ValueError("invalid emblem test")
+    events = []
+
+    def add(when, kind, payload, question=None, occurrence=None, segment=None):
+        events.append((when, kind, payload, question, occurrence, segment))
+
+    add(lo, "session_started", dict(menu_id=EMBLEM_TEST_MENU, category_id="japan_emblems",
+        difficulty_id="emblems", planned_question_count=total, mode="challenge",
+        settings_snapshot={"activity": "japan_emblems", "question_count": total}))
+    previous, seen, correct = lo, set(), 0
+    for index, question in enumerate(questions, 1):
+        target, choice, choices = question["target"], question["choice"], question["choices"]
+        shown, answered = parse(question["shown"]), parse(question["answered"])
+        hinted = question.get("hint") is True
+        if (target not in PREFECTURE_INFO or target in seen or not isinstance(choices, list)
+                or len(choices) != 3 or len(set(choices)) != 3 or target not in choices
+                or any(item not in PREFECTURE_INFO for item in choices) or choice not in choices
+                or not previous <= shown <= answered <= hi):
+            raise ValueError("invalid emblem answer")
+        previous = answered
+        seen.add(target)
+        question_id = EMBLEM_TEST_MENU + "." + target
+        occurrence = str(uuid5(attempt, question_id))
+        add(shown, "item_presented", dict(presentation_kind="first", parent_occurrence_id=None,
+            order=index, answer_exposed_before=False, choice_order=choices), question_id, occurrence)
+        correct += int(target == choice)
+        add(answered, "response_submitted", dict(response_index=1, response_status="answered",
+            assessment_method="automatic", is_correct=target == choice,
+            input_method=question.get("input_method") if question.get("input_method") in ("choice", "speech") else "choice",
+            response_value={"choice_id": choice, "prefecture_id": target, "skill": "emblem"},
+            support_before_response={"hint_count": int(hinted), "explanation_seen": False, "answer_seen": False,
+                                     "worked_example_seen": False, "parent_help": False},
+            answer_latency_ms=int((answered - shown).total_seconds() * 1000)), question_id, occurrence)
+    previous = lo
+    for index, pair in enumerate(intervals):
+        a, b = map(parse, pair)
+        duration = round((b - a).total_seconds() * 1000)
+        if not previous <= a < b <= hi or duration > 180_000:
+            raise ValueError("invalid emblem interval")
+        previous = b
+        add(b, "time_interval_closed", dict(start_at=iso(a), end_at=iso(b), active_ms=duration,
+            timing_quality="complete", phase="other"), segment=str(uuid5(attempt, f"interval:{index}")))
+    add(hi, "session_ended", dict(status="completed", answered_count=total, first_correct_count=correct))
+    records = []
+    for sequence, (when, kind, payload, question, occurrence, segment) in enumerate(
+            sorted(events, key=lambda event: event[0]), 1):
+        event = dict(schema_version=1, source_app=SOURCE, profile_id=profile, attempt_id=str(attempt),
+            event_id=str(uuid5(attempt, f"event:{sequence}")), app_version="7.0.0",
+            content_version=EMBLEM_TEST_VERSION, event_type=kind, occurred_at=iso(when), sequence=sequence,
+            question_id=question, occurrence_id=occurrence, segment_id=segment, payload=payload)
+        event["event_hash"] = hashlib.sha256(json.dumps(event, sort_keys=True, ensure_ascii=False,
+            separators=(",", ":")).encode()).hexdigest()
+        records.append(event)
+    medal = dict(source_app=SOURCE, profile_id=profile, attempt_id=str(attempt), category_key="japan_emblems",
+        category_label="県章名人", stamp_char="地", reading="ち", difficulty="emblems",
+        correct_count=correct, total_count=total, grade=medal_grade(correct, total), finished_at=iso(hi))
+    return records, medal
+
+
 def build_records(raw, profile, assignment=None, now=None):
+    if raw.get("menu") == EMBLEM_TEST_MENU:
+        return build_emblem_records(raw, profile, now)
     if raw.get("menu") == REGION_TEST_MENU:
         return build_region_records(raw, profile, now)
     if raw.get("menu") in LEGACY_MENUS:
@@ -4802,13 +4940,22 @@ button:disabled{cursor:default}
 .secondary{background:var(--panel);color:var(--dark);border-color:var(--edge)}
 .sync{display:flex;align-items:center;gap:8px;min-height:36px;color:var(--muted);font-size:.79rem}
 .sync button{font-size:inherit;min-height:32px;padding:4px 9px;background:var(--panel);color:var(--dark);border-color:var(--edge)}
-#courses{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:10px;margin-bottom:16px}
-#courses button{text-align:left;background:var(--panel);color:var(--ink);border-color:var(--edge);min-height:66px}
+#courses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:16px}
+#courses button{text-align:center;background:var(--panel);color:var(--ink);border-color:var(--edge);min-height:54px;padding:6px 4px}
+.menu-title{font-size:1.15rem;margin:0 0 8px}
+.menu-title small{font-size:.78rem;color:var(--muted);font-weight:600;margin-left:6px}
+.challenge-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+button.challenge{display:flex;align-items:center;gap:6px;text-align:left;background:#eef6f0;color:var(--ink);border-color:var(--edge);min-height:64px;padding:6px 8px}
+button.challenge b{display:block;font-size:.92rem;white-space:nowrap}
+button.challenge small{display:block;color:var(--muted);font-weight:500;font-size:.75rem}
+.challenge-icon{font-size:1.3rem;line-height:1}
+#emblem-test-figure{margin:0;display:grid;place-items:center;min-height:150px;background:#fffef5;border:1px solid var(--edge);border-radius:12px;padding:10px}
+#emblem-test-image{display:block;max-width:min(220px,80%);max-height:150px;object-fit:contain}
+#emblem-test-hint-text,#emblem-test-meaning{margin:6px 0;font-size:.9rem;line-height:1.55}
 #assigned-course button{background:#e5f2e9;color:var(--ink);text-align:left}
 #assigned-course small{display:block;color:var(--muted);font-weight:500}
-#courses small{display:block;color:var(--muted);font-weight:500}
-#region-study{margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid var(--edge)}
-#region-study h2{margin-bottom:6px}
+#courses small{display:block;color:var(--muted);font-weight:500;font-size:.7rem}
+#region-study{margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--edge)}
 #region-test-start{display:flex;align-items:center;gap:12px;text-align:left}
 #region-test-start small{color:var(--muted);font-weight:500}
 .region-test-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:12px;align-items:start}
@@ -4845,7 +4992,7 @@ button:disabled{cursor:default}
 #pieceImage{display:block;width:100%;height:96px;overflow:visible;pointer-events:none}
 #resume,#assigned-course{margin:0 0 10px}
 .region-heading{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:9px}
-.region-heading h2{margin:0 0 12px}
+.region-heading h2{margin:0 0 8px}
 #board-label{font-weight:750;font-size:.85rem;color:var(--muted)}
 #placement-recall{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:6px 0 10px}
 #placement-recall h2{margin:0;font-size:clamp(1.1rem,3vw,1.45rem)}
@@ -4884,7 +5031,7 @@ footer{margin-top:13px;padding-top:8px;border-top:1px solid var(--edge);font-siz
  .map-controls{flex-direction:row;margin-left:auto;gap:4px}
  .map-controls button{min-height:40px;padding:4px;font-size:.72rem}
 }
-#age-label{display:block;margin:0 0 14px;color:var(--muted)}
+#age-label{display:block;margin:0 0 8px;color:var(--muted)}
 #age{font:inherit;border:1px solid var(--edge);border-radius:8px;padding:6px;color:var(--ink);background:var(--panel)}
 #phase-explore,#phase-quiz{margin-top:12px}
 #pref-name,#quiz-prompt{margin:0 0 5px;font-size:clamp(1.2rem,3vw,1.7rem)}
@@ -4968,6 +5115,7 @@ footer{margin-top:13px;padding-top:8px;border-top:1px solid var(--edge);font-siz
 .emblem-card{display:flex;align-items:center;gap:12px;margin:8px 0 4px;padding:8px 12px;background:#fffef5;border:1px solid var(--edge);border-radius:11px}
 .emblem-card img,#quiz-image{display:block;width:auto;height:auto;max-width:120px;max-height:80px;object-fit:contain}
 .emblem-card p{margin:0;font-weight:700;color:var(--ink)}
+.emblem-card #pref-emblem-meaning{margin:3px 0 2px;font-weight:500;font-size:.88rem;line-height:1.5}
 .emblem-card a{color:#6b7c75;font-size:.72rem}
 #quiz-image{max-width:150px;max-height:96px;margin:4px 0 6px}
 .map-note{margin:0;color:var(--muted);font-size:.73rem}
@@ -5020,11 +5168,14 @@ body:has(#medal-dialog[open]){min-height:365px}
 <main>
   <section id="menu" hidden>
     <section id="region-study" aria-labelledby="region-study-title">
-      <h2 id="region-study-title"><ruby>日本列島<rt>にほんれっとう</rt></ruby>を知る</h2>
-      <button id="region-test-start" type="button" class="secondary">日本列島の種類 <small>地方を えらぶ・9問</small></button>
+      <h2 id="region-study-title" class="menu-title">チャレンジ</h2>
+      <div class="challenge-grid">
+        <button id="region-test-start" type="button" class="challenge"><span class="challenge-icon" aria-hidden="true">🗾</span><span><b><ruby>日本列島<rt>にほんれっとう</rt></ruby>の<ruby>種類<rt>しゅるい</rt></ruby></b><small><ruby>地方<rt>ちほう</rt></ruby>をえらぶ・9<ruby>問<rt>もん</rt></ruby></small></span></button>
+        <button id="emblem-test-start" type="button" class="challenge"><span class="challenge-icon" aria-hidden="true">🏅</span><span><b><ruby>県章<rt>けんしょう</rt></ruby><ruby>名人<rt>めいじん</rt></ruby></b><small>マークでえらぶ・5<ruby>問<rt>もん</rt></ruby></small></span></button>
+      </div>
     </section>
     <div class="region-heading">
-      <h2 id="region-heading" tabindex="-1">どの地方から はじめる？</h2>
+      <h2 id="region-heading" class="menu-title" tabindex="-1"><ruby>都道府県<rt>とどうふけん</rt></ruby>たんけん <small>1つの<ruby>都道府県<rt>とどうふけん</rt></ruby>・4<ruby>問<rt>もん</rt></ruby></small></h2>
       <label id="age-label" for="age">ねんれい <select id="age"></select></label>
     </div>
     <button id="resume" class="secondary" hidden>つづきから</button>
@@ -5036,11 +5187,12 @@ body:has(#medal-dialog[open]){min-height:365px}
     </div>
   </section>
   <section id="region-test" hidden>
-    <div class="progress"><strong>日本列島の種類</strong><span id="region-test-count"></span></div>
+    <div class="progress"><strong id="region-test-title">日本列島の種類</strong><span id="region-test-count"></span></div>
     <div id="region-test-question">
       <h2 id="region-test-prompt" tabindex="-1"><ruby>色<rt>いろ</rt></ruby>がついたのは どの<ruby>地方<rt>ちほう</rt></ruby>？</h2>
       <div class="region-test-grid">
-        <div class="map-frame">
+        <figure id="emblem-test-figure" hidden><img id="emblem-test-image" alt="都道府県のマーク"></figure>
+        <div class="map-frame" id="region-test-map-frame">
           <svg id="region-test-map" viewBox="26 15 718 615" role="img" aria-label="色のついた範囲がある日本地図">
             <rect class="region-inset" x="510" y="416" width="230" height="150" rx="12"/>
             <text x="524" y="442">南の島々（拡大）</text>
@@ -5048,7 +5200,9 @@ body:has(#medal-dialog[open]){min-height:365px}
           </svg>
         </div>
         <div>
-          <ul id="region-test-choices" role="list" aria-label="地方の選択肢"></ul>
+          <ul id="region-test-choices" role="list" aria-label="選択肢"></ul>
+          <button id="emblem-test-hint" type="button" class="secondary" hidden>ヒント</button>
+          <p id="emblem-test-hint-text" hidden></p>
           <p id="region-test-voice-answer" class="voice-answer" role="status" hidden></p>
           <div id="region-test-voice">
             <p id="region-test-format">選んだ地方の名前を言ってね。</p>
@@ -5057,6 +5211,7 @@ body:has(#medal-dialog[open]){min-height:365px}
             <p id="region-test-voice-status" role="status"></p>
           </div>
           <p id="region-test-feedback" role="status" hidden></p>
+          <p id="emblem-test-meaning" hidden></p>
           <button id="region-test-next" type="button" hidden>つぎの問題</button>
         </div>
       </div>
@@ -5126,7 +5281,7 @@ body:has(#medal-dialog[open]){min-height:365px}
         <span id="terrain-key-group" hidden>川・山と地形</span>
         <span id="industry-key-group" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><g id="industry-key-symbol" class="industry-icon"></g></svg><span id="industry-name"></span></span>
       </div>
-      <figure id="pref-emblem" class="emblem-card" hidden><img id="pref-emblem-img" alt=""><figcaption><p id="pref-emblem-label"></p><a id="pref-emblem-credit" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></figcaption></figure>
+      <figure id="pref-emblem" class="emblem-card" hidden><img id="pref-emblem-img" alt=""><figcaption><p id="pref-emblem-label"></p><p id="pref-emblem-meaning"></p><a id="pref-emblem-credit" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></figcaption></figure>
       <p class="map-note" id="map-caption"></p>
       <p id="nearby-prefectures" hidden><span id="land-neighbor-list"></span><span id="sea-neighbor-list"></span></p>
       <p id="relief-list-title" class="map-note" hidden>地形の一覧</p>
@@ -5383,17 +5538,37 @@ const REGION_TEST_READINGS = {
   kinki:"きんき", chugoku:"ちゅうごく", shikoku:"しこく", kyushu:"きゅうしゅう", okinawa:"おきなわ",
 };
 const REGION_TEST_PROMPT = "色がついたのは、どの地方？";
+const EMBLEM_TEST_PROMPT = "このマークは、どこの都道府県のマーク？";
+let regionPromptHtml = null;
+function emblemTest() { return regionTest?.kind === "emblems"; }
+// 県章名人のヒント: 意味の説明から、答えの都道府県名を伏せる。
+function emblemHint(pid) {
+  const pref = args.discovery[pid];
+  const names = [pref.name, pref.name.length > 2 ? pref.name.slice(0, -1) : null].filter(Boolean);
+  return names.reduce((text, name) => text.replaceAll(name, "〇〇"), pref.emblem.meaning);
+}
 
-function beginRegionTest() {
+// 日本列島の種類（kind="regions"）と県章名人（kind="emblems"）は同じ画面と音声回答を使う。
+function beginRegionTest(kind = "regions") {
+  const emblems = kind === "emblems";
   const areas = availableCourses().flatMap(courseAreas);
   const outlines = $("region-test-outlines");
   if (!outlines.childElementCount) {
     outlines.replaceChildren(...[...prefectures.values()].map(pref =>
       svgNode("path", {d:pref.path, "fill-rule":"evenodd", "data-prefecture":pref.id})));
   }
-  regionTest = {id:uuid(), started:time(), questions:[], intervals:[],
-    order:shuffled(areas), index:0, correct:0, answer:null};
+  if (regionPromptHtml === null) regionPromptHtml = $("region-test-prompt").innerHTML;
+  const order = emblems
+    ? shuffled(Object.keys(args.discovery).filter(id => args.discovery[id].emblem))
+        .slice(0, args.emblem_test_count).map(key => ({key}))
+    : shuffled(areas);
+  regionTest = {id:uuid(), kind, started:time(), questions:[], intervals:[],
+    order, index:0, correct:0, answer:null};
   medalResult = null;
+  $("region-test-title").textContent = emblems ? "県章名人" : "日本列島の種類";
+  $("region-test-map-frame").hidden = emblems;
+  $("emblem-test-figure").hidden = !emblems;
+  $("region-test-format").textContent = emblems ? "選んだ都道府県の名前を言ってね。" : "選んだ地方の名前を言ってね。";
   $("region-test-question").hidden = false;
   $("region-test-score").hidden = true;
   $("region-test-sync").hidden = true;
@@ -5403,6 +5578,14 @@ function beginRegionTest() {
 }
 function drawRegionTestQuestion() {
   const target = regionTest.order[regionTest.index];
+  $("emblem-test-hint").hidden = !emblemTest();
+  $("emblem-test-hint-text").hidden = true;
+  $("emblem-test-meaning").hidden = true;
+  if (emblemTest()) {
+    drawEmblemTestQuestion(target.key);
+    return;
+  }
+  $("region-test-prompt").innerHTML = regionPromptHtml;
   regionTest.questions.push({target:target.key, shown:time()});
   wake();
   const highlighted = new Set(target.ids);
@@ -5428,11 +5611,48 @@ function drawRegionTestQuestion() {
   $("region-test-prompt").focus({preventScroll:true});
   readCurrent();
 }
-function answerRegionTest(key) {
+function drawEmblemTestQuestion(pid) {
+  const pref = args.discovery[pid];
+  const choices = shuffled([pid, ...shuffled(pref.emblem.near).slice(0, 2)]);
+  regionTest.questions.push({target:pid, choices, shown:time(), hint:false});
+  wake();
+  $("region-test-prompt").textContent = EMBLEM_TEST_PROMPT;
+  $("emblem-test-image").src = pref.emblem.src;
+  $("region-test-choices").replaceChildren(...choices.map(id => {
+    const item = args.discovery[id];
+    const choice = document.createElement("li"), ruby = document.createElement("ruby"), reading = document.createElement("rt");
+    choice.dataset.region = id;
+    choice.dataset.answerKey = id;
+    reading.textContent = item.reading;
+    ruby.append(item.name, reading);
+    choice.append(ruby);
+    return choice;
+  }));
+  $("region-test-voice").hidden = false;
+  clearSpokenChoice();
+  updateQuizMic(QuizRecognition ? "" : "このブラウザーでは音声認識を使えません。音声認識に対応したブラウザーで開いてね。");
+  $("region-test-count").textContent = `${regionTest.index + 1} / ${regionTest.order.length}`;
+  $("region-test-feedback").hidden = true;
+  $("region-test-next").hidden = true;
+  $("region-test-prompt").focus({preventScroll:true});
+  readCurrent();
+}
+function showEmblemHint() {
+  if (stage !== "region-test" || !emblemTest() || regionTest.answer !== null) return;
+  const target = regionTest.order[regionTest.index].key;
+  regionTest.questions.at(-1).hint = true;
+  wake();
+  const text = $("emblem-test-hint-text");
+  text.textContent = "ヒント：" + emblemHint(target);
+  text.hidden = false;
+  $("emblem-test-hint").hidden = true;
+  speakText(spokenReadings(text.textContent));
+}
+function answerRegionTest(key, method = "speech") {
   if (stage !== "region-test" || regionTest.answer !== null) return;
   const target = regionTest.order[regionTest.index].key;
   regionTest.answer = key;
-  Object.assign(regionTest.questions.at(-1), {choice:key, answered:time()});
+  Object.assign(regionTest.questions.at(-1), {choice:key, answered:time(), input_method:method === "choice" ? "choice" : "speech"});
   if (regionTest.index + 1 === regionTest.order.length) stopTime();
   else wake();
   const correct = key === target;
@@ -5443,7 +5663,16 @@ function answerRegionTest(key) {
   }
   $("region-test-voice").hidden = true;
   const feedback = $("region-test-feedback");
-  feedback.textContent = `${correct ? "せいかい！" : "こたえは"} ${AREA_LABELS[target]}（${REGION_TEST_READINGS[target]}）`;
+  if (emblemTest()) {
+    const pref = args.discovery[target];
+    feedback.textContent = `${correct ? "せいかい！" : "こたえは"} ${pref.name}（${pref.reading}）`;
+    $("emblem-test-hint").hidden = true;
+    $("emblem-test-hint-text").hidden = true;
+    $("emblem-test-meaning").textContent = `${pref.name}の${pref.emblem.label}：${pref.emblem.meaning}`;
+    $("emblem-test-meaning").hidden = false;
+  } else {
+    feedback.textContent = `${correct ? "せいかい！" : "こたえは"} ${AREA_LABELS[target]}（${REGION_TEST_READINGS[target]}）`;
+  }
   feedback.hidden = false;
   const next = $("region-test-next");
   next.textContent = regionTest.index + 1 === regionTest.order.length ? "けっかを 見る" : "つぎの問題";
@@ -5469,12 +5698,15 @@ function nextRegionTestQuestion() {
   score.focus({preventScroll:true});
   const {id, started, questions, intervals, correct} = regionTest;
   const grade = ["gold","silver","bronze"][questions.length-correct] || "white";
+  const emblems = emblemTest();
   const record = {id, started, questions, intervals, ended:time(), status:"completed",
-    menu:args.region_test_menu, content_version:args.region_test_version};
+    menu:emblems ? args.emblem_test_menu : args.region_test_menu,
+    content_version:emblems ? args.emblem_test_version : args.region_test_version};
   cache.history.push(record);
   if (profile) cache.queue.push(record);
-  medalResult = {id,grade,mode:profile ? "saving" : "local",regionTest:true};
-  $("medal-score").textContent = "日本列島の種類　" + score.textContent;
+  medalResult = {id,grade,mode:profile ? "saving" : "local",regionTest:true,emblems};
+  $("emblem-test-meaning").hidden = true;
+  $("medal-score").textContent = (emblems ? "県章名人　" : "日本列島の種類　") + score.textContent;
   $("region-test-sync").hidden = false;
   persist();
   sync();
@@ -5603,7 +5835,7 @@ function showMenu() {
   nationalButton.querySelector('.cm-graduation-badge')?.remove();
   if (!nationalButton.hidden && cmCourseIsGraduated(national)) nationalButton.append(cmGraduationBadge());
   $("courses").replaceChildren(...list.flatMap(menu => courseAreas(menu).map(area =>
-    cmCourseButton(menu, AREA_LABELS[area.key], `1つの都道府県・${menu.planned_question_count}問`,
+    cmCourseButton(menu, AREA_LABELS[area.key], REGION_TEST_READINGS[area.key],
       () => beginCourse(menu, area)))));
 }
 function areaForAttempt() {
@@ -6264,6 +6496,10 @@ function cancelSpeech() {
   waitingSpeech = null;
   if (speechAvailable()) speechSynthesis.cancel();
 }
+// 「七光星（しちこうせい）」のような漢字＋よみがなは、よみがなだけを読み上げる。
+function spokenReadings(text) {
+  return text.replace(/[\u4e00-\u9fff々]+（([ぁ-ゟー]+)）/g, "$1");
+}
 function speakText(text, item = null) {
   if (stage === "menu" || quizListener || !autoVoice || !voiceVolume || !speechAvailable() || !text || document.hidden) return;
   const voices = speechSynthesis.getVoices();
@@ -6309,7 +6545,15 @@ function updateVoiceControl() {
     voices.length && !japaneseVoice(voices) ? "日本語音声なし" : "自動読み上げ";
 }
 function readCurrent({announcePrefecture = false} = {}) {
-  if (stage === "region-test") {
+  if (stage === "region-test" && emblemTest()) {
+    const target = regionTest.order[regionTest.index]?.key;
+    const entry = regionTest.questions.at(-1);
+    if (!target || !$("region-test-score").hidden) speakText($("region-test-score").textContent);
+    else if (regionTest.answer === null) speakText(EMBLEM_TEST_PROMPT + " " +
+      [...(entry?.choices || []).map(id => args.discovery[id].reading), "選んだ名前を言ってね"].join("。"));
+    else speakText((regionTest.answer === target ? "せいかい。 " : "答えは、") + args.discovery[target].reading + "です。" +
+      spokenReadings(args.discovery[target].emblem.meaning));
+  } else if (stage === "region-test") {
     const target = regionTest.order[regionTest.index]?.key;
     if (!target) speakText($("region-test-score").textContent);
     else if (regionTest.answer === null) speakText(REGION_TEST_PROMPT);
@@ -6323,7 +6567,7 @@ function readCurrent({announcePrefecture = false} = {}) {
       const prefecture = item.reading || item.name;
       const capital = item.capital_reading || item.capital;
       const introduction = announcePrefecture ? `これは${prefecture}です。` : "";
-      const emblem = item.emblem ? `${prefecture}の${item.emblem.reading}は、このマークです。` : "";
+      const emblem = item.emblem ? `${prefecture}の${item.emblem.reading}は、このマークです。${spokenReadings(item.emblem.meaning || "")}` : "";
       speakText(`${introduction}${prefecture}の県庁所在地は、${capital}です。${emblem}`,item);
     } else if (attempt.view === "industry") {
       const {name, reading, intro} = selectedMapStory(mapStories(item));
@@ -6336,7 +6580,7 @@ function readCurrent({announcePrefecture = false} = {}) {
   } else if (stage === "game" && attempt?.phase === "quiz") {
     const entry = attempt.questions.at(-1), q = quizQuestions()[attempt.questions.length-1], prefecture = info();
     const prompt = q.prompt.replaceAll(prefecture.name, prefecture.reading || prefecture.name);
-    const text = entry.choice !== undefined ? $("quiz-feedback").textContent :
+    const text = entry.choice !== undefined ? spokenReadings($("quiz-feedback").textContent) :
       prompt + " " + [...entry.options.map(key=>choiceVoiceForms(q.options[Number(key)])[0]),
         "選んだ名前を言ってね"].join("。");
     speakText(text,prefecture);
@@ -6346,13 +6590,13 @@ function readCurrent({announcePrefecture = false} = {}) {
 }
 function updateMedal() {
   if (!medalResult) return;
-  const {grade,mode,regionTest:regions} = medalResult;
+  const {grade,mode,regionTest:regions,emblems} = medalResult;
   const label = {gold:"金",silver:"銀",bronze:"銅",white:"白"}[grade];
   const pendingSave = mode==="saving";
   $("medal-stamp").className = "medal-stamp "+grade;
   $("medal-tier").textContent = label;
   $("medal-title").textContent = mode==="saved" ? `${label}メダルを ゲット！` :
-    mode==="local" ? `${label}メダル！` : regions ? "日本列島の種類 クリア！" : "都道府県たんけん クリア！";
+    mode==="local" ? `${label}メダル！` : emblems ? "県章名人 クリア！" : regions ? "日本列島の種類 クリア！" : "都道府県たんけん クリア！";
   const status = ({saved:"ちょこまなの「今日の成果」に保存しました。",saving:"メダルを ちょこまなに保存しています。",
     retry:"同期できませんでした。記録は端末に残っています。再同期できます。",
     relink:"ちょこまなから開き直すと、この記録を送れます。",
@@ -6419,6 +6663,7 @@ function drawExplore(pref) {
     $("pref-emblem-img").src = emblem.src;
     $("pref-emblem-img").alt = `${item.name}の${emblem.label}`;
     $("pref-emblem-label").textContent = `${item.name}の${emblem.label}（${emblem.reading}）`;
+    $("pref-emblem-meaning").textContent = emblem.meaning || "";
     $("pref-emblem-credit").href = emblem.credit_url;
   }
   $("industry-stories").hidden = selected !== "industry";
@@ -6565,7 +6810,18 @@ function parseQuizSpeech(text, question, recorded, pref) {
   });
   return completeSpokenChoice(phrase, choices);
 }
+function parseEmblemTestSpeech(text) {
+  const phrase = normalizeQuizSpeech(text).replace(/です$/u, "");
+  const choices = (regionTest.questions.at(-1)?.choices || []).map(id => {
+    const {name, reading} = args.discovery[id];
+    const forms = [name, reading];
+    if (name !== "北海道") forms.push(name.slice(0, -1), reading.replace(/(?:けん|ふ|と)$/u, ""));
+    return {key:id, label:name, forms:forms.map(normalizeQuizSpeech).filter(Boolean)};
+  });
+  return completeSpokenChoice(phrase, choices);
+}
 function parseRegionTestSpeech(text) {
+  if (emblemTest()) return parseEmblemTestSpeech(text);
   const phrase = normalizeQuizSpeech(text).replace(/です$/u, "").replace(/(?:地方|ちほう)$/u, "");
   const choices = Object.entries(AREA_LABELS).map(([key,label]) =>
     ({key,label,forms:[normalizeQuizSpeech(label),REGION_TEST_READINGS[key]]}));
@@ -6878,14 +7134,17 @@ $("zoom").onclick = () => {
   updateMap(); drawQuestion(); persist();
 };
 $("age").onchange = () => { cache.age = Number($("age").value); persist(); showMenu(); };
-$("region-test-start").onclick = beginRegionTest;
+$("region-test-start").onclick = () => beginRegionTest("regions");
+$("emblem-test-start").onclick = () => beginRegionTest("emblems");
+$("emblem-test-hint").onclick = showEmblemHint;
 $("region-test-mic").onclick = listenForQuizAnswer;
 $("region-test-voice-confirm").onclick = confirmSpokenChoice;
-$("region-test-retry").onclick = beginRegionTest;
+$("region-test-retry").onclick = () => beginRegionTest(regionTest?.kind || "regions");
 $("region-test-next").onclick = nextRegionTestQuestion;
 $("region-test-back").onclick = () => {
   stopTime();
   regionTest = null;
+  $("emblem-test-meaning").hidden = true;
   showMenu();
   $("region-test-start").focus({preventScroll:true});
 };
@@ -7206,6 +7465,7 @@ def main():
         quiz_skills=list(QUIZ_SKILLS), legacy_version=THREE_QUESTION_VERSION,
         legacy_menus=list(THREE_QUESTION_MENUS.values()), legacy_quiz_skills=list(THREE_QUESTION_SKILLS),
         region_test_menu=REGION_TEST_MENU, region_test_version=REGION_TEST_VERSION,
+        emblem_test_menu=EMBLEM_TEST_MENU, emblem_test_version=EMBLEM_TEST_VERSION, emblem_test_count=EMBLEM_TEST_COUNT,
         build=build, age=state.get("age"), go_top=state.get("go_top", 0),
         configured=configured, profile=state.get("profile"),
         plan_launch=bool(state.get("launch")), assignment=state.get("assignment"), ack=state.get("ack"), catalog_status=state.get("catalog_status"),
