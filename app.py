@@ -2270,7 +2270,7 @@ DESCRIPTIVE_VERSION = "geography-prefecture-discovery-4"
 TWO_QUESTION_VERSION = "geography-prefecture-discovery-5"
 THREE_QUESTION_VERSION = "geography-prefecture-discovery-6"
 VERSION = "geography-prefecture-discovery-7"
-CATALOG_REVISION = f"{VERSION}:question-pools-1"
+CATALOG_REVISION = f"{VERSION}:question-pools-2"
 # 年齢の帯は、ホームの年齢設定と単独利用の年齢選択で共通。
 AGE_BANDS = [(1, 6, 2), (7, 7, 4), (8, 9, 6), (10, 10, 8), (11, 100, 10)]
 SKILLS = {
@@ -3309,6 +3309,31 @@ for _feature in (peak for _area in VERIFIED_MAP.values() for peak in _area.get("
     if _feature.get("reading"):
         _feature["reading"] = re.split("[（＜(<]", _feature["reading"])[0].strip()
 
+# 県章の由来に出てくる山・川・湖は、地形タブで紹介し、地形の問題の候補にも入れる。
+EMBLEM_EXTRA_PEAKS = {
+    # 国土地理院「日本の主な山岳標高」の山名・標高。位置は最高地点付近。
+    "10": [("榛名山", "はるなさん", 1449, "36.4772,138.8508"), ("妙義山", "みょうぎさん", 1104, "36.296,138.746")],
+}
+for _pid, _peaks in EMBLEM_EXTRA_PEAKS.items():
+    for _name, _reading, _height, _location in _peaks:
+        VERIFIED_MAP[_pid]["peaks"].append(dict(name=_name, reading=_reading, height=_height,
+                                                point=project(_pid, _location)))
+# 桜島の最高峰（北岳）は「御岳」として収録されているので、山の名前で示す。
+for _feature in VERIFIED_MAP["46"]["peaks"]:
+    if _feature["name"] == "御岳" and _feature["height"] == 1117:
+        _feature.update(name="桜島", reading="さくらじま")
+EMBLEM_LANDFORMS = {
+    "06": {"最上川": "山形県の県章は、この最上川の流れも表しています。"},
+    "10": {name: "群馬県の県章には、赤城山・榛名山・妙義山の3つの山がえがかれています。"
+           for name in ("赤城山", "榛名山", "妙義山")},
+    "16": {"立山": "富山県の県章は、この立山の形がもとになっています。"},
+    "19": {"富士山": "山梨県の県章のまわりは、富士山の形です。"},
+    "22": {"富士山": "静岡県の県章は、富士山と静岡県の形を表しています。"},
+    "25": {"琵琶湖": "滋賀県の県章のまん中の丸いところは、琵琶湖です。"},
+    "38": {"石鎚山": "愛媛県の県章の緑は、石鎚山などの自然を表しています。"},
+    "46": {"桜島": "鹿児島県の県章のまん中の丸は、桜島です。"},
+}
+
 # Shared land boundaries in the app's prefecture geometry.
 LAND_NEIGHBORS = {
     row[:2]: row.split()[1:] for row in """
@@ -3383,7 +3408,7 @@ CORE_PEAKS = set("""
 筑波山 男体山 三本槍岳 赤城山 高尾山 丹沢山 箱根山 妙高山 立山 白山
 富士山 赤岳 槍ヶ岳 乗鞍岳 間ノ岳 茶臼山 御在所山 伊吹山 比叡山
 六甲山 大台ヶ原山 大山 三瓶山 剣山 石鎚山 英彦山 雲仙岳 阿蘇山
-くじゅう連山 霧島山 祖母山
+くじゅう連山 霧島山 祖母山 榛名山 妙義山 桜島
 """.split())
 
 # Sea names use coastal reference points in latitude and longitude.
@@ -4117,6 +4142,17 @@ LAND_NOTES = {
         "沖縄本島": "沖縄県でいちばん大きな島です。1年じゅうあたたかく、まわりにはさんご礁の海が広がっています。",
     },
 }
+
+LAND_NOTES.setdefault("10", {}).update({
+    "榛名山": "前橋市の西にある火山（1,449メートル）です。山の上には榛名湖があります。",
+    "妙義山": "群馬県の西部にある、ごつごつした岩の山（1,104メートル）です。日本三大奇景のひとつに数えられています。",
+})
+LAND_NOTES.setdefault("46", {}).update({
+    "桜島": "鹿児島湾にうかぶ火山（1,117メートル）です。今も噴火をくり返していて、町に灰がふることもあります。",
+})
+for _pid, _notes in EMBLEM_LANDFORMS.items():
+    for _name, _emblem_note in _notes.items():
+        LAND_NOTES[_pid][_name] = (LAND_NOTES[_pid].get(_name, "") + _emblem_note).strip()
 
 
 def quiz_label(name, reading):
