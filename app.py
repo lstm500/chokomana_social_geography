@@ -6583,9 +6583,22 @@ function renderLandCards(item,overlay,controls,selectedRelief,mainRiver,mainPeak
   }
 }
 // 選んだら、県名・地図・いまの写真が1画面に入るように、県名の位置まで画面を動かす。
-function showMapAndPhoto() {
-  requestAnimationFrame(()=>$("pref-name").scrollIntoView({block:"start",behavior:"smooth"}));
+// 初めて開いた直後は、外側の画面の高さがまだ広がっていないので、届かずに途中で止まることがある。
+// 高さが変わったら、少しのあいだだけ、もう一度合わせ直す。
+let mapTopUntil = 0, mapTopTimer;
+function scrollMapTop(behavior) {
+  $("pref-name").scrollIntoView({block:"start",behavior});
 }
+function showMapAndPhoto() {
+  mapTopUntil = performance.now() + 1500;
+  requestAnimationFrame(()=>scrollMapTop("smooth"));
+}
+function realignMapTop() {
+  if (performance.now() > mapTopUntil) return;
+  clearTimeout(mapTopTimer);
+  mapTopTimer = setTimeout(()=>scrollMapTop("auto"), 150);
+}
+for (const type of ["touchstart","wheel"]) addEventListener(type, ()=>{ mapTopUntil = 0; }, {passive:true});
 function openRelief(kind,index) {
   if (attempt?.phase !== "explore" || attempt.view !== "land") return;
   wake();
@@ -7324,7 +7337,7 @@ function pausePage() {
 document.addEventListener("visibilitychange", () => { if (document.hidden) pausePage(); else wake(); });
 window.addEventListener("pagehide", pausePage);
 window.addEventListener("message", receive);
-new ResizeObserver(() => post("setFrameHeight",{height:Math.ceil(document.body.getBoundingClientRect().height)+1})).observe(document.body);
+new ResizeObserver(() => { post("setFrameHeight",{height:Math.ceil(document.body.getBoundingClientRect().height)+1}); realignMapTop(); }).observe(document.body);
 post("componentReady",{apiVersion:1});
 </script>
 </body>
