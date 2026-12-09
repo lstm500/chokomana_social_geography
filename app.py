@@ -2258,6 +2258,57 @@ EMBLEM_MEANINGS = dict(row.split("|", 1) for row in """
 47|外の丸は海、白い丸は「おきなわ」の「O」と人の輪、内の丸は発展を表しているよ。
 """.strip().splitlines())
 EMBLEM_NAMES = {"13": ("紋章", "もんしょう"), "17": ("マーク", "まーく")}
+# 4問目「このマークは、何を表している？」の選択肢。県名をそのまま書かず、形や意味で選べるようにする。
+# pid|選択肢|よみ|なかま（ちがうなかまの意味を、まちがいの選択肢にする）
+EMBLEM_QUIZ = {row.split("|")[0]: tuple(row.split("|")[1:]) for row in """
+01|7つの光をもつ星|ななつのひかりをもつほし|sky
+02|県の形とのびていく希望|けんのかたちとのびていくきぼう|shape
+03|県の名前の漢字1字|けんのなまえのかんじいちじ|kanji
+04|県の花ハギと「み」の字|けんのはなはぎと「み」のじ|plant
+05|カタカナの「ア」|かたかなの「あ」|kana
+06|3つの山と川の流れ|みっつのやまとかわのながれ|mountain
+07|「ふ」の字とみんなの協力|「ふ」のじとみんなのきょうりょく|kana
+08|開きはじめたバラのつぼみ|ひらきはじめたばらのつぼみ|plant
+09|漢字1字と3本の矢印|かんじいちじとさんぼんのやじるし|kanji
+10|古い字と3つの山|ふるいじとみっつのやま|mountain
+11|16個のまが玉|じゅうろっこのまがたま|object
+12|カタカナ2文字の組み合わせ|かたかなふたもじのくみあわせ|kana
+13|太陽と6つの方向への光|たいようとむっつのほうこうへのひかり|sky
+14|県の名前の漢字1字|けんのなまえのかんじいちじ|kanji
+15|漢字とカタカナでつくる丸|かんじとかたかなでつくるまる|kanji
+16|立山の形と「と」の字|たてやまのかたちと「と」のじ|mountain
+17|県の名前の字と県の形|けんのなまえのじとけんのかたち|shape
+18|ふた葉から出る若葉|ふたばからでるわかば|plant
+19|富士山と3つの「人」の字|ふじさんとみっつの「ひと」のじ|mountain
+20|飛ぶ鳥と湖にうつる山|とぶとりとみずうみにうつるやま|bird
+21|漢字1字と平和の丸|かんじいちじとへいわのまる|kanji
+22|富士山と県の形|ふじさんとけんのかたち|mountain
+23|海からのぼる朝日と波|うみからのぼるあさひとなみ|sky
+24|「み」の字と真珠|「み」のじとしんじゅ|object
+25|まん中に大きな湖|まんなかにおおきなみずうみ|water
+26|6枚の葉と人の形の字|ろくまいのはとひとのかたちのじ|plant
+27|千成びょうたん|せんなりびょうたん|object
+28|県の名前の漢字1字|けんのなまえのかんじいちじ|kanji
+29|自然の丸と和の心の丸|しぜんのまるとわのこころのまる|circle
+30|「ワ」の字と広がる発展|「わ」のじとひろがるはってん|kana
+31|飛ぶ鳥の形の「と」の字|とぶとりのかたちの「と」のじ|bird
+32|雲の形の4つの「マ」|くものかたちのよっつの「ま」|sky
+33|丸い漢字と力を合わせる心|まるいかんじとちからをあわせるこころ|kanji
+34|「ヒ」の字とみんなの和|「ひ」のじとみんなのわ|kana
+35|はばたく鳥の形の字|はばたくとりのかたちのじ|bird
+36|字と飛ぶ鳥の組み合わせ|じととぶとりのくみあわせ|bird
+37|山の形とオリーブの葉|やまのかたちとおりーぶのは|plant
+38|太陽とみかんと海の色|たいようとみかんとうみのいろ|color
+39|まん中の白い「コ」の字|まんなかのしろい「こ」のじ|kana
+40|梅の花の形|うめのはなのかたち|plant
+41|3つの力を合わせた形|みっつのちからをあわせたかたち|object
+42|「N」の字と平和のはと|「えぬ」のじとへいわのはと|bird
+43|九州の形とまん中の丸|きゅうしゅうのかたちとまんなかのまる|shape
+44|同じ漢字3つでつくる丸|おなじかんじみっつでつくるまる|kanji
+45|「日」から3方向にのびる形|「ひ」からさんほうこうにのびるかたち|kanji
+46|県の形と火の島|けんのかたちとひのしま|shape
+47|海と人の輪|うみとひとのわ|circle
+""".strip().splitlines()}
 EMBLEMS = {
     pid: {"src": "data:image/png;base64," + data,
           "credit_url": "https://commons.wikimedia.org/wiki/File:" + file}
@@ -2270,7 +2321,7 @@ DESCRIPTIVE_VERSION = "geography-prefecture-discovery-4"
 TWO_QUESTION_VERSION = "geography-prefecture-discovery-5"
 THREE_QUESTION_VERSION = "geography-prefecture-discovery-6"
 VERSION = "geography-prefecture-discovery-7"
-CATALOG_REVISION = f"{VERSION}:question-pools-2"
+CATALOG_REVISION = f"{VERSION}:question-pools-3"
 # 年齢の帯は、ホームの年齢設定と単独利用の年齢選択で共通。
 AGE_BANDS = [(1, 6, 2), (7, 7, 4), (8, 9, 6), (10, 10, 8), (11, 100, 10)]
 SKILLS = {
@@ -4229,13 +4280,17 @@ def prefecture_question_pool(pid, base):
             prompt=prefecture_prompt(name, f"{story['place']['label']}で、地図で学んだ産業・特産品は？"),
             options=[quiz_label(n, r) for n, r in choices.items()], readings=list(choices.values()),
             correct="0", skill="industry", explanation=story["intro"]))
-    emblem_choices = [pid, *others[:2]]
-    emblem = dict(id=f"geography.discovery.{pid}.quiz4.emblem", prompt="このマークは、どこの都道府県のマーク？",
-                  options=[quiz_label(PREFECTURE_INFO[other]["name"], PREFECTURE_INFO[other]["reading"])
-                           for other in emblem_choices],
-                  readings=[PREFECTURE_INFO[other]["reading"] for other in emblem_choices],
-                  correct="0", skill="emblem", image="emblem",
-                  explanation=f"これは{name}の{emblem_label(name, pid)}です。")
+    emblem_choices, kinds = [pid], {EMBLEM_QUIZ[pid][2]}
+    for other in others:
+        if EMBLEM_QUIZ[other][2] not in kinds:
+            emblem_choices.append(other)
+            kinds.add(EMBLEM_QUIZ[other][2])
+        if len(emblem_choices) == 3:
+            break
+    emblem = dict(id=f"geography.discovery.{pid}.quiz4.emblem", prompt="このマークは、何を表している？",
+                  options=[quiz_label(*EMBLEM_QUIZ[other][:2]) for other in emblem_choices],
+                  readings=[EMBLEM_QUIZ[other][1] for other in emblem_choices],
+                  correct="0", skill="emblem", image="emblem", explanation=EMBLEM_MEANINGS[pid])
     return {"capital": [capital], "emblem": [emblem], "map": map_pool, "industry": industry_pool}
 
 
@@ -5188,6 +5243,7 @@ body:has(#medal-dialog[open]){min-height:365px}
 #relief-list-title{margin-top:8px;font-weight:700}
 .feature-photo{margin:10px 0 0}.feature-photo img{display:block;width:100%;max-height:280px;object-fit:contain;background:#eef3ef;border-radius:10px}.feature-photo figcaption{font-size:.8rem;color:#55665f;margin-top:4px}.feature-photo figcaption a{color:#6b7c75;font-size:.72rem}
 .local-story{padding:9px 11px;background:#edf5e9;border-radius:9px}
+#choices .choice-reading{display:block;font-size:.78rem;font-weight:400;color:#55665f}
 /* 地図のすぐ下に、いま選んでいる地形・産業の写真と説明だけを出す */
 #land-stories,#industry-stories{grid-template-columns:minmax(0,1fr)}
 #land-stories .local-story:not(.active),#industry-stories .local-story:not(.active){display:none}
@@ -6644,7 +6700,7 @@ function readCurrent({announcePrefecture = false} = {}) {
     const prompt = q.prompt.replaceAll(prefecture.name, prefecture.reading || prefecture.name);
     const text = entry.choice !== undefined ? spokenReadings($("quiz-feedback").textContent) :
       prompt + " " + [...entry.options.map(key=>choiceVoiceForms(q.options[Number(key)])[0]),
-        "選んだ名前を言ってね"].join("。");
+        q.skill === "emblem" ? "選んだ答えを言ってね" : "選んだ名前を言ってね"].join("。");
     speakText(text,prefecture);
   } else if (stage === "result" && medalResult) {
     speakText($("medal-score").textContent,medalResult.info);
@@ -6871,7 +6927,11 @@ function parseQuizSpeech(text, question, recorded, pref) {
     }
     return {key, label:forms[0], forms:forms.map(normalizeQuizSpeech).filter(Boolean)};
   });
-  return completeSpokenChoice(phrase, choices);
+  const found = completeSpokenChoice(phrase, choices);
+  if (found || question.skill !== "emblem" || phrase.length < 2) return found;
+  // 県章の意味は文が長いので、言ったことばを1つの選択肢だけがふくむなら、その選択肢にする。
+  const inside = choices.filter(choice => choice.forms.some(form => form.includes(phrase)));
+  return inside.length === 1 ? {...inside[0], completed:true} : null;
 }
 function parseEmblemTestSpeech(text) {
   const phrase = normalizeQuizSpeech(text).replace(/です$/u, "");
@@ -6923,7 +6983,7 @@ function drawQuiz() {
   const question = quizQuestions()[attempt.questions.length-1], recorded = attempt.questions.at(-1);
   const answered = recorded.choice !== undefined;
   const topic = {capital:"県庁所在地", map:"地形", industry:"産業・特産品"}[question.skill];
-  // The emblem question asks for the prefecture's name, so the heading must not show it.
+  // The emblem question is about the mark's meaning, so the heading must not show the prefecture name.
   $("quiz-name").textContent = question.skill === "emblem" ? "県章（マーク）" :
     topic ? `${info().name} ・ ${topic}` : info().name;
   $("quiz-prompt").textContent = question.prompt;
@@ -6935,7 +6995,11 @@ function drawQuiz() {
   } else $("quiz-image").removeAttribute("src");
   $("choices").replaceChildren(...recorded.options.map(key => {
     const item = document.createElement("li");
-    item.textContent = question.options[Number(key)];
+    const label = question.options[Number(key)];
+    const split = question.skill === "emblem" && label.match(/^(.+)（([^（）]+)）$/);
+    // 県章の意味は文が長いので、よみがなを下の行に小さく出す。
+    if (split) item.append(split[1], Object.assign(document.createElement("small"), {className:"choice-reading", textContent:split[2]}));
+    else item.textContent = label;
     item.dataset.answerKey = key;
     if (answered && key === question.correct) item.className = "answer";
     if (answered && recorded.choice === key && key !== question.correct) item.className = "incorrect";
@@ -6943,7 +7007,8 @@ function drawQuiz() {
   }));
   $("quiz-voice").hidden = answered;
   if (!answered) clearSpokenChoice();
-  $("quiz-format").textContent = "選んだ名前を言ってね。「〇〇です」でも答えられるよ。";
+  $("quiz-format").textContent = question.skill === "emblem" ? "選んだ答えを言ってね。ことばの一部だけでも答えられるよ。" :
+    "選んだ名前を言ってね。「〇〇です」でも答えられるよ。";
   updateQuizMic(QuizRecognition ? "" : "このブラウザーでは音声認識を使えません。音声認識に対応したブラウザーで開いてね。");
   $("quiz-feedback").hidden = !answered;
   if (answered) {
@@ -7042,7 +7107,7 @@ function listenForSpokenChoice(isCurrentQuestion, parse, accept) {
         for (const item of $("choices").children) {
           const button = document.createElement("button");
           button.type = "button";
-          button.textContent = item.textContent;
+          button.append(...item.childNodes);
           button.onclick = () => {
             if (isCurrentQuestion()) accept(item.dataset.answerKey, "choice");
           };
