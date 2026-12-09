@@ -5188,6 +5188,11 @@ body:has(#medal-dialog[open]){min-height:365px}
 #relief-list-title{margin-top:8px;font-weight:700}
 .feature-photo{margin:10px 0 0}.feature-photo img{display:block;width:100%;max-height:280px;object-fit:contain;background:#eef3ef;border-radius:10px}.feature-photo figcaption{font-size:.8rem;color:#55665f;margin-top:4px}.feature-photo figcaption a{color:#6b7c75;font-size:.72rem}
 .local-story{padding:9px 11px;background:#edf5e9;border-radius:9px}
+/* 地図のすぐ下に、いま選んでいる地形・産業の写真と説明だけを出す */
+#land-stories,#industry-stories{grid-template-columns:minmax(0,1fr)}
+#land-stories .local-story:not(.active),#industry-stories .local-story:not(.active){display:none}
+#explore-fact{margin-top:8px}
+@media(max-width:540px){#explore-fact .feature-photo img{max-height:210px}}
 .local-story.active{background:#fff4de;box-shadow:inset 0 0 0 2px #a15a29}
 .local-story h4{margin:0;color:#214f41;font-size:1.05rem}
 .local-story .story-pick{min-height:0;padding:2px 0;border:0;background:none;color:inherit;
@@ -5327,6 +5332,13 @@ body:has(#medal-dialog[open]){min-height:365px}
         </svg>
         <div id="map-industry-shortcuts" class="industry-shortcuts" role="group" aria-label="地図で見る産業・特産品を選ぶ" hidden></div>
       </div>
+      <article id="explore-fact" class="fact" aria-live="polite">
+        <h3 id="fact-title"></h3>
+        <p id="fact-text"></p>
+        <figure id="fact-photo" class="feature-photo" hidden><img id="fact-photo-img" alt="" loading="lazy"><figcaption><span id="fact-photo-caption"></span> <a id="fact-photo-credit" target="_blank" rel="noopener noreferrer"></a></figcaption></figure>
+        <div id="land-stories" hidden></div>
+        <div id="industry-stories" hidden></div>
+      </article>
       <div class="map-key">
         <span id="capital-key-group" hidden>★ 県庁所在地</span>
         <span id="terrain-key-group" hidden>川・山と地形</span>
@@ -5342,13 +5354,6 @@ body:has(#medal-dialog[open]){min-height:365px}
         <button id="discover-land" aria-pressed="false" class="secondary">● 地形 <span hidden>✓</span></button>
         <button id="discover-industry" aria-pressed="false" class="secondary">産業・特産品 <span hidden>✓</span></button>
       </div>
-      <article id="explore-fact" class="fact" aria-live="polite">
-        <h3 id="fact-title"></h3>
-        <p id="fact-text"></p>
-        <figure id="fact-photo" class="feature-photo" hidden><img id="fact-photo-img" alt="" loading="lazy"><figcaption><span id="fact-photo-caption"></span> <a id="fact-photo-credit" target="_blank" rel="noopener noreferrer"></a></figcaption></figure>
-        <div id="land-stories" hidden></div>
-        <div id="industry-stories" hidden></div>
-      </article>
       <p class="map-note" id="quiz-unlock-hint" role="status">「地形」と「産業・特産品」を ひらいてから クイズへ。</p>
       <button id="start-quiz" aria-describedby="quiz-unlock-hint" disabled>特徴クイズに すすむ</button>
     </div>
@@ -6194,6 +6199,7 @@ function selectMapStory(key, focusChoice = true) {
   wake();
   attempt.mapStory = key;
   renderFactMap(prefectures.get(attempt.pref),item,"industry");
+  showMapAndPhoto();
   if (focusChoice) $("map-industry-shortcuts").querySelector(`button[data-story="${key}"]`)?.focus({preventScroll:true});
   readCurrent();
   persist();
@@ -6520,11 +6526,16 @@ function renderLandCards(item,overlay,controls,selectedRelief,mainRiver,mainPeak
     card.querySelector("button").setAttribute("aria-pressed",String(on));
   }
 }
+// 選んだら、県名・地図・いまの写真が1画面に入るように、県名の位置まで画面を動かす。
+function showMapAndPhoto() {
+  requestAnimationFrame(()=>$("pref-name").scrollIntoView({block:"start",behavior:"smooth"}));
+}
 function openRelief(kind,index) {
   if (attempt?.phase !== "explore" || attempt.view !== "land") return;
   wake();
   attempt.relief = {kind,index};
   drawExplore(prefectures.get(attempt.pref));
+  showMapAndPhoto();
   $("relief-controls").querySelector('[aria-pressed="true"]')?.focus({preventScroll:true});
   diagnostic("geography_detail",{type:kind});
   readCurrent();
@@ -6798,6 +6809,7 @@ function openFeature(key) {
   attempt.relief = null;
   attempt.mapStory = null;
   drawExplore(prefectures.get(attempt.pref));
+  showMapAndPhoto();
   diagnostic("feature_opened",{feature:key});
   readCurrent();
   persist();
