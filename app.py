@@ -4199,7 +4199,7 @@ def prefecture_question_pool(pid, base):
                            for other in emblem_choices],
                   readings=[PREFECTURE_INFO[other]["reading"] for other in emblem_choices],
                   correct="0", skill="emblem", image="emblem",
-                  explanation=f"これは{name}の{emblem_label(name, pid)}です。{EMBLEM_MEANINGS[pid]}")
+                  explanation=f"これは{name}の{emblem_label(name, pid)}です。")
     return {"capital": [capital], "emblem": [emblem], "map": map_pool, "industry": industry_pool}
 
 
