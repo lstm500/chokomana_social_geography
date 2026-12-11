@@ -2321,7 +2321,7 @@ DESCRIPTIVE_VERSION = "geography-prefecture-discovery-4"
 TWO_QUESTION_VERSION = "geography-prefecture-discovery-5"
 THREE_QUESTION_VERSION = "geography-prefecture-discovery-6"
 VERSION = "geography-prefecture-discovery-7"
-CATALOG_REVISION = "geography-prefecture-discovery-8:levels-1"
+CATALOG_REVISION = "geography-prefecture-discovery-8:levels-2"
 # 年齢の帯は、ホームの年齢設定と単独利用の年齢選択で共通。
 AGE_BANDS = [(1, 6, 2), (7, 7, 4), (8, 9, 6), (10, 10, 8), (11, 100, 10)]
 SKILLS = {
@@ -4703,10 +4703,11 @@ DISCOVERY = {
 # ---------------------------------------------------------------------------
 LEVEL_VERSION = "geography-prefecture-discovery-8"
 LEVELS = (
-    # level, key, label, question count. 中級(7問)・上級(9問)は内容を用意済みで、まだ公開しない。
+    # level, key, label, question count. 上級(9問)は内容を用意済みで、まだ公開しない。
     (1, "beginner", "初級", 5),
+    (2, "intermediate", "中級", 7),
 )
-PLANNED_LEVELS = {2: ("intermediate", "中級", 7), 3: ("advanced", "上級", 9)}
+PLANNED_LEVELS = {3: ("advanced", "上級", 9)}
 MAX_LEVEL = max(level for level, *_ in LEVELS)
 LEVEL_LABELS = {level: label for level, _, label, _ in LEVELS}
 LEVEL_COUNTS = {level: count for level, _, _, count in LEVELS}
@@ -4740,22 +4741,22 @@ land|湖|2|十和田湖|とわだこ|02 05|40.4647,140.8772||青森県と秋田�
 land|山脈|2|奥羽山脈|おううさんみゃく|02 03 04 05 06 07|39.8500,141.0000||東北地方のまん中を、南北に長くのびる日本でいちばん長い山脈です。東北地方を太平洋側と日本海側に分けています。|東北地方のまん中を南北にのびる、日本でいちばん長い山脈
 land|山地|3|北上高地|きたかみこうち|03|40.0000,142.0000||岩手県の東にある、なだらかな山地です。海側では三陸海岸の入り組んだ海岸になります。|岩手県の東にある、なだらかな高地
 land|盆地|3|北上盆地|きたかみぼんち|03|39.4000,141.1000||北上川にそって南北に長くのびる盆地です。盛岡市があり、米づくりがさかんです。|北上川にそって南北にのびる、盛岡市がある盆地
-land|山地|3|出羽山地|でわさんち|05 06|39.0992,140.0489||秋田県と山形県の日本海側にある山地です。奥羽山脈とならんで南北にのびています。|秋田県と山形県の日本海側を南北にのびる山地
+land|山地|2|出羽山地|でわさんち|05 06|39.0992,140.0489||秋田県と山形県の日本海側にある山地です。奥羽山脈とならんで南北にのびています。|秋田県と山形県の日本海側を南北にのびる山地
 land|平野|2|秋田平野|あきたへいや|05|39.7502,140.0771||雄物川の下流に広がる平野で、秋田市があります。米づくりがさかんです。|雄物川の下流に広がる、秋田市がある平野
 land|湖|2|田沢湖|たざわこ|05|39.7250,140.6614||日本でいちばん深い湖です。深さは400メートルをこえます。|日本でいちばん深い湖
 land|湖|3|八郎潟|はちろうがた|05|39.9167,140.0167||昔は日本で2番目に大きな湖でした。水をぬいて陸地にする干拓で、広い田んぼの大潟村ができました。|干拓で大潟村の田んぼになった、かつての大きな湖
 land|平野|2|庄内平野|しょうないへいや|06|38.8333,139.9167||最上川の下流に広がる平野で、日本有数の米どころです。酒田港から米を運び出しました。|最上川の下流に広がる、日本有数の米どころ
-land|盆地|3|米沢盆地|よねざわぼんち|06|38.0000,140.0833||最上川の上流にある盆地です。米沢牛やりんごの産地として知られます。|最上川の上流にあり、米沢牛で知られる盆地
+land|盆地|2|米沢盆地|よねざわぼんち|06|38.0000,140.0833||最上川の上流にある盆地です。米沢牛やりんごの産地として知られます。|最上川の上流にあり、米沢牛で知られる盆地
 land|盆地|3|新庄盆地|しんじょうぼんち|06|38.7667,140.2667||最上川の中流にある盆地です。雪が多く、米づくりがさかんです。|最上川の中流にある、雪の多い盆地
 land|湖|2|猪苗代湖|いなわしろこ|07|37.4833,140.1000||福島県のまん中にある大きな湖です。水を安積疏水で郡山の方へ引いて、田んぼを広げました。|安積疏水で郡山に水を送った、福島県の大きな湖
 land|盆地|3|郡山盆地|こおりやまぼんち|07|37.4000,140.3800||阿武隈川の中流にある盆地です。猪苗代湖から水を引いて、米づくりがさかんになりました。|猪苗代湖から水を引いて米づくりがさかんになった盆地
 land|山地|3|阿武隈高地|あぶくまこうち|07|37.1056,140.6689||福島県の東にある、なだらかな高地です。西側を阿武隈川が流れます。|福島県の東にある、なだらかな高地
 land|平野|1|関東平野|かんとうへいや|08 09 10 11 12 13 14|36.0000,140.0000||日本でいちばん広い平野です。東京などの大きな都市があり、たくさんの人がくらしています。|日本でいちばん広い平野
-land|台地|3|下総台地|しもうさだいち|12|35.7625,140.3860||千葉県の北にある台地です。水はけがよいので、落花生やにんじんなどの畑作がさかんです。|千葉県の北にあり、落花生の畑が多い台地
-land|台地|3|武蔵野|むさしの|11 13|35.7500,139.4500||東京都から埼玉県にかけて広がる台地です。火山灰が積もった関東ローム層でできています。|東京都から埼玉県に広がる、関東ローム層の台地
+land|台地|2|下総台地|しもうさだいち|12|35.7625,140.3860||千葉県の北にある台地です。水はけがよいので、落花生やにんじんなどの畑作がさかんです。|千葉県の北にあり、落花生の畑が多い台地
+land|台地|2|武蔵野|むさしの|11 13|35.7500,139.4500||東京都から埼玉県にかけて広がる台地です。火山灰が積もった関東ローム層でできています。|東京都から埼玉県に広がる、関東ローム層の台地
 land|湖|2|芦ノ湖|あしのこ|14|35.2097,139.0044||箱根の山にある、火山でできた湖です。晴れた日は富士山が見えます。|箱根の山にある、火山でできた湖
 land|山|1|浅間山|あさまやま|10 20|36.4064,138.5231||群馬県と長野県の境にある、今も活動している火山です。|群馬県と長野県の境にある、今も活動している火山
-land|山脈|3|越後山脈|えちごさんみゃく|07 10 15|37.8333,139.8333||新潟県と、福島県・群馬県の境にある山脈です。冬は日本海からの風で、たくさん雪が降ります。|新潟県と群馬県・福島県の境にある山脈
+land|山脈|2|越後山脈|えちごさんみゃく|07 10 15|37.8333,139.8333||新潟県と、福島県・群馬県の境にある山脈です。冬は日本海からの風で、たくさん雪が降ります。|新潟県と群馬県・福島県の境にある山脈
 land|平野|2|富山平野|とやまへいや|16|36.6667,137.1667||立山の雪どけ水が流れる川がつくった平野です。水が豊かで米づくりがさかんです。|立山からの川がつくった、富山県の平野
 land|山脈|2|飛騨山脈|ひださんみゃく|16 20 21|36.2892,137.6481||3000メートル級の山が連なり、「北アルプス」とよばれます。立山や槍ヶ岳があります。|立山や槍ヶ岳があり「北アルプス」とよばれる山脈
 land|山脈|2|木曽山脈|きそさんみゃく|20|35.7894,137.8044||長野県の南にある山脈で、「中央アルプス」とよばれます。|「中央アルプス」とよばれる山脈
@@ -4766,12 +4767,12 @@ land|湖|2|諏訪湖|すわこ|20|36.0492,138.0853||長野県のまん中にあ�
 land|山|1|八ヶ岳|やつがたけ|19 20|35.9708,138.3700||山梨県と長野県にまたがる山々です。ふもとの野辺山原では夏にレタスなどの高原野菜を育てます。|ふもとの野辺山原で高原野菜を育てる、山梨県と長野県の山々
 land|平野|2|濃尾平野|のうびへいや|21 23|35.2500,136.8330||木曽川・長良川・揖斐川が流れる平野です。川より低い土地では、まわりを堤防でかこんだ輪中が見られます。|木曽三川が流れ、輪中が見られる平野
 land|湖|2|浜名湖|はまなこ|22|34.7411,137.5697||海とつながった湖で、うなぎの養殖で知られます。|うなぎの養殖で知られる、静岡県の湖
-land|山脈|3|鈴鹿山脈|すずかさんみゃく|24 25|35.1786,136.4150||三重県と滋賀県の境に南北にのびる山脈です。|三重県と滋賀県の境にある山脈
+land|山脈|2|鈴鹿山脈|すずかさんみゃく|24 25|35.1786,136.4150||三重県と滋賀県の境に南北にのびる山脈です。|三重県と滋賀県の境にある山脈
 land|山地|2|紀伊山地|きいさんち|24 29 30|34.1736,135.9075||紀伊半島の大部分をしめる、けわしい山地です。雨が多く、すぎやひのきの林業がさかんです。|紀伊半島の大部分をしめ、林業がさかんな山地
 land|盆地|2|京都盆地|きょうとぼんち|26|34.9000,135.7500||京都市がある盆地です。夏は暑く冬は寒いのが特徴です。|京都市があり、夏暑く冬寒い盆地
 land|盆地|2|奈良盆地|ならぼんち|29|34.5763,135.7831||奈良県の北にある盆地です。昔、日本の都の平城京がおかれました。|昔、平城京がおかれた盆地
 land|山地|2|中国山地|ちゅうごくさんち|31 32 33 34 35|35.3711,133.5464||中国地方を東西にのびる、なだらかな山地です。山陰と山陽を分けています。|中国地方を東西にのび、山陰と山陽を分ける山地
-land|湖|3|中海|なかうみ|31 32|35.4667,133.2000||島根県と鳥取県にまたがる湖です。宍道湖とつながっていて、海水がまじっています。|宍道湖とつながり、島根県と鳥取県にまたがる湖
+land|湖|2|中海|なかうみ|31 32|35.4667,133.2000||島根県と鳥取県にまたがる湖です。宍道湖とつながっていて、海水がまじっています。|宍道湖とつながり、島根県と鳥取県にまたがる湖
 land|台地|3|秋吉台|あきよしだい|35|34.2422,131.2983||石灰岩でできた日本最大級のカルスト台地です。地下には秋芳洞という大きな鍾乳洞があります。|地下に秋芳洞がある、石灰岩でできた台地
 land|山地|2|四国山地|しこくさんち|36 37 38 39|33.7675,133.1150||四国を東西にのびるけわしい山地です。石鎚山や剣山があります。|四国を東西にのびる、けわしい山地
 land|平野|3|筑紫平野|つくしへいや|40 41|33.3333,130.5000||筑後川の下流に広がる、九州でいちばん大きな平野です。米と麦の二毛作がさかんです。|筑後川の下流に広がる、九州でいちばん大きな平野
@@ -4781,6 +4782,7 @@ land|山地|2|九州山地|きゅうしゅうさんち|43 44 45|32.8000,131.3000
 land|平野|3|八代平野|やつしろへいや|43|32.5076,130.6017||球磨川の下流にある平野です。たたみ表の材料になるい草の産地です。|い草の産地として知られる、熊本県の平野
 land|台地|3|シラス台地|しらすだいち|46|31.4000,130.8500||火山灰が厚く積もってできた台地です。水を通しやすく米づくりに向かないため、さつまいもや茶の畑や畜産がさかんです。|火山灰が積もってでき、さつまいもや畜産がさかんな台地
 land|台地|3|笠野原|かさのはら|46|31.4200,130.8600||鹿児島県の大隅半島にあるシラス台地です。用水を引いて、畑作ができるようになりました。|大隅半島にある、シラス台地の代表
+land|湖|2|富士五湖|ふじごこ|19|35.5000,138.7600|富士山の北のふもと|富士山の北のふもとにある、山中湖・河口湖・西湖・精進湖・本栖湖の5つの湖です。富士山の噴火で流れた溶岩が川をせき止めてできました。|富士山の北のふもとにある、5つの湖をまとめた名前
 coast|半島|2|知床半島|しれとこはんとう|01|44.0333,145.0833||北海道の東につき出た半島です。手つかずの自然が残り、世界自然遺産になっています。冬は流氷が来ます。|世界自然遺産になっている、北海道の東の半島
 coast|半島|3|根室半島|ねむろはんとう|01|43.3853,145.8167||北海道の東のはしの半島で、先に納沙布岬があります。すぐ近くに北方領土の島々が見えます。|北方領土の島々が近くに見える半島
 coast|半島|3|渡島半島|おしまはんとう|01|41.8500,140.3000||北海道の南西につき出た大きな半島で、函館市があります。|北海道の南西につき出し、函館市がある半島
@@ -4799,7 +4801,7 @@ coast|湾|3|仙台湾|せんだいわん|04|38.1500,141.1333||宮城県の海岸
 coast|半島|3|男鹿半島|おがはんとう|05|40.0067,139.7008||秋田県の日本海につき出た半島です。大みそかの行事「なまはげ」で知られます。|「なまはげ」の行事で知られる半島
 coast|浜|2|九十九里浜|くじゅうくりはま|12|35.5290,140.4520||千葉県の太平洋側に、約66キロメートルも続く砂浜です。いわし漁で知られてきました。|千葉県に約66キロメートル続く砂浜
 coast|半島|1|房総半島|ぼうそうはんとう|12|35.3386,140.1472||千葉県の大部分をしめる半島です。冬もあたたかく、花やなのはなを育てています。|千葉県の大部分をしめ、冬もあたたかい半島
-coast|岬|3|犬吠埼|いぬぼうさき|12|35.7078,140.8695||関東地方のいちばん東のはしにある岬です。白い灯台があります。|関東地方のいちばん東のはしの岬
+coast|岬|2|犬吠埼|いぬぼうさき|12|35.7078,140.8695||関東地方のいちばん東のはしにある岬です。白い灯台があります。|関東地方のいちばん東のはしの岬
 coast|湾|1|東京湾|とうきょうわん|12 13 14|35.4167,139.7833||房総半島と三浦半島にかこまれた湾です。まわりに大きな港や工場が集まっています。|房総半島と三浦半島にかこまれた湾
 coast|島|2|伊豆大島|いずおおしま|13|34.7386,139.3994||伊豆諸島でいちばん大きな島で、三原山という火山があります。東京都の島です。|三原山がある、伊豆諸島でいちばん大きな島
 coast|島|2|小笠原諸島|おがさわらしょとう|13|27.0778,142.2167||東京から1000キロメートルほど南にある島々です。めずらしい生き物が多く、世界自然遺産になっています。|東京から南に遠くはなれ、世界自然遺産になっている島々
@@ -4810,7 +4812,7 @@ coast|湾|2|相模湾|さがみわん|14|35.2000,139.4000||神奈川県の南に
 coast|島|1|佐渡島|さどがしま|15|38.0333,138.3667||新潟県の日本海にうかぶ大きな島です。トキの保護センターがあり、昔は金山から金がたくさんとれました。|トキの保護で知られ、昔は金がとれた島
 coast|湾|2|富山湾|とやまわん|16|36.8300,137.1700||富山県の北にある深い湾です。ホタルイカ漁や、蜃気楼が見えることで知られます。|ホタルイカ漁や蜃気楼で知られる湾
 coast|半島|1|能登半島|のとはんとう|17|37.2566,136.8786||石川県の北の日本海に大きくつき出た半島です。北部の輪島市では輪島塗がつくられます。|輪島塗の輪島市がある、日本海につき出た半島
-coast|湾|3|若狭湾|わかさわん|18 26|35.7214,135.6602||福井県と京都府にまたがるリアス海岸の湾です。原子力発電所が集まっていて「原発銀座」とよばれます。|原子力発電所が集まる、リアス海岸の湾
+coast|湾|2|若狭湾|わかさわん|18 26|35.7214,135.6602||福井県と京都府にまたがるリアス海岸の湾です。原子力発電所が集まっていて「原発銀座」とよばれます。|原子力発電所が集まる、リアス海岸の湾
 coast|半島|1|伊豆半島|いずはんとう|22|34.9000,138.9500||静岡県の東につき出た半島です。温泉が多く、たくさんの人が観光に来ます。|温泉が多い、静岡県の東の半島
 coast|湾|2|駿河湾|するがわん|22|34.8000,138.5000||静岡県にある日本でいちばん深い湾です。焼津港はまぐろやかつおの水あげで知られます。|焼津港がある、日本でいちばん深い湾
 coast|半島|2|渥美半島|あつみはんとう|23|34.6667,137.2667||愛知県の南につき出た半島です。温室で電照菊やメロンを育てています。|電照菊の栽培で知られる半島
@@ -4822,17 +4824,17 @@ coast|半島|1|紀伊半島|きいはんとう|24 29 30|34.3028,135.9550||日本
 coast|岬|3|潮岬|しおのみさき|30|33.4331,135.7625||本州のいちばん南のはしにある岬です。|本州のいちばん南のはしの岬
 coast|湾|2|大阪湾|おおさかわん|27 28|34.5000,135.3000||大阪府と兵庫県に面した湾です。うめ立て地が広がり、阪神工業地帯が形づくられています。|うめ立て地が広がり、阪神工業地帯が形づくられた湾
 coast|海峡|2|明石海峡|あかしかいきょう|28|34.6150,135.0200||兵庫県の本州と淡路島のあいだの海峡です。明石海峡大橋がかかっています。|本州と淡路島のあいだで、大きなつり橋がかかる海峡
-coast|海峡|3|鳴門海峡|なるとかいきょう|28 36|34.2418,134.6513||淡路島と徳島県のあいだの海峡です。大きなうず潮が見られます。|大きなうず潮が見られる海峡
+coast|海峡|2|鳴門海峡|なるとかいきょう|28 36|34.2418,134.6513||淡路島と徳島県のあいだの海峡です。大きなうず潮が見られます。|大きなうず潮が見られる海峡
 coast|島|1|淡路島|あわじしま|28|34.3833,134.8333||瀬戸内海でいちばん大きな島です。たまねぎの産地として知られます。|瀬戸内海でいちばん大きな島
 coast|砂丘|1|鳥取砂丘|とっとりさきゅう|31|35.5425,134.2303||日本海に面した大きな砂丘です。まわりでは、らっきょうなどを育てています。|日本海に面した大きな砂丘
-coast|島|3|隠岐諸島|おきしょとう|32|36.2000,133.1667||島根県の日本海にうかぶ島々です。|島根県の日本海にうかぶ島々
+coast|島|2|隠岐諸島|おきしょとう|32|36.2000,133.1667||島根県の日本海にうかぶ島々です。|島根県の日本海にうかぶ島々
 coast|海峡|2|関門海峡|かんもんかいきょう|35 40|33.9469,130.9467||本州の山口県と九州の福岡県のあいだの海峡です。橋とトンネルで結ばれています。|本州と九州のあいだにある海峡
 coast|島|1|小豆島|しょうどしま|37|34.5136,134.2856||瀬戸内海にうかぶ島です。雨の少ない気候を生かして、オリーブを育てています。|オリーブを育てている、瀬戸内海の島
 coast|海岸|2|宇和海|うわかい|38|33.2394,132.2919||愛媛県の西に広がる、入り組んだリアス海岸の海です。真珠やぶりの養殖がさかんです。|真珠やぶりの養殖がさかんな、愛媛県の海
 coast|半島|3|佐田岬半島|さだみさきはんとう|38|33.4333,132.2167||愛媛県から九州に向かって細長くつき出た、日本でいちばん細長い半島です。|九州に向かって細長くつき出た半島
 coast|岬|2|室戸岬|むろとみさき|39|33.2428,134.1764||高知県の東の太平洋につき出た岬です。台風がよく通ることで知られます。|台風がよく通る、高知県の東の岬
-coast|岬|3|足摺岬|あしずりみさき|39|32.7233,133.0200||高知県の西の太平洋につき出た岬です。|高知県の西につき出た岬
-coast|湾|3|土佐湾|とさわん|39|33.1667,133.5500||室戸岬と足摺岬のあいだに広がる、大きな湾です。かつおの一本釣りが行われます。|室戸岬と足摺岬のあいだに広がる湾
+coast|岬|2|足摺岬|あしずりみさき|39|32.7233,133.0200||高知県の西の太平洋につき出た岬です。|高知県の西につき出た岬
+coast|湾|2|土佐湾|とさわん|39|33.1667,133.5500||室戸岬と足摺岬のあいだに広がる、大きな湾です。かつおの一本釣りが行われます。|室戸岬と足摺岬のあいだに広がる湾
 coast|湾|3|博多湾|はかたわん|40|33.6320,130.3734||福岡市に面した湾です。昔から大陸との行き来の入り口でした。|福岡市に面した湾
 coast|海|2|有明海|ありあけかい|40 41 42 43|32.9069,130.3722||九州の4つの県にかこまれた海です。しおが引くと広い干潟があらわれ、のりの養殖がさかんです。|干潟が広く、のりの養殖がさかんな海
 coast|島|2|対馬|つしま|42|34.4167,129.3333||九州と朝鮮半島のあいだにある島です。昔から朝鮮半島との行き来の入り口でした。|九州と朝鮮半島のあいだにある島
@@ -4848,6 +4850,8 @@ coast|島|1|沖縄島|おきなわじま|47|26.4833,127.9500||沖縄県でいち
 coast|島|2|西表島|いりおもてじま|47|24.2925,123.8619||イリオモテヤマネコがすむ島です。マングローブの林が広がり、世界自然遺産になっています。|イリオモテヤマネコがすむ島
 coast|島|3|与那国島|よなぐにじま|47|24.4683,123.0047||日本のいちばん西のはしの島です。晴れた日には台湾が見えることがあります。|日本のいちばん西のはしの島
 coast|海岸|2|虹の松原|にじのまつばら|41|33.4430,130.0200|唐津市|唐津湾にそって、およそ5kmもクロマツの林が続く海岸です。砂が風で飛ぶのをふせぐために、むかし植えられました。|唐津湾にそって、クロマツの林が長く続く海岸
+coast|海|2|鹿島灘|かしまなだ|08|36.1000,140.7000|茨城県の沖|茨城県の太平洋側の沖の海です。岸には、まっすぐな砂浜が長く続きます。|茨城県の太平洋側で、まっすぐな砂浜が続く沖の海
+coast|海岸|2|日南海岸|にちなんかいがん|45|31.6000,131.4200|日南市|宮崎県の南の、太平洋ぞいの海岸です。「鬼の洗濯板」とよばれる、波の形のような岩が続きます。|「鬼の洗濯板」とよばれる岩が続く、宮崎県の海岸
 industry|畑作|1|じゃがいも|じゃがいも|01|43.0000,143.4000|十勝平野|北海道は、じゃがいもがいちばんたくさんとれるところです。すずしい気候が、じゃがいもに合っています。|すずしい北海道でたくさんとれる、カレーにも入るいも
 industry|畑作|2|てんさい|てんさい|01|42.8500,143.1000|十勝平野|すずしい北海道で育てる、さとうの原料になる作物です。日本では北海道でしか育てていません。|日本では北海道だけで育てる、さとうの原料になる作物
 industry|畑作|1|たまねぎ（北海道）|たまねぎ|01|43.8000,143.9000|北見市周辺|北海道の北見市のまわりでは、たまねぎがたくさんとれます。|北見市のまわりでたくさんとれる野菜
@@ -4884,12 +4888,14 @@ industry|漁業|1|あゆ（長良川）|あゆ|21|35.4300,136.7800|岐阜市・�
 industry|果樹|1|梨（千葉）|なし|12|35.7500,139.9500|市川市・白井市周辺|千葉県は、梨がたくさんとれる県です。東京にも近く、新鮮なうちに届けられます。|東京に近い千葉県でたくさんとれるくだもの
 industry|稲作|3|早場米|はやばまい|12|35.3500,140.3000|房総半島|あたたかい地域で、ほかよりはやく植えて8月ごろに収穫する米です。台風の前に取り入れられます。|台風の前に、はやく収穫する米
 industry|茶|3|うれしの茶|うれしのちゃ|41|33.1000,130.0600|嬉野市|佐賀県の嬉野市のまわりでは、山の斜面で茶を育てています。丸くちぢれた形の茶葉が特ちょうです。|佐賀県の嬉野市で育てる、丸い形の茶葉が特ちょうの飲み物
+industry|畑作|2|れんこん|れんこん|08|36.0500,140.3000|霞ヶ浦のまわり|霞ヶ浦のまわりの、低くて水の多い土地で育てています。茨城県は、れんこんの生産が全国一です。|霞ヶ浦のまわりの水の多い土地で育つ、穴のあいた野菜
+industry|畑作|2|ほしいも|ほしいも|08|36.4000,140.5400|ひたちなか市|さつまいもを蒸して、切って干した食べ物です。冬の乾いた風が、干すのに向いています。茨城県の生産が全国一です。|さつまいもを蒸して干してつくる、茨城県の特産品
 factory|伝統工芸|2|津軽塗|つがるぬり|02|40.6000,140.4600|弘前市|うるしを何回もぬり重ねて、もようを出す、青森県の漆器です。|青森県の弘前市でつくられる漆器
 factory|伝統工芸|2|天童将棋駒|てんどうしょうぎこま|06|38.3600,140.3800|天童市|将棋の駒の多くは、山形県の天童市でつくられています。|山形県の天童市でつくられる、将棋の道具
 factory|伝統工芸|2|会津塗|あいづぬり|07|37.4900,139.9300|会津若松市|福島県の会津若松市でつくられる漆器です。|福島県の会津若松市でつくられる漆器
 factory|伝統工芸|2|益子焼|ましこやき|09|36.4700,140.0900|益子町|栃木県の益子町でつくられる、あたたかみのある焼き物です。|栃木県の益子町でつくられる焼き物
 factory|伝統工芸|2|桐生織|きりゅうおり|10|36.4100,139.3300|桐生市|群馬県の桐生市でつくられる絹の織物です。昔から養蚕がさかんな地域でした。|群馬県の桐生市でつくられる絹の織物
-factory|伝統工芸|3|小千谷ちぢみ|おぢやちぢみ|15|37.3100,138.7900|小千谷市|雪の多い新潟県の小千谷市でつくられる麻の織物です。雪の上に布を広げてさらします。|雪の上にさらしてつくる、新潟県の麻の織物
+factory|伝統工芸|2|小千谷ちぢみ|おぢやちぢみ|15|37.3100,138.7900|小千谷市|雪の多い新潟県の小千谷市でつくられる麻の織物です。雪の上に布を広げてさらします。|雪の上にさらしてつくる、新潟県の麻の織物
 factory|伝統工芸|2|輪島塗|わじまぬり|17|37.3900,136.9000|輪島市|能登半島の輪島市でつくられる、じょうぶで美しい漆器です。|能登半島の輪島市でつくられる漆器
 factory|伝統工芸|2|九谷焼|くたにやき|17|36.4000,136.4500|能美市・小松市|赤・青・黄などのあざやかな色で絵をかいた、石川県の焼き物です。|あざやかな色の絵が特徴の、石川県の焼き物
 factory|伝統工芸|3|加賀友禅|かがゆうぜん|17|36.5600,136.6500|金沢市|金沢市でつくられる、花や草木の絵をそめた着物の布です。|金沢市でつくられる、絵をそめた着物の布
@@ -4903,7 +4909,7 @@ factory|伝統工芸|3|琉球びんがた|りゅうきゅうびんがた|47|26.2
 factory|工業都市|2|富士市の製紙|ふじしのせいし|22|35.1600,138.6800|富士市|富士山の豊かな地下水を使って、紙をつくる工場が集まっています。|富士山の地下水を使って紙をつくる工場が集まる市
 factory|工業都市|2|野田のしょうゆ|のだのしょうゆ|12|35.9500,139.8700|野田市|千葉県の野田市は、昔からしょうゆづくりで知られます。利根川や江戸川の舟で原料や製品を運びました。|千葉県の野田市でつくられてきた調味料
 factory|工業都市|3|室蘭の製鉄|むろらんのせいてつ|01|42.3200,140.9700|室蘭市|北海道の室蘭市には大きな製鉄所があり、鉄の町として発展しました。|北海道で製鉄所があり、鉄の町として発展した市
-factory|工業都市|3|日立の電気機械|ひたちのでんききかい|08|36.6000,140.6500|日立市|茨城県の日立市は、電気の機械をつくる会社が生まれた町です。|電気の機械をつくる会社が生まれた、茨城県の市
+factory|工業都市|2|日立の電気機械|ひたちのでんききかい|08|36.6000,140.6500|日立市|茨城県の日立市は、電気の機械をつくる会社が生まれた町です。|電気の機械をつくる会社が生まれた、茨城県の市
 factory|工業地帯|3|京浜工業地帯|けいひんこうぎょうちたい|13|35.5500,139.7800|東京湾岸|東京都と神奈川県の東京湾ぞいに広がる工業地帯です。印刷や機械などさまざまな工業が集まっています。|東京都と神奈川県の東京湾ぞいに広がる工業地帯
 factory|工業地帯|3|中京工業地帯|ちゅうきょうこうぎょうちたい|23 24|35.0500,136.8500|名古屋市・伊勢湾岸|愛知県を中心に広がる、工業製品の出荷額が日本一の工業地帯です。自動車工業が特にさかんです。|工業製品の出荷額が日本一で、自動車工業がさかんな工業地帯
 factory|工業地帯|3|阪神工業地帯|はんしんこうぎょうちたい|28|34.6800,135.2500|神戸市・尼崎市|大阪府と兵庫県の大阪湾ぞいに広がる工業地帯です。中小の工場が多いのが特徴です。|大阪府と兵庫県に広がり、中小の工場が多い工業地帯
@@ -4912,11 +4918,13 @@ factory|工業地域|3|東海工業地域|とうかいこうぎょういき|22|3
 factory|工業地域|3|北陸工業地域|ほくりくこうぎょうちいき|15 16 17 18|36.9000,137.2000|北陸地方の日本海側|新潟県から福井県の日本海ぞいに広がる工業地域です。伝統工業や、雪どけ水の電気を使う工業が発達しました。|北陸の日本海ぞいに広がり、伝統工業が発達した工業地域
 factory|工業地域|3|瀬戸内工業地域|せとうちこうぎょうちいき|33 34 35 37 38|34.4000,133.0000|瀬戸内海の沿岸|瀬戸内海ぞいに広がる工業地域です。塩田の跡地などに石油化学コンビナートや製鉄所がつくられました。|瀬戸内海ぞいの塩田の跡地などに工場がつくられた工業地域
 factory|IC|3|シリコンアイランド|しりこんあいらんど|43 44|32.8500,130.8000|熊本県・大分県|九州には、IC（集積回路）をつくる工場が多く、「シリコンアイランド」とよばれます。ICは小さくて軽いので飛行機でも運べます。|ICの工場が多い九州のよび名
-factory|エネルギー|3|地熱発電（八丁原）|ちねつはつでん|44|33.1000,131.1900|九重町|火山の地下の熱い水蒸気を使って電気をつくります。大分県には日本最大級の地熱発電所があります。|火山の地下の熱い水蒸気を使う発電
+factory|エネルギー|2|地熱発電（八丁原）|ちねつはつでん|44|33.1000,131.1900|九重町|火山の地下の熱い水蒸気を使って電気をつくります。大分県には日本最大級の地熱発電所があります。|火山の地下の熱い水蒸気を使う発電
 factory|公害|3|水俣病|みなまたびょう|43|32.2100,130.4000|水俣市|工場が海に流した有機水銀が原因で、多くの人が苦しんだ公害病です。二度とおこさないための取り組みが続いています。|熊本県の水俣市で発生した、有機水銀による公害病
 factory|公害|3|新潟水俣病|にいがたみなまたびょう|15|37.8500,139.2000|阿賀野川の下流|阿賀野川の上流の工場から流れた有機水銀が原因の公害病です。|阿賀野川の下流で発生した、有機水銀による公害病
 factory|公害|3|イタイイタイ病|いたいいたいびょう|16|36.6000,137.2500|神通川の下流|神通川の上流の鉱山から流れたカドミウムが原因の公害病です。|神通川の下流で発生した、カドミウムによる公害病
 factory|公害|3|四日市ぜんそく|よっかいちぜんそく|24|34.9600,136.6300|四日市市|石油化学コンビナートのけむりにふくまれた亜硫酸ガスで、多くの人がぜんそくに苦しんだ公害病です。|コンビナートのけむりが原因となった公害病
+factory|伝統工芸|2|江戸切子|えどきりこ|13|35.6900,139.8200|江東区・墨田区|ガラスの表面に、細かいもようをけずって入れる、東京の伝統的工芸品です。|ガラスの表面に、もようをけずって入れる東京の伝統的工芸品
+factory|伝統工芸|2|岩槻人形|いわつきにんぎょう|11|35.9500,139.7000|さいたま市岩槻区|さいたま市の岩槻では、ひな人形などの人形づくりが、むかしからさかんです。|さいたま市の岩槻で、むかしからつくられている人形
 transport|新幹線|1|東海道新幹線|とうかいどうしんかんせん|13 14 22 23 21 25 26 27|35.6811,139.7667;35.6282,139.7387;35.5068,139.6169;35.2558,139.1556;35.1036,139.0774;35.1263,138.9112;34.9716,138.3886;34.7034,137.7344;34.7628,137.3817;35.1707,136.8816;35.3158,136.6856;35.3147,136.2900;34.9855,135.7578;34.7335,135.5001||東京駅と新大阪駅を結ぶ新幹線です。1964年の東京オリンピックに合わせて開通した、日本で最初の新幹線です。|1964年に開通した、日本で最初の新幹線
 transport|新幹線|1|山陽新幹線|さんようしんかんせん|27 28 33 34 35 40|34.7335,135.5001;34.7067,135.1962;34.6669,134.9605;34.8267,134.6909;34.6664,133.9186;34.4892,133.3616;34.3978,132.4755;34.0931,131.3972;34.0057,130.9488;33.8867,130.8827;33.5900,130.4206||新大阪駅と博多駅を結ぶ新幹線です。関門海峡の下をトンネルで通って九州へ行きます。|新大阪駅と博多駅を結ぶ新幹線
 transport|新幹線|1|九州新幹線|きゅうしゅうしんかんせん|40 41 43 46|33.5900,130.4206;33.3702,130.4912;33.3204,130.5013;32.7900,130.6889;32.5178,130.6349;32.0896,130.3584;31.8137,130.3124;31.5837,130.5417||博多駅と鹿児島中央駅を結ぶ新幹線です。|博多駅と鹿児島中央駅を結ぶ新幹線
@@ -4939,8 +4947,8 @@ transport|橋|2|関門橋|かんもんきょう|35 40|33.9619,130.9584||関門�
 transport|橋|1|明石海峡大橋|あかしかいきょうおおはし|28|34.6164,135.0203||神戸市と淡路島を結ぶ、世界でも最大級の長さのつり橋です。神戸・鳴門ルートの一部です。|神戸市と淡路島を結ぶ、世界最大級のつり橋
 transport|橋|2|瀬戸大橋|せとおおはし|33 37|34.3983,133.8100||岡山県と香川県を結ぶ橋です。上を自動車、下を鉄道が通る2階建ての橋です。|上を自動車、下を鉄道が通る、本州と四国を結ぶ橋
 transport|橋|2|瀬戸内しまなみ海道|せとうちしまなみかいどう|34 38|34.2000,133.0500||広島県の尾道市と愛媛県の今治市を、島々をわたる橋で結ぶ道路です。自転車でもわたれます。|尾道市と今治市を島々の橋で結ぶ道路
-transport|橋|3|大鳴門橋|おおなるときょう|28 36|34.2392,134.6519||淡路島と徳島県を結ぶ橋で、下にうず潮が見えます。|淡路島と徳島県を結び、下にうず潮が見える橋
-transport|道路|3|東京湾アクアライン|とうきょうわんあくあらいん|12 14|35.4700,139.8700||神奈川県の川崎市と千葉県の木更津市を、海の下のトンネルと橋で結ぶ道路です。|川崎市と木更津市を海の下のトンネルと橋で結ぶ道路
+transport|橋|2|大鳴門橋|おおなるときょう|28 36|34.2392,134.6519||淡路島と徳島県を結ぶ橋で、下にうず潮が見えます。|淡路島と徳島県を結び、下にうず潮が見える橋
+transport|道路|2|東京湾アクアライン|とうきょうわんあくあらいん|12 14|35.4700,139.8700||神奈川県の川崎市と千葉県の木更津市を、海の下のトンネルと橋で結ぶ道路です。|川崎市と木更津市を海の下のトンネルと橋で結ぶ道路
 transport|道路|3|東名高速道路|とうめいこうそくどうろ|13 14 22 23|35.6274,139.6258;35.4237,139.3631;35.2961,138.9508;34.9472,138.3938;34.7477,137.7886;35.0212,137.1476;35.3031,136.9072||東京と愛知県を結ぶ高速道路です。トラックで多くの荷物が運ばれます。|東京と愛知県を結ぶ高速道路
 transport|港|3|名古屋港|なごやこう|23|35.0300,136.8500||伊勢湾にある、日本を代表する貿易港です。自動車がたくさん輸出されます。|自動車がたくさん輸出される、伊勢湾の港
 transport|港|3|横浜港|よこはまこう|14|35.4500,139.6461||東京湾にある、日本を代表する貿易港です。幕末に外国との貿易のために開かれました。|幕末に開かれた、東京湾の貿易港
@@ -4952,19 +4960,19 @@ nature|国立公園|3|支笏洞爺国立公園|しこつとうやこくりつこ
 nature|国立公園|3|十和田八幡平国立公園|とわだはちまんたいこくりつこうえん|02 03 05|40.3000,140.8000||十和田湖や八幡平など、青森県・岩手県・秋田県にまたがる国立公園です。|十和田湖があり、青森県・岩手県・秋田県にまたがる国立公園
 nature|国立公園|3|三陸復興国立公園|さんりくふっこうこくりつこうえん|02 03 04|39.0719,141.7169||三陸海岸の自然を守る国立公園です。東日本大震災のあと、復興の願いをこめて名前がつけられました。|三陸海岸の自然を守り、復興の願いがこめられた国立公園
 nature|国立公園|2|日光国立公園|にっこうこくりつこうえん|07 09 10|36.9786,139.3950||中禅寺湖や華厳の滝などの自然と、日光東照宮などの文化財がある国立公園です。|中禅寺湖や華厳の滝がある国立公園
-nature|国立公園|3|尾瀬国立公園|おぜこくりつこうえん|07 09 10 15|36.9272,139.3161||湿原に木道がのび、ミズバショウの花で知られる国立公園です。|湿原の木道とミズバショウで知られる国立公園
+nature|国立公園|2|尾瀬国立公園|おぜこくりつこうえん|07 09 10 15|36.9272,139.3161||湿原に木道がのび、ミズバショウの花で知られる国立公園です。|湿原の木道とミズバショウで知られる国立公園
 nature|国立公園|2|富士箱根伊豆国立公園|ふじはこねいずこくりつこうえん|13 14 19 22|34.6667,139.0000||富士山や箱根、伊豆半島や伊豆諸島をふくむ国立公園です。|富士山や箱根、伊豆半島をふくむ国立公園
 nature|国立公園|3|小笠原国立公園|おがさわらこくりつこうえん|13|26.8667,142.1830||小笠原諸島の自然を守る国立公園です。島にしかいない生き物が多くいます。|小笠原諸島の自然を守る国立公園
 nature|国立公園|2|中部山岳国立公園|ちゅうぶさんがくこくりつこうえん|15 16 20 21|36.7583,137.7917||北アルプスの山々をふくむ国立公園で、上高地や立山があります。|上高地や立山がある、北アルプスの国立公園
-nature|国立公園|3|白山国立公園|はくさんこくりつこうえん|16 17 18 21|36.1550,136.7881||石川県・岐阜県などにまたがる白山を中心とした国立公園です。|白山を中心とした国立公園
+nature|国立公園|2|白山国立公園|はくさんこくりつこうえん|16 17 18 21|36.1550,136.7881||石川県・岐阜県などにまたがる白山を中心とした国立公園です。|白山を中心とした国立公園
 nature|国立公園|3|伊勢志摩国立公園|いせしまこくりつこうえん|24|34.4550,136.7258||伊勢神宮や、英虞湾のリアス海岸をふくむ国立公園です。|伊勢神宮や英虞湾をふくむ国立公園
-nature|国立公園|3|吉野熊野国立公園|よしのくまのこくりつこうえん|24 29 30|34.0000,136.0000||紀伊半島の山や海岸の自然を守る国立公園です。吉野山の桜や熊野古道があります。|吉野山の桜や熊野古道がある、紀伊半島の国立公園
+nature|国立公園|2|吉野熊野国立公園|よしのくまのこくりつこうえん|24 29 30|34.0000,136.0000||紀伊半島の山や海岸の自然を守る国立公園です。吉野山の桜や熊野古道があります。|吉野山の桜や熊野古道がある、紀伊半島の国立公園
 nature|国立公園|2|瀬戸内海国立公園|せとないかいこくりつこうえん|27 28 30 33 34 35 36 37 38 40 44|34.1700,133.3300||瀬戸内海の島々の景色を守る、日本で最初に指定された国立公園のひとつです。|瀬戸内海の島々を守る、日本で最初の国立公園のひとつ
-nature|国立公園|3|大山隠岐国立公園|だいせんおきこくりつこうえん|31 32 33|35.4500,133.7700||大山や隠岐諸島、出雲大社のまわりをふくむ国立公園です。|大山や隠岐諸島をふくむ国立公園
-nature|国立公園|3|足摺宇和海国立公園|あしずりうわかいこくりつこうえん|38 39|32.7239,133.0200||足摺岬や宇和海の海岸を守る国立公園です。|足摺岬や宇和海の海岸を守る国立公園
+nature|国立公園|2|大山隠岐国立公園|だいせんおきこくりつこうえん|31 32 33|35.4500,133.7700||大山や隠岐諸島、出雲大社のまわりをふくむ国立公園です。|大山や隠岐諸島をふくむ国立公園
+nature|国立公園|2|足摺宇和海国立公園|あしずりうわかいこくりつこうえん|38 39|32.7239,133.0200||足摺岬や宇和海の海岸を守る国立公園です。|足摺岬や宇和海の海岸を守る国立公園
 nature|国立公園|2|阿蘇くじゅう国立公園|あそくじゅうこくりつこうえん|43 44|32.8850,131.1042||世界最大級のカルデラをもつ阿蘇山と、くじゅう連山をふくむ国立公園です。|世界最大級のカルデラをもつ阿蘇山がある国立公園
 nature|国立公園|3|雲仙天草国立公園|うんぜんあまくさこくりつこうえん|42 43 46|32.8000,130.3000||雲仙岳と天草の島々をふくむ国立公園です。日本で最初に指定された国立公園のひとつです。|雲仙岳と天草の島々をふくむ国立公園
-nature|国立公園|3|霧島錦江湾国立公園|きりしまきんこうわんこくりつこうえん|45 46|31.3000,130.7000||霧島山や桜島、鹿児島湾（錦江湾）をふくむ、火山の多い国立公園です。|霧島山や桜島をふくむ、火山の多い国立公園
+nature|国立公園|2|霧島錦江湾国立公園|きりしまきんこうわんこくりつこうえん|45 46|31.3000,130.7000||霧島山や桜島、鹿児島湾（錦江湾）をふくむ、火山の多い国立公園です。|霧島山や桜島をふくむ、火山の多い国立公園
 nature|国立公園|2|屋久島国立公園|やくしまこくりつこうえん|46|30.3373,130.5038||屋久すぎの森を守る国立公園で、世界自然遺産になっています。|屋久すぎの森を守る国立公園
 nature|国立公園|3|奄美群島国立公園|あまみぐんとうこくりつこうえん|46|27.7800,128.9200||奄美大島などの島々の森と海を守る国立公園です。|奄美大島などの島々の森と海を守る国立公園
 nature|国立公園|3|やんばる国立公園|やんばるこくりつこうえん|47|26.7167,128.2167||沖縄島の北の森を守る国立公園です。ヤンバルクイナがくらしています。|ヤンバルクイナがくらす、沖縄島の北の国立公園
@@ -5083,24 +5091,76 @@ EXISTING_LEVEL_ROWS = """
 
 # 追加した内容の写真（Wikimedia Commons）。名前|ファイル名|説明|クレジット
 LEVEL_PHOTO_ROWS = """
+知床半島|Shiretoko_Peninsula_Hokkaido_Japan_SRTM.jpg|知床半島のあたりの地形（立体図）|画像：NASA（SRTM）／パブリックドメイン（Wikimedia Commons）
+利尻島|Rishiriislandairplane.jpg|利尻島|写真：Wikicommonsjoker／CC BY-SA 3.0（Wikimedia Commons）
+択捉島|Iturup_Terra_cut.jpg|宇宙から見た択捉島|画像：MODIS Rapid Response Project at NASA/GSF／パブリックドメイン（Wikimedia Commons）
+下北半島|Shimokita_Peninsula_Aomori_Japan_SRTM.jpg|下北半島のあたりの地形（立体図）|画像：NASA（SRTM）／パブリックドメイン（Wikimedia Commons）
+三陸海岸|Goisi-kaigan.jpg|三陸海岸の碁石海岸|写真：Junpei Satoh／CC BY-SA 3.0（Wikimedia Commons）
+松島湾|Matsushima_miyagi_z.JPG|松島湾|写真：Chensiyuan／CC BY-SA 4.0（Wikimedia Commons）
+九十九里浜|Kujukuri_beach(九十九里浜),_Chiba(Japan)_from_Airplane(航空写真)_-_panoramio.jpg|空から見た九十九里浜|写真：PSnyan／CC BY-SA 3.0（Wikimedia Commons）
 房総半島|Bōsō_Peninsula_by_Sentinel-2,_2018-10-30.jpg|宇宙から見た房総半島|画像：Copernicus Sentinel-2, ESA／CC BY-SA 3.0 igo（Wikimedia Commons）
+犬吠埼|犬吠埼灯台_(Inubozaki_Lighthouse)_07_Aug,_2009_-_panoramio.jpg|犬吠埼|写真：Hiroaki Kaneko／CC BY-SA 3.0（Wikimedia Commons）
 東京湾|Tokyo_L7_lrg.jpg|宇宙から見た東京湾|画像：USGS／パブリックドメイン（Wikimedia Commons）
+伊豆大島|Landsat_IzuOshima_Island.jpg|宇宙から見た伊豆大島|画像：Global Land Cover Facility／CC BY-SA 3.0（Wikimedia Commons）
+三浦半島|Miura_Peninsula_Kanagawa_Japan_SRTM.jpg|三浦半島のあたりの地形（立体図）|画像：NASA（SRTM）／パブリックドメイン（Wikimedia Commons）
+相模湾|相模湾.jpg|相模湾|写真：Zushi-Wiki／CC BY-SA 4.0（Wikimedia Commons）
 佐渡島|SadoGaShima.jpg|佐渡島|写真：BehBeh／CC BY-SA 3.0（Wikimedia Commons）
-能登半島|Noto_Peninsula_Ishikawa_Japan_SRTM.jpg|能登半島の地形（立体図）|画像：NASA（SRTM）／パブリックドメイン（Wikimedia Commons）
-伊豆半島|Izu_Peninsula_Shizuoka_Japan_SRTM.jpg|伊豆半島の地形（立体図）|画像：NASA（SRTM）／パブリックドメイン（Wikimedia Commons）
+富山湾|The_aerial_photograph_of_Toyama_-_flickr(3).jpg|空から見た富山湾|写真：極地狐／CC BY-SA 2.0（Wikimedia Commons）
+能登半島|Noto_Peninsula_Ishikawa_Japan_SRTM.jpg|能登半島のあたりの地形（立体図）|画像：NASA（SRTM）／パブリックドメイン（Wikimedia Commons）
+若狭湾|Aoto_no_oohashi.jpg|若狭湾の海と橋|写真：藤谷良秀／CC BY-SA 3.0（Wikimedia Commons）
+伊豆半島|Izu_Peninsula_Shizuoka_Japan_SRTM.jpg|伊豆半島のあたりの地形（立体図）|画像：NASA（SRTM）／パブリックドメイン（Wikimedia Commons）
+駿河湾|Mount_Fuji_and_Ashitaka_Mountains_from_Satta_Pass.JPG|駿河湾ごしの富士山|写真：Alpsdake／CC BY-SA 4.0（Wikimedia Commons）
+渥美半島|Mikawa_Bay_Aichi_Japan_SRTM.jpg|渥美半島と三河湾のあたりの地形（立体図）|画像：NASA（SRTM）／パブリックドメイン（Wikimedia Commons）
+伊勢湾|Ise_bay.png|宇宙から見た伊勢湾|画像：NASA／パブリックドメイン（Wikimedia Commons）
+志摩半島|Shima_Peninsula_Relief_Map,_SRTM-1.jpg|志摩半島のあたりの地形（立体図）|画像：Batholith／パブリックドメイン（Wikimedia Commons）
+大阪湾|Osaka-Bay_1.png|宇宙から見た大阪湾|画像：Pinqui／パブリックドメイン（Wikimedia Commons）
 淡路島|Awaji-island_1.png|宇宙から見た淡路島|画像：Pinqui／パブリックドメイン（Wikimedia Commons）
 鳥取砂丘|Tottori-Sakyu_Tottori_Japan.JPG|鳥取砂丘|写真：Hashi photo／CC BY-SA 3.0（Wikimedia Commons）
+隠岐諸島|20090923隠岐諸島.jpg|空から見た隠岐諸島|写真：BehBeh／CC BY-SA 3.0（Wikimedia Commons）
 小豆島|Syodoshima_landsat.jpg|宇宙から見た小豆島|画像：Tdk／CC BY-SA 3.0（Wikimedia Commons）
+宇和海|Uwa_Sea_Pearl_Farm.JPG|宇和海の真珠の養殖|写真：Reggaeman／CC BY-SA 3.0（Wikimedia Commons）
+室戸岬|Murotomisaki20220510_4.jpg|室戸岬|写真：Dokudami／CC BY-SA 4.0（Wikimedia Commons）
+足摺岬|Tosashimizu_Ashizuri_Cape_1.jpg|足摺岬|写真：京浜にけ／CC BY-SA 3.0（Wikimedia Commons）
+土佐湾|Zenjibuji_06.JPG|土佐湾のながめ|写真：Reggaeman／CC BY-SA 3.0（Wikimedia Commons）
+有明海|Aqua_2007-09-18_0440UTC.jpg|宇宙から見た有明海|画像：Pekachu (talk)／パブリックドメイン（Wikimedia Commons）
+鹿児島湾|Osumi_Peninsula_Kagoshima_Japan_SRTM.jpg|鹿児島湾のあたりの地形（立体図）|画像：NASA（SRTM）／パブリックドメイン（Wikimedia Commons）
 屋久島|Yakushima.jpg|宇宙から見た屋久島|画像：NASA／パブリックドメイン（Wikimedia Commons）
+奄美大島|Amami_Oshima_ISS019.jpg|宇宙から見た奄美大島|画像：Image Science and Analysis Laboratory, N／パブリックドメイン（Wikimedia Commons）
 沖縄島|Okinawa_Island-ISS042.jpg|宇宙から見た沖縄島|画像：NASA／パブリックドメイン（Wikimedia Commons）
+西表島|Iriomotejima_ISS039.jpg|宇宙から見た西表島|画像：Image Science and Analysis Laboratory, N／パブリックドメイン（Wikimedia Commons）
+虹の松原|Niji_no_Matsubara.jpg|虹の松原|写真：muneaki／CC BY-SA 3.0（Wikimedia Commons）
+日南海岸|2021-01-07_Aoshima_Island_(Miyazaki)Aerial_photography青島_(宮崎県)DJI_0246_(2)空撮.jpg|空から見た日南海岸の青島|写真：松岡明芳／CC BY-SA 4.0（Wikimedia Commons）
+津軽塗|Tsugaru_lacquerware_(Tsugarunuri).jpg|津軽塗|写真：Kaburamata／CC BY-SA 4.0（Wikimedia Commons）
+天童将棋駒|Shogi_Ban_Koma.jpg|天童将棋駒|写真：Wikimedia Commonsの投稿者／CC BY-SA 3.0（Wikimedia Commons）
+益子焼|Taisho-Showa_Period_Ko-Mashiko_Ware_Mado-e_Dobin_Window_Picture_Teapot_Brooklyn_Museum.jpg|益子焼|写真：ブルックリン美術館／制限なし（Wikimedia Commons）
+小千谷ちぢみ|Ramie_fabric_from_Japan.jpg|小千谷ちぢみ|写真：Yasuo Kida／CC BY 2.0（Wikimedia Commons）
+輪島塗|Wajimanurie.JPG|輪島塗|写真：fitm／CC BY-SA 3.0（Wikimedia Commons）
+九谷焼|KUTANI_Ewer.JPG|九谷焼|写真：ReijiYamashina／CC BY-SA 3.0（Wikimedia Commons）
+清水焼|Lobed_bowl_with_cherry_blossom_and_maple_design,_by_Nin'ami_Dohachi,_Edo_period,_1800s_AD,_ceramic,_overglaze_enamel_-_Tokyo_National_Museum_-_Tokyo,_Japan_-_DSC09340.jpg|清水焼|写真：Daderot／パブリックドメイン（Wikimedia Commons）
+備前焼|Imbe_Bizen_Okayama_pref_Japan11n.jpg|備前焼|写真：663highland／CC BY 2.5（Wikimedia Commons）
+博多織|Hakata_obi.JPG|博多織|写真：Ichiro Wada／CC BY-SA 3.0 cz（Wikimedia Commons）
+野田のしょうゆ|Noda_montage.jpg|野田のしょうゆ|写真：京浜にけ ほか／CC BY-SA 4.0（Wikimedia Commons）
+日立の電気機械|Hitachi-Daientotu1.jpg|日立市の大煙突|写真：のりまき／CC BY 3.0（Wikimedia Commons）
+地熱発電（八丁原）|Hatchobaru_Geothermal_Power_Plant_Japan_-_panoramio.jpg|地熱発電|写真：Herman Darnel Ibrahi…／CC BY-SA 3.0（Wikimedia Commons）
+江戸切子|Edokiriko.jpg|江戸切子|写真：user: TCK-hp／CC BY-SA 3.0（Wikimedia Commons）
+岩槻人形|Iwatsukiningyo.jpg|岩槻人形|写真：Kurounmo／パブリックドメイン（Wikimedia Commons）
 じゃがいも|Potatoes.jpg|じゃがいも|写真：Wikimedia Commonsの投稿者／パブリックドメイン（Wikimedia Commons）
+てんさい|Zuckerrübe.jpg|てんさい|写真：User:MarkusHagenlocher／CC BY-SA 3.0（Wikimedia Commons）
 たまねぎ（北海道）|Onions.jpg|たまねぎ|写真：Wikimedia Commonsの投稿者／GFDL 1.2（Wikimedia Commons）
+八戸港|Kitanihonzosen1.JPG|八戸港のクレーンと船|写真：Ow00wo／CC BY-SA 3.0（Wikimedia Commons）
+石巻港|Ishinomaki_city_center_area_Aerial_photograph.1984.jpg|空から見た石巻港|写真：国土交通省／Attribution（Wikimedia Commons）
 りんご（長野）|Red_Apple.jpg|りんご|写真：Abhijit Tembhekar from Mumbai, India／CC BY 2.0（Wikimedia Commons）
+かんぴょう|Kampyo.JPG|かんぴょう|写真：Sakurai Midori／CC BY-SA 3.0（Wikimedia Commons）
+こんにゃくいも|Amorphophallus_konjac_CBM.png|コンニャクの絵|画像：ウォルター・フィッチ／パブリックドメイン（Wikimedia Commons）
+焼津港|Port_of_Yaizu_2020-04_ac_(2).jpg|焼津港|写真：Asturio Cantabrio／CC BY-SA 4.0（Wikimedia Commons）
 うなぎ|Anguilla_anguilla.jpg|うなぎ|写真：GerardM／CC BY-SA 3.0（Wikimedia Commons）
+電照菊|Densyogiku.jpg|電照菊|写真：2zno1／CC BY-SA 4.0（Wikimedia Commons）
 キャベツ（愛知）|Cabbage.jpg|キャベツ|写真：Bill Tarpenning／パブリックドメイン（Wikimedia Commons）
 松阪牛|Sliced_Matsusaka_wagyu_beef.jpg|松阪牛|写真：Schellack／CC BY 3.0（Wikimedia Commons）
 水なす|水茄子の糠漬け（丸）.jpg|水なす|写真：Saichi31／CC0（Wikimedia Commons）
 レモン|Lemon_-_whole_and_split.jpg|レモン|写真：Ivar Leidus／CC BY-SA 4.0（Wikimedia Commons）
+ぶりの養殖|Seriola_quinqueradiata_(200810).jpg|ブリの若い魚|写真：E-190's／CC BY-SA 3.0（Wikimedia Commons）
+い草|Juncus_effuses.jpg|い草|写真：Meggar／CC BY-SA 3.0（Wikimedia Commons）
 宮崎牛・地鶏|Miyazaki_Beef_rib.jpg|宮崎牛・地鶏|写真：Miyuki Meinaka／CC BY-SA 4.0（Wikimedia Commons）
 かぼす|Kabosu.jpg|かぼす|写真：Danny Wilde／パブリックドメイン（Wikimedia Commons）
 ゴーヤー|Momordica_charantia1.jpg|ゴーヤー|写真：KENPEI／CC BY-SA 3.0（Wikimedia Commons）
@@ -5108,18 +5168,66 @@ LEVEL_PHOTO_ROWS = """
 にんにく|Opened_garlic_bulb_with_garlic_clove.jpg|にんにく|写真：Dubravko Sorić SoraZG on Flickr／CC BY 2.0（Wikimedia Commons）
 あゆ（長良川）|Ayu_TamagawaChofu_0403241c.jpg|川をさかのぼるアユ|写真：Cory／CC BY-SA 3.0（Wikimedia Commons）
 梨（千葉）|Pear-tree,katori-city,japan.JPG|梨|写真：katorisi／CC BY 3.0（Wikimedia Commons）
+れんこん|JaRenkonLotus04CR.jpg|れんこん|写真：westwind／CC BY-SA 3.0（Wikimedia Commons）
+日高山脈|Hidaka_Mountains_ISS006-E-29797.jpg|宇宙から見た日高山脈|画像：NASA／パブリックドメイン（Wikimedia Commons）
+石狩平野|Sapporo_metropolitan_area.jpg|宇宙から見た石狩平野と札幌|画像：NASA／パブリックドメイン（Wikimedia Commons）
+十勝平野|Tokachi_Plain_Landsat_photo.webp|宇宙から見た十勝平野|画像：国土地理院／CC BY 4.0（Wikimedia Commons）
+サロマ湖|Lake_Saroma_East_View.jpg|サロマ湖|写真：Hokko-sha／CC0（Wikimedia Commons）
 羊蹄山|Yotei-zan-from-hirafu.jpg|羊蹄山|写真：Oga／CC BY-SA 3.0（Wikimedia Commons）
+白神山地|Sirakami_santi.JPG|白神山地|写真：らんで／CC BY-SA 3.0（Wikimedia Commons）
+十和田湖|Lake_Towada_from_Ohanabe_2008.jpg|十和田湖|写真：Soica2001 (talk)／パブリックドメイン（Wikimedia Commons）
+奥羽山脈|20090321奥羽山脈Tagged.jpg|空から見た奥羽山脈と猪苗代湖|写真：BehBeh／CC BY-SA 3.0（Wikimedia Commons）
+出羽山地|Mount_Chōkai.JPG|出羽山地の北にある鳥海山|写真：Qwert1234／CC BY-SA 3.0（Wikimedia Commons）
+秋田平野|Paddy_fields_Akita.jpg|秋田平野|写真：over hilowsee from Akita, Japan／CC BY-SA 2.0（Wikimedia Commons）
+田沢湖|Lake_Tazawa_and_Kansa-gū_20210213.jpg|田沢湖|写真：(Tea-making tea) 掬茶／CC BY-SA 4.0（Wikimedia Commons）
+庄内平野|Shonai_Plain_Relief_Map,_SRTM-1.jpg|庄内平野のあたりの地形（立体図）|画像：Batholith／パブリックドメイン（Wikimedia Commons）
+米沢盆地|Yonezawa_Basin_Relief_Map,_SRTM-1.jpg|米沢盆地のあたりの地形（立体図）|画像：Batholith／パブリックドメイン（Wikimedia Commons）
+猪苗代湖|Lake_Inawashiro_view_from_Mt.Bandai.jpg|猪苗代湖|写真：Stingfield／CC BY-SA 3.0（Wikimedia Commons）
 関東平野|Kanto_Region_Japan_2003.png|宇宙から見た関東平野|画像：NASA／パブリックドメイン（Wikimedia Commons）
+下総台地|Shimousa_Plateau_01.jpg|下総台地|写真：Σ64／CC BY 3.0（Wikimedia Commons）
+芦ノ湖|Lake_Ashi_Aerial_photograph.1976.jpg|空から見た芦ノ湖|写真：国土交通省／Attribution（Wikimedia Commons）
 浅間山|AsamaYamaS.jpg|浅間山|写真：BehBeh／CC BY-SA 3.0（Wikimedia Commons）
+越後山脈|Nakanodake_from_Echigo-Komagatake_2008-05-07.jpg|越後山脈の中ノ岳|写真：Oyama no taisho／CC BY-SA 4.0（Wikimedia Commons）
+富山平野|Toyama_Plain_Relief_Map,_SRTM-1.jpg|富山平野のあたりの地形（立体図）|画像：Batholith／パブリックドメイン（Wikimedia Commons）
+飛騨山脈|Eboshidake_from_Niseeboshidake1997-8-14.jpg|飛騨山脈の烏帽子岳|写真：Alpsdake／パブリックドメイン（Wikimedia Commons）
+木曽山脈|20101130木曽山脈.jpg|空から見た木曽山脈|写真：写真小僧 / 写真小僧 at ja.wikipedia／CC BY-SA 3.0（Wikimedia Commons）
+赤石山脈|20091228南アルプスA100Tagged.jpg|空から見た赤石山脈|写真：BehBeh／CC BY-SA 3.0（Wikimedia Commons）
+諏訪湖|Suwako2.jpg|諏訪湖|写真：Wikimedia Commonsの投稿者／CC BY-SA 3.0（Wikimedia Commons）
 八ヶ岳|Minami-Yatsugatake_from_Mt.Kitayokodake_05.jpg|八ヶ岳|写真：Σ64／CC BY-SA 3.0（Wikimedia Commons）
+濃尾平野|Ikeda_Gifu_from_Mount_Ikeda.jpg|濃尾平野|写真：Alpsdake／CC BY-SA 3.0（Wikimedia Commons）
+浜名湖|Lake_Hamana_Aerial_photograph.2006.jpg|空から見た浜名湖|写真：国土地理院／Attribution（Wikimedia Commons）
+鈴鹿山脈|Mount_Gozaisho_from_Mount_Amagoi_2009-10-11.jpg|鈴鹿山脈の御在所岳|写真：Alpsdake／CC BY-SA 3.0（Wikimedia Commons）
+紀伊山地|Hakkyo01.JPG|紀伊山地の八経ヶ岳|写真：Mass Ave 975／CC BY-SA 3.0（Wikimedia Commons）
+奈良盆地|Nara_Basin_Relief_Map,_SRTM-1.jpg|奈良盆地のあたりの地形（立体図）|画像：Batholith／パブリックドメイン（Wikimedia Commons）
+中国山地|Hyonosen01s1600.jpg|中国山地の氷ノ山|写真：663highland／CC BY 2.5（Wikimedia Commons）
+中海|Lake_nakaumi_landsat.jpg|宇宙から見た中海|画像：Global Land Cover Facility／CC BY-SA 3.0（Wikimedia Commons）
 雲仙岳|Fugendake_02_Pyroplastic_flow_area.JPG|雲仙岳|写真：Wikimedia Commonsの投稿者／CC BY-SA 3.0（Wikimedia Commons）
+九州山地|Mt.Sobo.jpg|九州山地の祖母山|写真：As6673／パブリックドメイン（Wikimedia Commons）
+富士五湖|20101130_Mount_Fuji.jpg|空から見た富士山と富士五湖|写真：写真小僧／CC BY-SA 3.0（Wikimedia Commons）
+知床国立公園|140829_Track_Near_Furepe_Falls_Shiretoko_Hokkaido_Japan00s3.jpg|知床のフレペの滝のあたり|写真：663highland／CC BY 2.5（Wikimedia Commons）
+釧路湿原国立公園|Kushirositsugen_Hosooka_Tenboudai01.jpg|釧路湿原と釧路川|写真：欅 (Keyaki)／CC BY-SA 3.0（Wikimedia Commons）
+日光国立公園|Lake_chuzenji_and_kegon_waterfall.jpg|中禅寺湖と華厳滝|写真：Uraomote yamaneko／CC BY-SA 3.0（Wikimedia Commons）
+尾瀬国立公園|Mt.Shibutsu_16.jpg|尾瀬ヶ原と至仏山|写真：Σ64／CC BY 3.0（Wikimedia Commons）
+富士箱根伊豆国立公園|Asagiri_Highland_and_Mount_Fuji.JPG|朝霧高原と富士山|写真：Alpsdake／CC BY-SA 4.0（Wikimedia Commons）
+中部山岳国立公園|Kamikochi_and_Mount_Hotaka_1999-05-22.jpg|上高地から見た穂高岳|写真：alpsdake／CC0（Wikimedia Commons）
+吉野熊野国立公園|180429_Hashiguiiwa_Kushimoto_Wakayama_pref_Japan02bs.jpg|吉野熊野国立公園の橋杭岩|写真：663highland／CC BY-SA 4.0（Wikimedia Commons）
+瀬戸内海国立公園|Sensuizima.jpg|瀬戸内海国立公園の鞆の浦と仙酔島|写真：As6022014／CC BY 3.0（Wikimedia Commons）
+大山隠岐国立公園|Daisen_in_Autumn.jpg|大山隠岐国立公園の大山|写真：Reggaeman／CC BY-SA 3.0（Wikimedia Commons）
+足摺宇和海国立公園|Tosashimizu_Ashizuri_Cape_1.jpg|足摺宇和海国立公園の足摺岬|写真：京浜にけ／CC BY-SA 3.0（Wikimedia Commons）
+阿蘇くじゅう国立公園|Mt.Aso_and_caldera01.jpg|阿蘇くじゅう国立公園|写真：Miya.m／CC BY-SA 3.0（Wikimedia Commons）
+霧島錦江湾国立公園|Summit_of_Sakurajima.jpg|霧島錦江湾国立公園の桜島|写真：Nerotaso／CC BY-SA 3.0（Wikimedia Commons）
+屋久島国立公園|Jhomonsugi_in_Yaku_Island_Japan_001.JPG|屋久島の縄文杉|写真：Yosemite／CC BY-SA 3.0（Wikimedia Commons）
+西表石垣国立公園|Mariyudo_iriomote_2007-04-05.jpg|西表島のマリユドゥの滝|写真：Wikimedia Commonsの投稿者／CC BY-SA 3.0（Wikimedia Commons）
 東海道新幹線|Series-N700a-Mt.Fuji.jpg|東海道新幹線|写真：MaedaAkihiko／CC BY-SA 4.0（Wikimedia Commons）
 山陽新幹線|Kakogawa-Bridge-N700A.jpg|山陽新幹線|写真：MaedaAkihiko／CC BY-SA 4.0（Wikimedia Commons）
 九州新幹線|YatsushiroSeaN700.jpg|九州新幹線|写真：Junpei5885／CC BY-SA 3.0（Wikimedia Commons）
+西九州新幹線|N700S-Y4_Kamome-29.jpg|西九州新幹線|写真：MaedaAkihiko／CC BY-SA 4.0（Wikimedia Commons）
 東北新幹線|Series-E5-U2_Hayabusa-30.jpg|東北新幹線|写真：MaedaAkihiko／CC BY-SA 4.0（Wikimedia Commons）
 北海道新幹線|JRH_H5_H2_JRE_E5_U14_Shin-Hakodate-Hokuto_Station_north_20160406.jpg|北海道新幹線|写真：Rsa／CC BY-SA 3.0（Wikimedia Commons）
 上越新幹線|JOETSU-Shinkansen_Type_E7.jpg|上越新幹線|写真：Toki200／CC BY-SA 4.0（Wikimedia Commons）
 北陸新幹線|SeriesE7-F19.jpg|北陸新幹線|写真：MaedaAkihiko／CC BY-SA 4.0（Wikimedia Commons）
+山形新幹線|Series-E8_G7_Tsubasa-128.jpg|山形新幹線|写真：MaedaAkihiko／CC0（Wikimedia Commons）
+秋田新幹線|E6_Z14_Komachi_20140107.jpg|秋田新幹線|写真：Syuzo Tsushima／CC BY 2.0（Wikimedia Commons）
 新千歳空港|New_Chitose_Airport.jpg|新千歳空港|写真：Hykw-a4／CC BY-SA 3.0（Wikimedia Commons）
 羽田空港|Tokyo-International-Airport_Satellite.jpg|羽田空港|写真：MaedaAkihiko／CC BY-SA 4.0（Wikimedia Commons）
 成田国際空港|Narita_International_Airport_Terminal_1.JPG|成田国際空港|写真：名無し野電車区／CC BY-SA 3.0（Wikimedia Commons）
@@ -5127,7 +5235,10 @@ LEVEL_PHOTO_ROWS = """
 関西国際空港|Kix_aerial_photo.jpg|関西国際空港|写真：Tdk／CC BY-SA 3.0（Wikimedia Commons）
 福岡空港|Fukuoka_Airport_Domestic_Terminal.jpg|福岡空港|写真：Nkmr844／CC BY-SA 4.0（Wikimedia Commons）
 那覇空港|Naha_Airport13s3s4410.jpg|那覇空港|写真：663highland／CC BY 2.5（Wikimedia Commons）
+関門橋|Kanmon-3.jpg|関門橋|写真：Wikimedia Commonsの投稿者／CC BY-SA 3.0（Wikimedia Commons）
 明石海峡大橋|Akashi_Bridge.JPG|明石海峡大橋|写真：Tysto／パブリックドメイン（Wikimedia Commons）
+瀬戸大橋|JP-Kagawa-Great-Seto-Bridge-Minami_Bisan-Seto-Bridge.jpg|瀬戸大橋|写真：Kanchi1979／CC BY-SA 4.0（Wikimedia Commons）
+大鳴門橋|Big_Naruto_Bridge04n3872.jpg|大鳴門橋|写真：663highland／CC BY 2.5（Wikimedia Commons）
 """
 
 
@@ -5417,7 +5528,8 @@ def level_question(pid, level, index, ident):
 
 
 def level_menu_id(code, level):
-    return f"geography.discovery.{code}.2" if level == 1 else f"geography.discovery.{code}.{PLANNED_LEVELS[level][0]}"
+    keys = {level: key for level, key, _, _ in LEVELS} | {level: key for level, (key, _, _) in PLANNED_LEVELS.items()}
+    return f"geography.discovery.{code}.2" if level == 1 else f"geography.discovery.{code}.{keys[level]}"
 
 
 V7_MENUS = MENUS
@@ -6020,6 +6132,10 @@ body:has(#medal-dialog[open]){min-height:365px}
 .fact h3,.fact p{margin:0 0 6px}
 #start-quiz:disabled{opacity:.5}
 .actions{margin-top:14px}
+.level-tabs{display:flex;gap:8px;margin:6px 0 4px}
+.level-tabs button{flex:1;min-height:44px}
+.level-tabs button[aria-pressed="true"]{background:#2f7d5b;color:#fff;border-color:#2f7d5b}
+.level-hint{margin:2px 0 8px;font-size:.9em;color:#6b5a3a}
 .map-route{fill:none;stroke:#8a6bb3;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:.45}
 .map-route.active{stroke:#6b3fa6;stroke-width:5;opacity:.95}
 .map-extra circle{fill:#fff;stroke:#2f7d5b;stroke-width:2}
@@ -6054,6 +6170,8 @@ body:has(#medal-dialog[open]){min-height:365px}
       <h2 id="region-heading" class="menu-title" tabindex="-1"><ruby>都道府県<rt>とどうふけん</rt></ruby>たんけん <small><span id="level-name">初級</span>・1つの<ruby>都道府県<rt>とどうふけん</rt></ruby>・<span id="level-count">5</span><ruby>問<rt>もん</rt></ruby></small></h2>
       <label id="age-label" for="age">ねんれい <select id="age"></select></label>
     </div>
+    <div id="level-tabs" class="level-tabs" role="group" aria-label="級"></div>
+    <p id="level-hint" class="level-hint" hidden></p>
     <button id="resume" class="secondary" hidden>つづきから</button>
     <div id="assigned-course" hidden></div>
     <div id="courses"></div>
@@ -6604,32 +6722,72 @@ function courseAreas(menu) {
   ];
   return menu.region === "all" ? [] : [{key:menu.region, ids:menu.prefectures}];
 }
-function availableCourses() {
-  const age = ageValue();
-  return args.menus.filter(menu => menu.age_min <= age && age <= menu.age_max);
+// 級。中級は、同じ地方の初級を修了するか、その地方の県をすべて初級で探検すると開く。
+function menuLevel(menu) { return menu?.level || 1; }
+function selectedLevel() {
+  const level = Number(load("level")) || 1;
+  return args.levels.some(item => item.level === level) ? level : 1;
 }
-function completedPrefectures(regionalOnly) {
+function levelInfo(level) { return args.levels.find(item => item.level === level) || args.levels[0]; }
+function previousLevelMenu(menu) {
+  return args.menus.find(item => item.region === menu.region && menuLevel(item) === menuLevel(menu) - 1);
+}
+function levelUnlocked(menu) {
+  if (menuLevel(menu) <= 1) return true;
+  const previous = previousLevelMenu(menu);
+  if (!previous) return false;
+  const completed = completedPrefectures(previous.region !== "all", menuLevel(previous));
+  return cmCourseIsGraduated(previous) || previous.prefectures.every(id => completed.has(id));
+}
+function availableCourses(level = selectedLevel()) {
+  const age = ageValue();
+  return args.menus.filter(menu => menu.age_min <= age && age <= menu.age_max && menuLevel(menu) === level);
+}
+function renderLevelTabs() {
+  const current = selectedLevel();
+  $("level-tabs").replaceChildren(...args.levels.map(item => {
+    const open = item.level === 1 || args.menus.some(menu => menuLevel(menu) === item.level && levelUnlocked(menu));
+    const button = document.createElement("button");
+    button.className = "secondary";
+    button.textContent = (open ? "" : "🔒 ") + item.label + `（${item.count}問）`;
+    button.setAttribute("aria-pressed", String(item.level === current));
+    button.onclick = () => {
+      if (!open) {
+        const hint = $("level-hint");
+        hint.hidden = false;
+        hint.textContent = `${levelInfo(item.level - 1).label}を 地方ごとに 修了すると、${item.label}が ひらくよ。`;
+        return;
+      }
+      save("level", item.level);
+      showMenu();
+    };
+    return button;
+  }));
+}
+function completedPrefectures(regionalOnly, level = selectedLevel()) {
   return new Set(cache.history.filter(item => {
     if (item.status !== "completed" || !item.pref) return false;
-    if (!regionalOnly) return true;
     const menu = menus.get(item.menu);
+    // Records of earlier versions share the 初級 menu ids.
+    if (menuLevel(menu) !== level) return false;
+    if (!regionalOnly) return true;
     return menu && menu.region !== "all" && menu.prefectures.includes(item.pref);
   }).map(item => item.pref));
 }
-function nationalCourseUnlocked() {
-  const regional = availableCourses().filter(menu => menu.region !== "all");
-  const completed = completedPrefectures(true);
+function nationalCourseUnlocked(level = selectedLevel()) {
+  const regional = availableCourses(level).filter(menu => menu.region !== "all");
+  const completed = completedPrefectures(true, level);
   return regional.length > 0 && regional.every(menu =>
     cmCourseIsGraduated(menu) || menu.prefectures.every(id => completed.has(id)));
 }
 function canOpenCourse(menu) {
-  return Boolean(menu && (menu.region !== "all" || nationalCourseUnlocked()));
+  return Boolean(menu && levelUnlocked(menu) && (menu.region !== "all" || nationalCourseUnlocked(menuLevel(menu))));
 }
 function beginCourse(menu, area, assignment = null, contentVersion = args.version) {
   if (!canOpenCourse(menu) || cmCourseIsGraduated(menu)) return;
   if (attempt) finish("abandoned");
   const ids = area?.ids || menu.prefectures;
-  const learned = completedPrefectures(menu.region !== "all");
+  const learned = completedPrefectures(menu.region !== "all", menuLevel(menu));
   const fresh = ids.filter(id => !learned.has(id));
   attempt = {id:uuid(), menu:menu.menu_id, pref:shuffled(fresh.length ? fresh : ids)[0], started:time(),
     content_version:contentVersion,
@@ -6696,8 +6854,11 @@ function startAssignedCourse() {
 }
 function showMenu() {
   display("menu");
-  $("level-name").textContent = args.levels[0].label;
-  $("level-count").textContent = String(args.levels[0].count);
+  const level = levelInfo(selectedLevel());
+  $("level-name").textContent = level.label;
+  $("level-count").textContent = String(level.count);
+  renderLevelTabs();
+  $("level-hint").hidden = true;
   const age = ageValue();
   $("age").value = String(Math.min(age,11));
   $("age").disabled = Boolean(args.age);
@@ -6718,9 +6879,14 @@ function showMenu() {
   nationalButton.onclick = () => beginCourse(national, null);
   nationalButton.querySelector('.cm-graduation-badge')?.remove();
   if (!nationalButton.hidden && cmCourseIsGraduated(national)) nationalButton.append(cmGraduationBadge());
-  $("courses").replaceChildren(...list.flatMap(menu => courseAreas(menu).map(area =>
-    cmCourseButton(menu, AREA_LABELS[area.key], REGION_TEST_READINGS[area.key],
-      () => beginCourse(menu, area)))));
+  $("courses").replaceChildren(...list.flatMap(menu => courseAreas(menu).map(area => {
+    const open = levelUnlocked(menu);
+    const button = cmCourseButton(menu, (open ? "" : "🔒 ") + AREA_LABELS[area.key],
+      open ? REGION_TEST_READINGS[area.key] : `${levelInfo(menuLevel(menu) - 1).label}を 修了すると ひらくよ`,
+      () => beginCourse(menu, area));
+    if (!open) button.disabled = true;
+    return button;
+  })));
 }
 function areaForAttempt() {
   const menu = menus.get(attempt.menu);
