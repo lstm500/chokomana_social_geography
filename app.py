@@ -2321,7 +2321,7 @@ DESCRIPTIVE_VERSION = "geography-prefecture-discovery-4"
 TWO_QUESTION_VERSION = "geography-prefecture-discovery-5"
 THREE_QUESTION_VERSION = "geography-prefecture-discovery-6"
 VERSION = "geography-prefecture-discovery-7"
-CATALOG_REVISION = "geography-prefecture-discovery-8:levels-2"
+CATALOG_REVISION = "geography-prefecture-discovery-8:levels-3"
 # 年齢の帯は、ホームの年齢設定と単独利用の年齢選択で共通。
 AGE_BANDS = [(1, 6, 2), (7, 7, 4), (8, 9, 6), (10, 10, 8), (11, 100, 10)]
 SKILLS = {
@@ -4703,11 +4703,12 @@ DISCOVERY = {
 # ---------------------------------------------------------------------------
 LEVEL_VERSION = "geography-prefecture-discovery-8"
 LEVELS = (
-    # level, key, label, question count. 上級(9問)は内容を用意済みで、まだ公開しない。
+    # level, key, label, question count
     (1, "beginner", "初級", 5),
     (2, "intermediate", "中級", 7),
+    (3, "advanced", "上級", 9),
 )
-PLANNED_LEVELS = {3: ("advanced", "上級", 9)}
+PLANNED_LEVELS = {}
 MAX_LEVEL = max(level for level, *_ in LEVELS)
 LEVEL_LABELS = {level: label for level, _, label, _ in LEVELS}
 LEVEL_COUNTS = {level: count for level, _, _, count in LEVELS}
@@ -4783,6 +4784,9 @@ land|平野|3|八代平野|やつしろへいや|43|32.5076,130.6017||球磨川�
 land|台地|3|シラス台地|しらすだいち|46|31.4000,130.8500||火山灰が厚く積もってできた台地です。水を通しやすく米づくりに向かないため、さつまいもや茶の畑や畜産がさかんです。|火山灰が積もってでき、さつまいもや畜産がさかんな台地
 land|台地|3|笠野原|かさのはら|46|31.4200,130.8600||鹿児島県の大隅半島にあるシラス台地です。用水を引いて、畑作ができるようになりました。|大隅半島にある、シラス台地の代表
 land|湖|2|富士五湖|ふじごこ|19|35.5000,138.7600|富士山の北のふもと|富士山の北のふもとにある、山中湖・河口湖・西湖・精進湖・本栖湖の5つの湖です。富士山の噴火で流れた溶岩が川をせき止めてできました。|富士山の北のふもとにある、5つの湖をまとめた名前
+land|扇状地|3|甲府盆地の扇状地|こうふぼんちのせんじょうち|19|35.6800,138.6200|甲府盆地のふち|山から川が運んだ砂や石が、扇の形に積もった土地です。水はけがよく、ぶどうやももの畑に使われています。|川が運んだ砂や石が扇の形に積もった、水はけのよい土地
+land|輪中|3|輪中|わじゅう|21|35.2000,136.6500|濃尾平野の南部|木曽川・長良川・揖斐川が集まる低い土地で、洪水から村を守るため、まわりを堤防で囲んだ集落です。|洪水から村を守るため、まわりを堤防で囲んだ集落
+land|川|3|瀬田川|せたがわ|25|34.9700,135.9100|大津市|琵琶湖から流れ出るただ1つの川で、京都府で宇治川、大阪府で淀川と名前を変えます。|琵琶湖から流れ出るただ1つの川
 coast|半島|2|知床半島|しれとこはんとう|01|44.0333,145.0833||北海道の東につき出た半島です。手つかずの自然が残り、世界自然遺産になっています。冬は流氷が来ます。|世界自然遺産になっている、北海道の東の半島
 coast|半島|3|根室半島|ねむろはんとう|01|43.3853,145.8167||北海道の東のはしの半島で、先に納沙布岬があります。すぐ近くに北方領土の島々が見えます。|北方領土の島々が近くに見える半島
 coast|半島|3|渡島半島|おしまはんとう|01|41.8500,140.3000||北海道の南西につき出た大きな半島で、函館市があります。|北海道の南西につき出し、函館市がある半島
@@ -4852,6 +4856,9 @@ coast|島|3|与那国島|よなぐにじま|47|24.4683,123.0047||日本のいち
 coast|海岸|2|虹の松原|にじのまつばら|41|33.4430,130.0200|唐津市|唐津湾にそって、およそ5kmもクロマツの林が続く海岸です。砂が風で飛ぶのをふせぐために、むかし植えられました。|唐津湾にそって、クロマツの林が長く続く海岸
 coast|海|2|鹿島灘|かしまなだ|08|36.1000,140.7000|茨城県の沖|茨城県の太平洋側の沖の海です。岸には、まっすぐな砂浜が長く続きます。|茨城県の太平洋側で、まっすぐな砂浜が続く沖の海
 coast|海岸|2|日南海岸|にちなんかいがん|45|31.6000,131.4200|日南市|宮崎県の南の、太平洋ぞいの海岸です。「鬼の洗濯板」とよばれる、波の形のような岩が続きます。|「鬼の洗濯板」とよばれる岩が続く、宮崎県の海岸
+coast|港|3|酒田港|さかたこう|06|38.9300,139.8200|酒田市|最上川の河口にある港です。江戸時代には、庄内平野の米を北前船で大阪や江戸へ運びました。|最上川の河口にあり、江戸時代に米を船で運び出した港
+coast|砂州|3|天橋立|あまのはしだて|26|35.5700,135.1900|宮津市|宮津湾にある、砂が細長く積もってできた砂州で、松の林が続きます。日本三景の1つです。|砂が細長く積もってできた、松の林が続く日本三景の1つ
+coast|海|3|日向灘|ひゅうがなだ|45|32.2000,131.7000|宮崎県の沖|宮崎県の東にある太平洋の海です。沖を暖流の黒潮が流れ、かつおやまぐろの漁が行われます。|宮崎県の東にあり、沖を黒潮が流れる太平洋の海
 industry|畑作|1|じゃがいも|じゃがいも|01|43.0000,143.4000|十勝平野|北海道は、じゃがいもがいちばんたくさんとれるところです。すずしい気候が、じゃがいもに合っています。|すずしい北海道でたくさんとれる、カレーにも入るいも
 industry|畑作|2|てんさい|てんさい|01|42.8500,143.1000|十勝平野|すずしい北海道で育てる、さとうの原料になる作物です。日本では北海道でしか育てていません。|日本では北海道だけで育てる、さとうの原料になる作物
 industry|畑作|1|たまねぎ（北海道）|たまねぎ|01|43.8000,143.9000|北見市周辺|北海道の北見市のまわりでは、たまねぎがたくさんとれます。|北見市のまわりでたくさんとれる野菜
@@ -4890,6 +4897,14 @@ industry|稲作|3|早場米|はやばまい|12|35.3500,140.3000|房総半島|あ
 industry|茶|3|うれしの茶|うれしのちゃ|41|33.1000,130.0600|嬉野市|佐賀県の嬉野市のまわりでは、山の斜面で茶を育てています。丸くちぢれた形の茶葉が特ちょうです。|佐賀県の嬉野市で育てる、丸い形の茶葉が特ちょうの飲み物
 industry|畑作|2|れんこん|れんこん|08|36.0500,140.3000|霞ヶ浦のまわり|霞ヶ浦のまわりの、低くて水の多い土地で育てています。茨城県は、れんこんの生産が全国一です。|霞ヶ浦のまわりの水の多い土地で育つ、穴のあいた野菜
 industry|畑作|2|ほしいも|ほしいも|08|36.4000,140.5400|ひたちなか市|さつまいもを蒸して、切って干した食べ物です。冬の乾いた風が、干すのに向いています。茨城県の生産が全国一です。|さつまいもを蒸して干してつくる、茨城県の特産品
+industry|畜産|3|鶏卵|けいらん|08|36.3000,140.3000|茨城県|茨城県は、にわとりの卵の生産が全国でもとても多い県です。大消費地の東京に近く、新鮮なうちに運べます。|東京に近い茨城県で生産が多い、にわとりの卵
+industry|畜産|3|那須の酪農|なすのらくのう|09|37.0000,140.0000|那須塩原市|那須の高原では乳牛を育てる酪農がさかんです。栃木県の生乳の生産量は、本州で一番多いです。|本州で一番多い栃木県の生乳を支える、那須の高原の酪農
+industry|加工|3|ワイン|わいん|19|35.6600,138.7000|甲州市|山梨県は、とれたぶどうを使ったワインづくりがさかんで、日本ワインの生産量が全国一です。|山梨県で、ぶどうからつくる飲み物（生産量が全国一）
+industry|果樹|3|二十世紀梨|にじっせいきなし|31|35.4300,133.8000|湯梨浜町など|鳥取県では、緑の皮の「二十世紀梨」という梨を、むかしから育てています。|鳥取県でむかしから育てている、緑の皮の梨
+industry|畑作|3|藍|あい|36|34.0800,134.4500|吉野川の下流|吉野川の下流では、むかし布を青く染める「藍」を育てて、藍染めがさかんになりました。|吉野川の下流で育てられ、布を青く染めるのに使われた植物
+industry|林業|3|吉野すぎ|よしのすぎ|29|34.3700,135.8600|吉野町|紀伊山地の雨の多い気候を生かし、まっすぐで質のよい杉を育てる林業がさかんです。|紀伊山地の雨の多い気候で育つ、まっすぐな杉
+industry|漁業|3|勝浦のまぐろ|かつうらのまぐろ|30|33.6300,135.9400|那智勝浦町|那智勝浦町の漁港は、生のまぐろが水あげされる量が日本有数です。|和歌山県の那智勝浦町の漁港に、たくさん水あげされる魚
+industry|漁業|3|かつおの一本釣り|かつおのいっぽんづり|39|33.2000,133.2000|土佐湾・高知県の港|高知県では、かつおを1匹ずつ釣りざおで釣りあげる「一本釣り」が、むかしから行われています。|高知県でむかしから行われている、かつおを1匹ずつ釣る漁
 factory|伝統工芸|2|津軽塗|つがるぬり|02|40.6000,140.4600|弘前市|うるしを何回もぬり重ねて、もようを出す、青森県の漆器です。|青森県の弘前市でつくられる漆器
 factory|伝統工芸|2|天童将棋駒|てんどうしょうぎこま|06|38.3600,140.3800|天童市|将棋の駒の多くは、山形県の天童市でつくられています。|山形県の天童市でつくられる、将棋の道具
 factory|伝統工芸|2|会津塗|あいづぬり|07|37.4900,139.9300|会津若松市|福島県の会津若松市でつくられる漆器です。|福島県の会津若松市でつくられる漆器
@@ -4925,6 +4940,10 @@ factory|公害|3|イタイイタイ病|いたいいたいびょう|16|36.6000,13
 factory|公害|3|四日市ぜんそく|よっかいちぜんそく|24|34.9600,136.6300|四日市市|石油化学コンビナートのけむりにふくまれた亜硫酸ガスで、多くの人がぜんそくに苦しんだ公害病です。|コンビナートのけむりが原因となった公害病
 factory|伝統工芸|2|江戸切子|えどきりこ|13|35.6900,139.8200|江東区・墨田区|ガラスの表面に、細かいもようをけずって入れる、東京の伝統的工芸品です。|ガラスの表面に、もようをけずって入れる東京の伝統的工芸品
 factory|伝統工芸|2|岩槻人形|いわつきにんぎょう|11|35.9500,139.7000|さいたま市岩槻区|さいたま市の岩槻では、ひな人形などの人形づくりが、むかしからさかんです。|さいたま市の岩槻で、むかしからつくられている人形
+factory|エネルギー|3|若狭湾の原子力発電所|わかさわんのげんしりょくはつでんしょ|18|35.7000,135.9700|敦賀市・美浜町・高浜町など|若狭湾ぞいには原子力発電所が多く集まっていて、つくった電気は関西地方などへ送られています。|若狭湾ぞいに多く集まる発電所
+factory|伝統工芸|3|関の刃物|せきのはもの|21|35.4900,136.9200|関市|関市では、むかしの刀づくりの技術を生かして、包丁などの刃物をつくっています。|岐阜県の関市で、刀づくりの技術を生かしてつくる製品
+factory|伝統工芸|3|信楽焼|しがらきやき|25|34.8800,136.0700|甲賀市信楽|信楽では、ねん土を焼いて、たぬきの置物や食器などをつくる焼き物がさかんです。|滋賀県の信楽でつくる、たぬきの置物で知られる焼き物
+factory|中小工場|3|東大阪の町工場|ひがしおおさかのまちこうば|27|34.6800,135.6000|東大阪市|東大阪市には小さな町工場がたくさんあり、ねじや部品など、高い技術がいる製品をつくっています。|小さな町工場がたくさん集まる、大阪府の市
 transport|新幹線|1|東海道新幹線|とうかいどうしんかんせん|13 14 22 23 21 25 26 27|35.6811,139.7667;35.6282,139.7387;35.5068,139.6169;35.2558,139.1556;35.1036,139.0774;35.1263,138.9112;34.9716,138.3886;34.7034,137.7344;34.7628,137.3817;35.1707,136.8816;35.3158,136.6856;35.3147,136.2900;34.9855,135.7578;34.7335,135.5001||東京駅と新大阪駅を結ぶ新幹線です。1964年の東京オリンピックに合わせて開通した、日本で最初の新幹線です。|1964年に開通した、日本で最初の新幹線
 transport|新幹線|1|山陽新幹線|さんようしんかんせん|27 28 33 34 35 40|34.7335,135.5001;34.7067,135.1962;34.6669,134.9605;34.8267,134.6909;34.6664,133.9186;34.4892,133.3616;34.3978,132.4755;34.0931,131.3972;34.0057,130.9488;33.8867,130.8827;33.5900,130.4206||新大阪駅と博多駅を結ぶ新幹線です。関門海峡の下をトンネルで通って九州へ行きます。|新大阪駅と博多駅を結ぶ新幹線
 transport|新幹線|1|九州新幹線|きゅうしゅうしんかんせん|40 41 43 46|33.5900,130.4206;33.3702,130.4912;33.3204,130.5013;32.7900,130.6889;32.5178,130.6349;32.0896,130.3584;31.8137,130.3124;31.5837,130.5417||博多駅と鹿児島中央駅を結ぶ新幹線です。|博多駅と鹿児島中央駅を結ぶ新幹線
@@ -4977,6 +4996,11 @@ nature|国立公園|2|屋久島国立公園|やくしまこくりつこうえん
 nature|国立公園|3|奄美群島国立公園|あまみぐんとうこくりつこうえん|46|27.7800,128.9200||奄美大島などの島々の森と海を守る国立公園です。|奄美大島などの島々の森と海を守る国立公園
 nature|国立公園|3|やんばる国立公園|やんばるこくりつこうえん|47|26.7167,128.2167||沖縄島の北の森を守る国立公園です。ヤンバルクイナがくらしています。|ヤンバルクイナがくらす、沖縄島の北の国立公園
 nature|国立公園|2|西表石垣国立公園|いりおもていしがきこくりつこうえん|47|24.3200,123.8800||西表島や石垣島のさんご礁とマングローブの林を守る国立公園です。|西表島や石垣島のさんご礁を守る国立公園
+nature|国立公園|3|磐梯朝日国立公園|ばんだいあさひこくりつこうえん|06 07 15|38.3000,139.9500|山形県・福島県・新潟県|山形・福島・新潟の3県にまたがる国立公園です。出羽三山、朝日連峰、磐梯山と猪苗代湖などがふくまれます。|出羽三山や磐梯山をふくむ、3つの県にまたがる国立公園
+nature|国立公園|3|上信越高原国立公園|じょうしんえつこうげんこくりつこうえん|10 15 20|36.7500,138.5500|群馬県・新潟県・長野県|群馬・新潟・長野の3県にまたがる国立公園です。谷川岳や浅間山、志賀高原などがふくまれます。|谷川岳や浅間山、志賀高原をふくむ国立公園
+nature|国立公園|3|山陰海岸国立公園|さんいんかいがんこくりつこうえん|26 28 31|35.6000,134.6000|京都府・兵庫県・鳥取県|京都府・兵庫県・鳥取県の日本海ぞいに続く国立公園です。鳥取砂丘もふくまれます。|日本海ぞいに続き、鳥取砂丘もふくむ国立公園
+nature|国立公園|3|南アルプス国立公園|みなみあるぷすこくりつこうえん|19 20 22|35.6700,138.2400|山梨県・長野県・静岡県|赤石山脈の山々をふくむ国立公園です。日本で2番目に高い北岳があります。|赤石山脈の山々と、日本で2番目に高い北岳をふくむ国立公園
+nature|国立公園|3|秩父多摩甲斐国立公園|ちちぶたまかいこくりつこうえん|11 13 19 20|35.9000,138.9000|埼玉県・東京都・山梨県・長野県|埼玉・東京・山梨・長野にまたがる、山と森の国立公園です。荒川や多摩川の上流の森が広がります。|荒川や多摩川の上流の森が広がる、4つの都県にまたがる国立公園
 """
 
 # 既存の産業カードの級とタブ。pid|名前|級|タブ
@@ -5092,16 +5116,23 @@ EXISTING_LEVEL_ROWS = """
 # 追加した内容の写真（Wikimedia Commons）。名前|ファイル名|説明|クレジット
 LEVEL_PHOTO_ROWS = """
 知床半島|Shiretoko_Peninsula_Hokkaido_Japan_SRTM.jpg|知床半島のあたりの地形（立体図）|画像：NASA（SRTM）／パブリックドメイン（Wikimedia Commons）
+内浦湾|Bay_of_Uchiura-Wan_NASA-SRTM_PIA02751_md.jpg|内浦湾のあたりの地形（立体図）|画像：NASA/JPL/NIMA／パブリックドメイン（Wikimedia Commons）
 利尻島|Rishiriislandairplane.jpg|利尻島|写真：Wikicommonsjoker／CC BY-SA 3.0（Wikimedia Commons）
 択捉島|Iturup_Terra_cut.jpg|宇宙から見た択捉島|画像：MODIS Rapid Response Project at NASA/GSF／パブリックドメイン（Wikimedia Commons）
+国後島|Kunashir.jpg|宇宙から見た国後島|画像：NASA／パブリックドメイン（Wikimedia Commons）
 下北半島|Shimokita_Peninsula_Aomori_Japan_SRTM.jpg|下北半島のあたりの地形（立体図）|画像：NASA（SRTM）／パブリックドメイン（Wikimedia Commons）
+津軽半島|TsugaruPeninsulaJpLandsat.jpg|宇宙から見た津軽半島|画像：Global Land Cover Facility／CC BY-SA 3.0（Wikimedia Commons）
 三陸海岸|Goisi-kaigan.jpg|三陸海岸の碁石海岸|写真：Junpei Satoh／CC BY-SA 3.0（Wikimedia Commons）
 松島湾|Matsushima_miyagi_z.JPG|松島湾|写真：Chensiyuan／CC BY-SA 4.0（Wikimedia Commons）
+仙台湾|The_topography_surrounding_Sendai.jpg|仙台湾のあたりの地形（立体図）|画像：NASA/JPL/NGA／パブリックドメイン（Wikimedia Commons）
+男鹿半島|Oga_Peninsula_and_Hachirogata_Akita_Japan_SRTM.jpg|男鹿半島のあたりの地形（立体図）|画像：NASA（SRTM）／パブリックドメイン（Wikimedia Commons）
 九十九里浜|Kujukuri_beach(九十九里浜),_Chiba(Japan)_from_Airplane(航空写真)_-_panoramio.jpg|空から見た九十九里浜|写真：PSnyan／CC BY-SA 3.0（Wikimedia Commons）
 房総半島|Bōsō_Peninsula_by_Sentinel-2,_2018-10-30.jpg|宇宙から見た房総半島|画像：Copernicus Sentinel-2, ESA／CC BY-SA 3.0 igo（Wikimedia Commons）
 犬吠埼|犬吠埼灯台_(Inubozaki_Lighthouse)_07_Aug,_2009_-_panoramio.jpg|犬吠埼|写真：Hiroaki Kaneko／CC BY-SA 3.0（Wikimedia Commons）
 東京湾|Tokyo_L7_lrg.jpg|宇宙から見た東京湾|画像：USGS／パブリックドメイン（Wikimedia Commons）
 伊豆大島|Landsat_IzuOshima_Island.jpg|宇宙から見た伊豆大島|画像：Global Land Cover Facility／CC BY-SA 3.0（Wikimedia Commons）
+沖ノ鳥島|Okinotorishima20070602.jpg|空から見た沖ノ鳥島|写真：国土交通省関東地方整備局京浜河川事務所／CC BY 4.0（Wikimedia Commons）
+南鳥島|Aerial-View-Minamitori-Island-1987.jpg|空から見た南鳥島|写真：Chief Master Sergeant Don Sutherland, U.／パブリックドメイン（Wikimedia Commons）
 三浦半島|Miura_Peninsula_Kanagawa_Japan_SRTM.jpg|三浦半島のあたりの地形（立体図）|画像：NASA（SRTM）／パブリックドメイン（Wikimedia Commons）
 相模湾|相模湾.jpg|相模湾|写真：Zushi-Wiki／CC BY-SA 4.0（Wikimedia Commons）
 佐渡島|SadoGaShima.jpg|佐渡島|写真：BehBeh／CC BY-SA 3.0（Wikimedia Commons）
@@ -5111,42 +5142,68 @@ LEVEL_PHOTO_ROWS = """
 伊豆半島|Izu_Peninsula_Shizuoka_Japan_SRTM.jpg|伊豆半島のあたりの地形（立体図）|画像：NASA（SRTM）／パブリックドメイン（Wikimedia Commons）
 駿河湾|Mount_Fuji_and_Ashitaka_Mountains_from_Satta_Pass.JPG|駿河湾ごしの富士山|写真：Alpsdake／CC BY-SA 4.0（Wikimedia Commons）
 渥美半島|Mikawa_Bay_Aichi_Japan_SRTM.jpg|渥美半島と三河湾のあたりの地形（立体図）|画像：NASA（SRTM）／パブリックドメイン（Wikimedia Commons）
+知多半島|Mikawa_Bay_Aichi_Japan_SRTM.jpg|知多半島と三河湾のあたりの地形（立体図）|画像：NASA（SRTM）／パブリックドメイン（Wikimedia Commons）
 伊勢湾|Ise_bay.png|宇宙から見た伊勢湾|画像：NASA／パブリックドメイン（Wikimedia Commons）
+三河湾|Mikawa_Bay_Aichi_Japan_SRTM.jpg|三河湾のあたりの地形（立体図）|画像：NASA（SRTM）／パブリックドメイン（Wikimedia Commons）
 志摩半島|Shima_Peninsula_Relief_Map,_SRTM-1.jpg|志摩半島のあたりの地形（立体図）|画像：Batholith／パブリックドメイン（Wikimedia Commons）
+潮岬|潮岬南端部_(クレ崎).jpg|潮岬の南のはし|写真：ほっきー／CC BY-SA 4.0（Wikimedia Commons）
 大阪湾|Osaka-Bay_1.png|宇宙から見た大阪湾|画像：Pinqui／パブリックドメイン（Wikimedia Commons）
 淡路島|Awaji-island_1.png|宇宙から見た淡路島|画像：Pinqui／パブリックドメイン（Wikimedia Commons）
 鳥取砂丘|Tottori-Sakyu_Tottori_Japan.JPG|鳥取砂丘|写真：Hashi photo／CC BY-SA 3.0（Wikimedia Commons）
 隠岐諸島|20090923隠岐諸島.jpg|空から見た隠岐諸島|写真：BehBeh／CC BY-SA 3.0（Wikimedia Commons）
 小豆島|Syodoshima_landsat.jpg|宇宙から見た小豆島|画像：Tdk／CC BY-SA 3.0（Wikimedia Commons）
 宇和海|Uwa_Sea_Pearl_Farm.JPG|宇和海の真珠の養殖|写真：Reggaeman／CC BY-SA 3.0（Wikimedia Commons）
+佐田岬半島|Sadamisaki01.jpg|佐田岬の海峡|写真：Dokudami／CC BY-SA 4.0（Wikimedia Commons）
 室戸岬|Murotomisaki20220510_4.jpg|室戸岬|写真：Dokudami／CC BY-SA 4.0（Wikimedia Commons）
 足摺岬|Tosashimizu_Ashizuri_Cape_1.jpg|足摺岬|写真：京浜にけ／CC BY-SA 3.0（Wikimedia Commons）
 土佐湾|Zenjibuji_06.JPG|土佐湾のながめ|写真：Reggaeman／CC BY-SA 3.0（Wikimedia Commons）
+博多湾|View_of_Hakata_Bay_and_Fukuoka_City_from_Nokonoshima_Island_20140506.JPG|能古島から見た博多湾と福岡市|写真：そらみみ／CC BY-SA 3.0（Wikimedia Commons）
 有明海|Aqua_2007-09-18_0440UTC.jpg|宇宙から見た有明海|画像：Pekachu (talk)／パブリックドメイン（Wikimedia Commons）
+島原半島|Shimabara_Peninsula_Japan_SRTM.jpg|島原半島のあたりの地形（立体図）|画像：NASA（SRTM）／パブリックドメイン（Wikimedia Commons）
+国東半島|Beppu_Gulf.jpg|宇宙から見た別府湾と国東半島|画像：Jacques Descloitres, MODIS Land Rapid Re／パブリックドメイン（Wikimedia Commons）
 鹿児島湾|Osumi_Peninsula_Kagoshima_Japan_SRTM.jpg|鹿児島湾のあたりの地形（立体図）|画像：NASA（SRTM）／パブリックドメイン（Wikimedia Commons）
 屋久島|Yakushima.jpg|宇宙から見た屋久島|画像：NASA／パブリックドメイン（Wikimedia Commons）
 奄美大島|Amami_Oshima_ISS019.jpg|宇宙から見た奄美大島|画像：Image Science and Analysis Laboratory, N／パブリックドメイン（Wikimedia Commons）
 沖縄島|Okinawa_Island-ISS042.jpg|宇宙から見た沖縄島|画像：NASA／パブリックドメイン（Wikimedia Commons）
 西表島|Iriomotejima_ISS039.jpg|宇宙から見た西表島|画像：Image Science and Analysis Laboratory, N／パブリックドメイン（Wikimedia Commons）
+与那国島|Yonaguni_Island_Aerial_photograph.2012.jpg|空から見た与那国島|写真：国土地理院／Attribution（Wikimedia Commons）
 虹の松原|Niji_no_Matsubara.jpg|虹の松原|写真：muneaki／CC BY-SA 3.0（Wikimedia Commons）
 日南海岸|2021-01-07_Aoshima_Island_(Miyazaki)Aerial_photography青島_(宮崎県)DJI_0246_(2)空撮.jpg|空から見た日南海岸の青島|写真：松岡明芳／CC BY-SA 4.0（Wikimedia Commons）
+酒田港|Port_of_Sakata,_-8_Dec._2011_a.jpg|酒田港|写真：Jun K from Sakata, Yamagata, Japan／CC BY-SA 2.0（Wikimedia Commons）
+天橋立|2025年5月の天橋立.jpg|天橋立|写真：Asakumo／CC BY-SA 4.0（Wikimedia Commons）
+日向灘|Hyūga_nada_01.jpg|日向灘と岩の島|写真：hirotomo t from japan／CC BY-SA 2.0（Wikimedia Commons）
 津軽塗|Tsugaru_lacquerware_(Tsugarunuri).jpg|津軽塗|写真：Kaburamata／CC BY-SA 4.0（Wikimedia Commons）
 天童将棋駒|Shogi_Ban_Koma.jpg|天童将棋駒|写真：Wikimedia Commonsの投稿者／CC BY-SA 3.0（Wikimedia Commons）
 益子焼|Taisho-Showa_Period_Ko-Mashiko_Ware_Mado-e_Dobin_Window_Picture_Teapot_Brooklyn_Museum.jpg|益子焼|写真：ブルックリン美術館／制限なし（Wikimedia Commons）
 小千谷ちぢみ|Ramie_fabric_from_Japan.jpg|小千谷ちぢみ|写真：Yasuo Kida／CC BY 2.0（Wikimedia Commons）
 輪島塗|Wajimanurie.JPG|輪島塗|写真：fitm／CC BY-SA 3.0（Wikimedia Commons）
 九谷焼|KUTANI_Ewer.JPG|九谷焼|写真：ReijiYamashina／CC BY-SA 3.0（Wikimedia Commons）
+加賀友禅|加賀友禅染元_小川株式会社.jpg|加賀友禅の染め元|写真：Linkage2／CC BY-SA 3.0（Wikimedia Commons）
 清水焼|Lobed_bowl_with_cherry_blossom_and_maple_design,_by_Nin'ami_Dohachi,_Edo_period,_1800s_AD,_ceramic,_overglaze_enamel_-_Tokyo_National_Museum_-_Tokyo,_Japan_-_DSC09340.jpg|清水焼|写真：Daderot／パブリックドメイン（Wikimedia Commons）
 備前焼|Imbe_Bizen_Okayama_pref_Japan11n.jpg|備前焼|写真：663highland／CC BY 2.5（Wikimedia Commons）
+熊野筆|巨大熊野筆01.jpg|大きな熊野筆|写真：Taisyo／CC BY 3.0（Wikimedia Commons）
 博多織|Hakata_obi.JPG|博多織|写真：Ichiro Wada／CC BY-SA 3.0 cz（Wikimedia Commons）
+大島紬|Dyeing_Oshima-tsumugi.jpg|大島紬の糸を染めるようす（むかしの写真）|写真：作者不明（戦前の写真）／パブリックドメイン（Wikimedia Commons）
 野田のしょうゆ|Noda_montage.jpg|野田のしょうゆ|写真：京浜にけ ほか／CC BY-SA 4.0（Wikimedia Commons）
+室蘭の製鉄|Muroran_Montage.jpg|室蘭市のようす|写真：水だらけのプール／CC BY-SA 4.0（Wikimedia Commons）
 日立の電気機械|Hitachi-Daientotu1.jpg|日立市の大煙突|写真：のりまき／CC BY 3.0（Wikimedia Commons）
+京浜工業地帯|Chidori_Canal.jpg|千鳥運河の工場|写真：Takuro1202／CC BY-SA 3.0（Wikimedia Commons）
+中京工業地帯|Nagoya_Port_02.jpg|名古屋港|写真：Emran Kassim from Nagoya, Aichi, Japan／CC BY 2.0（Wikimedia Commons）
+東海工業地域|Mount_Fuji_and_Port_of_Shimizu_from_Nihondaira.jpg|清水港と富士山|写真：Alpsdake／CC BY-SA 4.0（Wikimedia Commons）
+瀬戸内工業地域|Petrochemical_complex_of_tokuyama.jpg|徳山の石油化学コンビナート|写真：Suhobei／パブリックドメイン（Wikimedia Commons）
+シリコンアイランド|256Kx4_DRAM.JPG|IC（集積回路）のチップ|写真：Redgrittybrick／CC BY-SA 3.0（Wikimedia Commons）
 地熱発電（八丁原）|Hatchobaru_Geothermal_Power_Plant_Japan_-_panoramio.jpg|地熱発電|写真：Herman Darnel Ibrahi…／CC BY-SA 3.0（Wikimedia Commons）
+新潟水俣病|Kanose_Denko_Kanose_plant_1976.jpg|原因の物質を出した工場（1976年）|写真：Qurren（修整）／Attribution（Wikimedia Commons）
+イタイイタイ病|Cadmium_(48_Cd).jpg|原因になったカドミウム|写真：Hi-Res Images of Chemical Elements／CC BY 3.0（Wikimedia Commons）
+四日市ぜんそく|四日市コンビナート_-_panoramio.jpg|四日市のコンビナート|写真：shikabane taro／CC BY 3.0（Wikimedia Commons）
 江戸切子|Edokiriko.jpg|江戸切子|写真：user: TCK-hp／CC BY-SA 3.0（Wikimedia Commons）
 岩槻人形|Iwatsukiningyo.jpg|岩槻人形|写真：Kurounmo／パブリックドメイン（Wikimedia Commons）
+若狭湾の原子力発電所|Mihama_NPP_1975.jpg|美浜発電所（1975年）|写真：Qurren（修整）／Attribution（Wikimedia Commons）
+信楽焼|071020_Shigaraki-touho_Oogoya_Koka_Shiga_pref_Japan01sjpg.jpg|信楽焼の店|写真：663highland／CC BY 2.5（Wikimedia Commons）
 じゃがいも|Potatoes.jpg|じゃがいも|写真：Wikimedia Commonsの投稿者／パブリックドメイン（Wikimedia Commons）
 てんさい|Zuckerrübe.jpg|てんさい|写真：User:MarkusHagenlocher／CC BY-SA 3.0（Wikimedia Commons）
 たまねぎ（北海道）|Onions.jpg|たまねぎ|写真：Wikimedia Commonsの投稿者／GFDL 1.2（Wikimedia Commons）
+パイロットファーム|Holstein_cows_large.jpg|乳牛（ホルスタイン）|写真：作者不明／パブリックドメイン（Wikimedia Commons）
 八戸港|Kitanihonzosen1.JPG|八戸港のクレーンと船|写真：Ow00wo／CC BY-SA 3.0（Wikimedia Commons）
 石巻港|Ishinomaki_city_center_area_Aerial_photograph.1984.jpg|空から見た石巻港|写真：国土交通省／Attribution（Wikimedia Commons）
 りんご（長野）|Red_Apple.jpg|りんご|写真：Abhijit Tembhekar from Mumbai, India／CC BY 2.0（Wikimedia Commons）
@@ -5156,6 +5213,9 @@ LEVEL_PHOTO_ROWS = """
 うなぎ|Anguilla_anguilla.jpg|うなぎ|写真：GerardM／CC BY-SA 3.0（Wikimedia Commons）
 電照菊|Densyogiku.jpg|電照菊|写真：2zno1／CC BY-SA 4.0（Wikimedia Commons）
 キャベツ（愛知）|Cabbage.jpg|キャベツ|写真：Bill Tarpenning／パブリックドメイン（Wikimedia Commons）
+愛知用水|Aichi_Canal_01.jpg|愛知用水の水路|写真：Indiana jo／CC BY-SA 4.0（Wikimedia Commons）
+豊川用水|富岡第１開水路.jpg|豊川用水の水路|写真：kmsnk／CC0（Wikimedia Commons）
+明治用水|明治用水03.jpg|明治用水の頭首工|写真：おはぐろ蜻蛉／CC BY-SA 3.0（Wikimedia Commons）
 松阪牛|Sliced_Matsusaka_wagyu_beef.jpg|松阪牛|写真：Schellack／CC BY 3.0（Wikimedia Commons）
 水なす|水茄子の糠漬け（丸）.jpg|水なす|写真：Saichi31／CC0（Wikimedia Commons）
 レモン|Lemon_-_whole_and_split.jpg|レモン|写真：Ivar Leidus／CC BY-SA 4.0（Wikimedia Commons）
@@ -5169,20 +5229,28 @@ LEVEL_PHOTO_ROWS = """
 あゆ（長良川）|Ayu_TamagawaChofu_0403241c.jpg|川をさかのぼるアユ|写真：Cory／CC BY-SA 3.0（Wikimedia Commons）
 梨（千葉）|Pear-tree,katori-city,japan.JPG|梨|写真：katorisi／CC BY 3.0（Wikimedia Commons）
 れんこん|JaRenkonLotus04CR.jpg|れんこん|写真：westwind／CC BY-SA 3.0（Wikimedia Commons）
+吉野すぎ|Yosino-sugi.jpg|吉野杉の一枚板のテーブル|写真：Wikimedia Commonsの投稿者／CC BY-SA 3.0（Wikimedia Commons）
 日高山脈|Hidaka_Mountains_ISS006-E-29797.jpg|宇宙から見た日高山脈|画像：NASA／パブリックドメイン（Wikimedia Commons）
+夕張山地|Mt.Ashibetsu.JPG|夕張山地の芦別岳|写真：欅／CC BY-SA 3.0（Wikimedia Commons）
 石狩平野|Sapporo_metropolitan_area.jpg|宇宙から見た石狩平野と札幌|画像：NASA／パブリックドメイン（Wikimedia Commons）
 十勝平野|Tokachi_Plain_Landsat_photo.webp|宇宙から見た十勝平野|画像：国土地理院／CC BY 4.0（Wikimedia Commons）
 サロマ湖|Lake_Saroma_East_View.jpg|サロマ湖|写真：Hokko-sha／CC0（Wikimedia Commons）
+摩周湖|Hokkaido,_Japan,_Lake_Mashū,_2008.jpg|摩周湖|写真：Miya.m／CC BY-SA 3.0（Wikimedia Commons）
+洞爺湖|130922_Lake_Toya_Toyako_Hokkaido_Japan03s3.jpg|洞爺湖|写真：663highland／CC BY 2.5（Wikimedia Commons）
 羊蹄山|Yotei-zan-from-hirafu.jpg|羊蹄山|写真：Oga／CC BY-SA 3.0（Wikimedia Commons）
 白神山地|Sirakami_santi.JPG|白神山地|写真：らんで／CC BY-SA 3.0（Wikimedia Commons）
 十和田湖|Lake_Towada_from_Ohanabe_2008.jpg|十和田湖|写真：Soica2001 (talk)／パブリックドメイン（Wikimedia Commons）
 奥羽山脈|20090321奥羽山脈Tagged.jpg|空から見た奥羽山脈と猪苗代湖|写真：BehBeh／CC BY-SA 3.0（Wikimedia Commons）
+北上高地|種山から北東方面を望む.jpg|北上高地のながめ|写真：Js56hdvnju／CC BY-SA 3.0（Wikimedia Commons）
 出羽山地|Mount_Chōkai.JPG|出羽山地の北にある鳥海山|写真：Qwert1234／CC BY-SA 3.0（Wikimedia Commons）
 秋田平野|Paddy_fields_Akita.jpg|秋田平野|写真：over hilowsee from Akita, Japan／CC BY-SA 2.0（Wikimedia Commons）
 田沢湖|Lake_Tazawa_and_Kansa-gū_20210213.jpg|田沢湖|写真：(Tea-making tea) 掬茶／CC BY-SA 4.0（Wikimedia Commons）
+八郎潟|Oga_Peninsula_and_Hachirogata_Akita_Japan_SRTM.jpg|八郎潟と男鹿半島のあたりの地形（立体図）|画像：NASA（SRTM）／パブリックドメイン（Wikimedia Commons）
 庄内平野|Shonai_Plain_Relief_Map,_SRTM-1.jpg|庄内平野のあたりの地形（立体図）|画像：Batholith／パブリックドメイン（Wikimedia Commons）
 米沢盆地|Yonezawa_Basin_Relief_Map,_SRTM-1.jpg|米沢盆地のあたりの地形（立体図）|画像：Batholith／パブリックドメイン（Wikimedia Commons）
+新庄盆地|Shinjo_Basin_Relief_Map,_SRTM-1.jpg|新庄盆地のあたりの地形（立体図）|画像：Batholith／パブリックドメイン（Wikimedia Commons）
 猪苗代湖|Lake_Inawashiro_view_from_Mt.Bandai.jpg|猪苗代湖|写真：Stingfield／CC BY-SA 3.0（Wikimedia Commons）
+阿武隈高地|霊山の紅葉２.JPG|阿武隈高地の霊山|写真：Koda6029／CC BY-SA 4.0（Wikimedia Commons）
 関東平野|Kanto_Region_Japan_2003.png|宇宙から見た関東平野|画像：NASA／パブリックドメイン（Wikimedia Commons）
 下総台地|Shimousa_Plateau_01.jpg|下総台地|写真：Σ64／CC BY 3.0（Wikimedia Commons）
 芦ノ湖|Lake_Ashi_Aerial_photograph.1976.jpg|空から見た芦ノ湖|写真：国土交通省／Attribution（Wikimedia Commons）
@@ -5192,6 +5260,8 @@ LEVEL_PHOTO_ROWS = """
 飛騨山脈|Eboshidake_from_Niseeboshidake1997-8-14.jpg|飛騨山脈の烏帽子岳|写真：Alpsdake／パブリックドメイン（Wikimedia Commons）
 木曽山脈|20101130木曽山脈.jpg|空から見た木曽山脈|写真：写真小僧 / 写真小僧 at ja.wikipedia／CC BY-SA 3.0（Wikimedia Commons）
 赤石山脈|20091228南アルプスA100Tagged.jpg|空から見た赤石山脈|写真：BehBeh／CC BY-SA 3.0（Wikimedia Commons）
+松本盆地|Matsumoto_Basin_Relief_Map,_SRTM-1.jpg|松本盆地のあたりの地形（立体図）|画像：Batholith／パブリックドメイン（Wikimedia Commons）
+長野盆地|NaganoBonchi.jpg|空から見た長野盆地|写真：BehBeh／CC BY-SA 3.0（Wikimedia Commons）
 諏訪湖|Suwako2.jpg|諏訪湖|写真：Wikimedia Commonsの投稿者／CC BY-SA 3.0（Wikimedia Commons）
 八ヶ岳|Minami-Yatsugatake_from_Mt.Kitayokodake_05.jpg|八ヶ岳|写真：Σ64／CC BY-SA 3.0（Wikimedia Commons）
 濃尾平野|Ikeda_Gifu_from_Mount_Ikeda.jpg|濃尾平野|写真：Alpsdake／CC BY-SA 3.0（Wikimedia Commons）
@@ -5201,23 +5271,40 @@ LEVEL_PHOTO_ROWS = """
 奈良盆地|Nara_Basin_Relief_Map,_SRTM-1.jpg|奈良盆地のあたりの地形（立体図）|画像：Batholith／パブリックドメイン（Wikimedia Commons）
 中国山地|Hyonosen01s1600.jpg|中国山地の氷ノ山|写真：663highland／CC BY 2.5（Wikimedia Commons）
 中海|Lake_nakaumi_landsat.jpg|宇宙から見た中海|画像：Global Land Cover Facility／CC BY-SA 3.0（Wikimedia Commons）
+筑紫平野|Tsukushi_Plain_Relief_Map,_SRTM-1.jpg|筑紫平野のあたりの地形（立体図）|画像：Batholith／パブリックドメイン（Wikimedia Commons）
+筑紫山地|Sefuri02.JPG|筑紫山地の脊振山地|写真：Mass Ave 975／CC BY-SA 3.0（Wikimedia Commons）
 雲仙岳|Fugendake_02_Pyroplastic_flow_area.JPG|雲仙岳|写真：Wikimedia Commonsの投稿者／CC BY-SA 3.0（Wikimedia Commons）
 九州山地|Mt.Sobo.jpg|九州山地の祖母山|写真：As6673／パブリックドメイン（Wikimedia Commons）
 富士五湖|20101130_Mount_Fuji.jpg|空から見た富士山と富士五湖|写真：写真小僧／CC BY-SA 3.0（Wikimedia Commons）
+輪中|History-of-Waju.jpg|輪中ができるまでの図|画像：アセルス／CC0（Wikimedia Commons）
 知床国立公園|140829_Track_Near_Furepe_Falls_Shiretoko_Hokkaido_Japan00s3.jpg|知床のフレペの滝のあたり|写真：663highland／CC BY 2.5（Wikimedia Commons）
 釧路湿原国立公園|Kushirositsugen_Hosooka_Tenboudai01.jpg|釧路湿原と釧路川|写真：欅 (Keyaki)／CC BY-SA 3.0（Wikimedia Commons）
+大雪山国立公園|Daisetsuzan_range_seen_looking_west_from_Kurodake.jpg|黒岳から見た大雪山|写真：Shirokazan／CC BY-SA 3.0（Wikimedia Commons）
+支笏洞爺国立公園|Lake_Shikotsu_Mt_Monbetsu03n3200.jpg|支笏湖と紋別岳|写真：663highland／CC BY 2.5（Wikimedia Commons）
+十和田八幡平国立公園|Lake_Towada_from_Ohanabe_2008.jpg|十和田湖|写真：Soica2001 (talk)／パブリックドメイン（Wikimedia Commons）
+三陸復興国立公園|Jyoudogahama.jpg|浄土ヶ浜|写真：Junpei Satoh／CC BY-SA 3.0（Wikimedia Commons）
 日光国立公園|Lake_chuzenji_and_kegon_waterfall.jpg|中禅寺湖と華厳滝|写真：Uraomote yamaneko／CC BY-SA 3.0（Wikimedia Commons）
 尾瀬国立公園|Mt.Shibutsu_16.jpg|尾瀬ヶ原と至仏山|写真：Σ64／CC BY 3.0（Wikimedia Commons）
 富士箱根伊豆国立公園|Asagiri_Highland_and_Mount_Fuji.JPG|朝霧高原と富士山|写真：Alpsdake／CC BY-SA 4.0（Wikimedia Commons）
+小笠原国立公園|Minamijima.jpg|小笠原諸島の南島|写真：しんかわな／CC BY 3.0（Wikimedia Commons）
 中部山岳国立公園|Kamikochi_and_Mount_Hotaka_1999-05-22.jpg|上高地から見た穂高岳|写真：alpsdake／CC0（Wikimedia Commons）
+伊勢志摩国立公園|Ago_Bay_Sunset.jpg|英虞湾の夕日|写真：Miketukunibito／CC BY-SA 3.0（Wikimedia Commons）
 吉野熊野国立公園|180429_Hashiguiiwa_Kushimoto_Wakayama_pref_Japan02bs.jpg|吉野熊野国立公園の橋杭岩|写真：663highland／CC BY-SA 4.0（Wikimedia Commons）
 瀬戸内海国立公園|Sensuizima.jpg|瀬戸内海国立公園の鞆の浦と仙酔島|写真：As6022014／CC BY 3.0（Wikimedia Commons）
 大山隠岐国立公園|Daisen_in_Autumn.jpg|大山隠岐国立公園の大山|写真：Reggaeman／CC BY-SA 3.0（Wikimedia Commons）
 足摺宇和海国立公園|Tosashimizu_Ashizuri_Cape_1.jpg|足摺宇和海国立公園の足摺岬|写真：京浜にけ／CC BY-SA 3.0（Wikimedia Commons）
 阿蘇くじゅう国立公園|Mt.Aso_and_caldera01.jpg|阿蘇くじゅう国立公園|写真：Miya.m／CC BY-SA 3.0（Wikimedia Commons）
+雲仙天草国立公園|Fugendake_02_Pyroplastic_flow_area.JPG|雲仙普賢岳の火砕流のあと|写真：Wikimedia Commonsの投稿者／CC BY-SA 3.0（Wikimedia Commons）
 霧島錦江湾国立公園|Summit_of_Sakurajima.jpg|霧島錦江湾国立公園の桜島|写真：Nerotaso／CC BY-SA 3.0（Wikimedia Commons）
 屋久島国立公園|Jhomonsugi_in_Yaku_Island_Japan_001.JPG|屋久島の縄文杉|写真：Yosemite／CC BY-SA 3.0（Wikimedia Commons）
+奄美群島国立公園|Mangrove_in_amami.JPG|奄美大島のマングローブ|写真：Vanquish0／CC BY-SA 3.0（Wikimedia Commons）
+やんばる国立公園|Hedo_Utaki.jpg|辺戸岬から見た辺戸御嶽|写真：Tomokazu Kitjaima／CC BY-SA 3.0（Wikimedia Commons）
 西表石垣国立公園|Mariyudo_iriomote_2007-04-05.jpg|西表島のマリユドゥの滝|写真：Wikimedia Commonsの投稿者／CC BY-SA 3.0（Wikimedia Commons）
+磐梯朝日国立公園|Dainiti_onisi.JPG|飯豊山地の大日岳と御西岳|写真：eulemur flvus／パブリックドメイン（Wikimedia Commons）
+上信越高原国立公園|Akiyamago_2005_003.jpg|秋山郷|写真：Kropsoq／CC BY-SA 3.0（Wikimedia Commons）
+山陰海岸国立公園|Genbudo_Park_in_Toyooka_Hyogo.JPG|玄武洞|写真：Hashi photo／CC BY-SA 3.0（Wikimedia Commons）
+南アルプス国立公園|13_Arakawadake_from_Shiomidake_2000-7-9.jpg|塩見岳から見た荒川三山|写真：Alpsdake／パブリックドメイン（Wikimedia Commons）
+秩父多摩甲斐国立公園|Kakuenpou_in_autumn.jpg|昇仙峡の覚円峰|写真：Captain76／CC BY-SA 3.0（Wikimedia Commons）
 東海道新幹線|Series-N700a-Mt.Fuji.jpg|東海道新幹線|写真：MaedaAkihiko／CC BY-SA 4.0（Wikimedia Commons）
 山陽新幹線|Kakogawa-Bridge-N700A.jpg|山陽新幹線|写真：MaedaAkihiko／CC BY-SA 4.0（Wikimedia Commons）
 九州新幹線|YatsushiroSeaN700.jpg|九州新幹線|写真：Junpei5885／CC BY-SA 3.0（Wikimedia Commons）
@@ -5239,6 +5326,9 @@ LEVEL_PHOTO_ROWS = """
 明石海峡大橋|Akashi_Bridge.JPG|明石海峡大橋|写真：Tysto／パブリックドメイン（Wikimedia Commons）
 瀬戸大橋|JP-Kagawa-Great-Seto-Bridge-Minami_Bisan-Seto-Bridge.jpg|瀬戸大橋|写真：Kanchi1979／CC BY-SA 4.0（Wikimedia Commons）
 大鳴門橋|Big_Naruto_Bridge04n3872.jpg|大鳴門橋|写真：663highland／CC BY 2.5（Wikimedia Commons）
+名古屋港|Nagoya_Port_Aichi_pref_Japan01s8.jpg|空から見た名古屋港|写真：663highland／CC BY 2.5（Wikimedia Commons）
+横浜港|Airborne_imagery_Yokohama_City_(4274354758).jpg|空から見た横浜|写真：Kentaro Iemoto from Tokyo, Japan／CC BY-SA 2.0（Wikimedia Commons）
+神戸港|151229_Kobe_Port_Japan01bs.jpg|空から見た神戸港|写真：663highland／CC BY 2.5（Wikimedia Commons）
 """
 
 
