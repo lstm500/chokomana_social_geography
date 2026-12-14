@@ -6067,6 +6067,18 @@ button.challenge small{display:block;color:var(--muted);font-weight:500;font-siz
 #placement-map.is-placed #inset text{display:none}
 .menu-extra{display:flex;gap:8px;flex-wrap:wrap}
 #courses button{text-align:left}
+/* 地方ごとに 初級・中級・上級 をえらぶ */
+#courses{grid-template-columns:1fr;gap:6px}
+.area-row{display:grid;grid-template-columns:minmax(4.6em,.9fr) repeat(3,minmax(0,1fr));gap:6px;align-items:stretch}
+.area-name{display:flex;flex-direction:column;justify-content:center;padding:2px 2px 2px 4px;min-width:0}
+.area-name b{font-size:1rem;line-height:1.25;white-space:nowrap}
+.area-name small{font-size:.68rem}
+#courses .area-row button{text-align:center;min-height:48px;padding:4px 2px;font-size:.9rem;line-height:1.25}
+#courses .area-row button small{font-size:.66rem;white-space:nowrap}
+#courses .area-row button.level-locked{background:#f2f1ea;color:#8a8a80;border-style:dashed}
+#courses .area-row .cm-graduation-badge{display:block;margin:0;font-size:.7rem}
+.national-courses{display:contents}
+.level-hint,.menu-title small{word-break:keep-all;overflow-wrap:anywhere}
 
 #piecePath,#ghost{stroke-linejoin:round;vector-effect:non-scaling-stroke}
 #ghost{fill:var(--piece);stroke:#824712;stroke-width:1.25}
@@ -6257,16 +6269,15 @@ body:has(#medal-dialog[open]){min-height:365px}
       </div>
     </section>
     <div class="region-heading">
-      <h2 id="region-heading" class="menu-title" tabindex="-1"><ruby>都道府県<rt>とどうふけん</rt></ruby>たんけん <small><span id="level-name">初級</span>・1つの<ruby>都道府県<rt>とどうふけん</rt></ruby>・<span id="level-count">5</span><ruby>問<rt>もん</rt></ruby></small></h2>
+      <h2 id="region-heading" class="menu-title" tabindex="-1"><ruby>都道府県<rt>とどうふけん</rt></ruby>たんけん <small>1つの<ruby>都道府県<rt>とどうふけん</rt></ruby>・<ruby>地方<rt>ちほう</rt></ruby>ごとに <ruby>級<rt>きゅう</rt></ruby>をえらぶ</small></h2>
       <label id="age-label" for="age">ねんれい <select id="age"></select></label>
     </div>
-    <div id="level-tabs" class="level-tabs" role="group" aria-label="級"></div>
-    <p id="level-hint" class="level-hint" hidden></p>
+    <p id="level-hint" class="level-hint" role="status" hidden></p>
     <button id="resume" class="secondary" hidden>つづきから</button>
     <div id="assigned-course" hidden></div>
     <div id="courses"></div>
     <div class="menu-extra">
-      <button id="national-course" class="secondary" hidden>全国から 出題</button>
+      <span id="national-courses" class="national-courses"></span>
       <button id="export" class="secondary">UI・通信ログを保存</button>
     </div>
   </section>
@@ -6833,27 +6844,6 @@ function availableCourses(level = selectedLevel()) {
   const age = ageValue();
   return args.menus.filter(menu => menu.age_min <= age && age <= menu.age_max && menuLevel(menu) === level);
 }
-function renderLevelTabs() {
-  const current = selectedLevel();
-  $("level-tabs").replaceChildren(...args.levels.map(item => {
-    const open = item.level === 1 || args.menus.some(menu => menuLevel(menu) === item.level && levelUnlocked(menu));
-    const button = document.createElement("button");
-    button.className = "secondary";
-    button.textContent = (open ? "" : "🔒 ") + item.label + `（${item.count}問）`;
-    button.setAttribute("aria-pressed", String(item.level === current));
-    button.onclick = () => {
-      if (!open) {
-        const hint = $("level-hint");
-        hint.hidden = false;
-        hint.textContent = `${levelInfo(item.level - 1).label}を 地方ごとに 修了すると、${item.label}が ひらくよ。`;
-        return;
-      }
-      save("level", item.level);
-      showMenu();
-    };
-    return button;
-  }));
-}
 function completedPrefectures(regionalOnly, level = selectedLevel()) {
   return new Set(cache.history.filter(item => {
     if (item.status !== "completed" || !item.pref) return false;
@@ -6944,10 +6934,6 @@ function startAssignedCourse() {
 }
 function showMenu() {
   display("menu");
-  const level = levelInfo(selectedLevel());
-  $("level-name").textContent = level.label;
-  $("level-count").textContent = String(level.count);
-  renderLevelTabs();
   $("level-hint").hidden = true;
   const age = ageValue();
   $("age").value = String(Math.min(age,11));
@@ -6961,21 +6947,50 @@ function showMenu() {
       `1つの都道府県・${menu.planned_question_count}問`,
       () => beginCourse(menu, null, assignment.plan_item_id, assignment.content_version)));
   }
-  const list = availableCourses();
-  const national = list.find(menu => menu.region === "all");
-  const nationalButton = $("national-course");
-  nationalButton.hidden = !canOpenCourse(national);
-  nationalButton.disabled = nationalButton.hidden || cmCourseIsGraduated(national);
-  nationalButton.onclick = () => beginCourse(national, null);
-  nationalButton.querySelector('.cm-graduation-badge')?.remove();
-  if (!nationalButton.hidden && cmCourseIsGraduated(national)) nationalButton.append(cmGraduationBadge());
-  $("courses").replaceChildren(...list.flatMap(menu => courseAreas(menu).map(area => {
-    const open = levelUnlocked(menu);
-    const button = cmCourseButton(menu, (open ? "" : "🔒 ") + AREA_LABELS[area.key],
-      open ? REGION_TEST_READINGS[area.key] : `${levelInfo(menuLevel(menu) - 1).label}を 修了すると ひらくよ`,
-      () => beginCourse(menu, area));
-    if (!open) button.disabled = true;
+  // 地方ごとに、初級・中級・上級を別々にえらぶ。中級・上級は、同じ地方の1つ下の級を修了すると開く。
+  const byLevel = new Map(args.levels.map(item => [item.level, availableCourses(item.level)]));
+  const nationals = args.levels.map(item => (byLevel.get(item.level) || []).find(menu => menu.region === "all"))
+    .filter(menu => canOpenCourse(menu));
+  $("national-courses").replaceChildren(...nationals.map(menu => {
+    const button = cmCourseButton(menu, `全国から 出題（${levelInfo(menuLevel(menu)).label}）`, "", () => beginCourse(menu, null));
+    button.classList.add("secondary");
     return button;
+  }));
+  const base = byLevel.get(1) || [];
+  $("courses").replaceChildren(...base.filter(menu => menu.region !== "all").flatMap(menu => courseAreas(menu).map(area => {
+    const row = document.createElement("div");
+    row.className = "area-row";
+    const name = document.createElement("div");
+    name.className = "area-name";
+    const title = document.createElement("b");
+    title.textContent = AREA_LABELS[area.key];
+    const reading = document.createElement("small");
+    reading.textContent = REGION_TEST_READINGS[area.key];
+    name.append(title, reading);
+    row.append(name, ...args.levels.map(item => {
+      const levelMenu = (byLevel.get(item.level) || []).find(entry => entry.region === menu.region);
+      if (!levelMenu) {
+        const empty = document.createElement("span");
+        return empty;
+      }
+      const open = levelUnlocked(levelMenu);
+      const button = cmCourseButton(levelMenu, (open ? "" : "🔒") + item.label, `${item.count}問`,
+        () => beginCourse(levelMenu, area));
+      button.setAttribute("aria-label", `${AREA_LABELS[area.key]}の${item.label}（${item.count}問）` + (open ? "" : "・まだ ひらいていない"));
+      if (!open) {
+        button.classList.add("level-locked");
+        // おしたら、ひらく条件を伝える（ボタンは無効にしない）。
+        button.onclick = () => {
+          const hint = $("level-hint");
+          hint.hidden = false;
+          const shared = courseAreas(menu).map(entry => AREA_LABELS[entry.key]).join("・");
+          hint.textContent = `${shared}の ${levelInfo(item.level - 1).label}を 修了すると、${item.label}が ひらくよ。`;
+          hint.scrollIntoView({block: "nearest"});
+        };
+      }
+      return button;
+    }));
+    return row;
   })));
 }
 function areaForAttempt() {
