@@ -6120,6 +6120,11 @@ footer{margin-top:13px;padding-top:8px;border-top:1px solid var(--edge);font-siz
 #voice-toggle{width:18px;height:18px}
 #voice-volume{width:clamp(82px,16vw,180px);height:28px;margin:0}
 #voice-volume-value{min-width:3.4em;text-align:right;font-variant-numeric:tabular-nums}
+#voice-speed{min-height:36px;font:inherit;font-size:.85rem;border:1px solid var(--edge);border-radius:8px;background:var(--panel);color:var(--ink);padding:2px 6px}
+/* 説明を読み上げている間は、画面の操作（次へ・タブ・地図）を止める。音量・速さ・読み上げのON/OFFは使える。 */
+body.speech-locked #game,body.speech-locked #region-test{pointer-events:none}
+body.speech-locked #game button,body.speech-locked #region-test button{opacity:.55}
+#speech-lock-note{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:20;margin:0;padding:6px 14px;border-radius:999px;background:#1f2f4d;color:#fff;font-size:.85rem;font-weight:700;box-shadow:0 2px 8px #0003}
 @media(max-width:540px){.voice-tools{justify-content:flex-start}}
 .discovery-map{background:linear-gradient(#d0ecea,#e4f4f0);border:1px solid #94bcbb;border-radius:13px;overflow:hidden}
 #phase-explore{--explanation-accent:#8b4e23}
@@ -6256,8 +6261,10 @@ body:has(#medal-dialog[open]){min-height:365px}
     <label for="voice-volume">音量 <input type="range" id="voice-volume" min="0" max="100" step="1" value="100">
       <output id="voice-volume-value" for="voice-volume">100%</output>
     </label>
+    <label for="voice-speed">速さ <select id="voice-speed"></select></label>
   </div>
 </header>
+<p id="speech-lock-note" role="status" hidden>🔊 <ruby>説明<rt>せつめい</rt></ruby>を <ruby>聞<rt>き</rt></ruby>いてね</p>
 <div class="sync"><output id="connection">学習記録を準備中…</output><button id="retry" hidden>再接続・同期</button></div>
 <main>
   <section id="menu" hidden>
@@ -6471,6 +6478,20 @@ const savedVoiceVolume = load("voice-volume");
 let voiceVolume = Number.isInteger(savedVoiceVolume) && savedVoiceVolume >= 0 && savedVoiceVolume <= 100
   ? savedVoiceVolume : 100;
 let quizListener, pendingSpokenChoice, regionTest;
+// 読み上げの速さ（5段階、並びは集約アプリと同じ）。「普通」を前より少し速くしている（前は0.96）。
+const VOICE_SPEEDS = [["速い", 1.35], ["やや速い", 1.22], ["普通", 1.1], ["やや遅い", .98], ["遅い", .86]];
+const savedVoiceSpeed = load("voice-speed");
+const hasSavedVoiceSpeed = Number.isInteger(savedVoiceSpeed) && Boolean(VOICE_SPEEDS[savedVoiceSpeed]);
+let voiceSpeed = hasSavedVoiceSpeed ? savedVoiceSpeed : 2;
+// この端末で速さを選んでいないときは、集約アプリで選んだ速さを使う。
+function applyHubVoiceSpeed() {
+  const raw = args?.hub_speech_speed;
+  const hub = raw === null || raw === undefined || raw === "" ? NaN : Number(raw);
+  if (hasSavedVoiceSpeed || !Number.isInteger(hub) || !VOICE_SPEEDS[hub] || hub === voiceSpeed) return;
+  voiceSpeed = hub;
+  if ($("voice-speed").options.length) $("voice-speed").value = String(voiceSpeed);
+}
+let speechLockTimer = null;
 const QuizRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
 
 function load(key) {
@@ -6540,6 +6561,7 @@ function receive(event) {
   if (event.source !== parent || event.data?.type !== "streamlit:render") return;
   const oldGraduation = JSON.stringify(args?.graduated_units || []);
   args = event.data.args;
+  applyHubVoiceSpeed();
   const goTop = args.go_top || 0;
   if (lastGoTop === null) lastGoTop = goTop;
   else if (goTop !== lastGoTop) {
@@ -7739,18 +7761,27 @@ function japaneseVoice(voices) {
   };
   return voices.filter(voice=>/^ja(?:[-_]|$)/i.test(voice.lang)).sort((a,b)=>score(b)-score(a))[0];
 }
+function setSpeechLock(locked, ms = 0) {
+  clearTimeout(speechLockTimer);
+  speechLockTimer = null;
+  document.body.classList.toggle("speech-locked", locked);
+  $("speech-lock-note").hidden = !locked;
+  // 端末によって読み終わりの合図が来ないことがあるため、長さから見た時間で必ず解除する。
+  if (locked) speechLockTimer = setTimeout(() => setSpeechLock(false), ms);
+}
 function cancelSpeech() {
   waitingSpeech = null;
+  setSpeechLock(false);
   if (speechAvailable()) speechSynthesis.cancel();
 }
 // 「七光星（しちこうせい）」のような漢字＋よみがなは、よみがなだけを読み上げる。
 function spokenReadings(text) {
   return text.replace(/[\u4e00-\u9fff々]+（([ぁ-ゟー]+)）/g, "$1");
 }
-function speakText(text, item = null) {
+function speakText(text, item = null, {explain = false} = {}) {
   if (stage === "menu" || quizListener || !autoVoice || !voiceVolume || !speechAvailable() || !text || document.hidden) return;
   const voices = speechSynthesis.getVoices();
-  if (!voices.length) { waitingSpeech={text,item}; return; }
+  if (!voices.length) { waitingSpeech={text,item,explain}; return; }
   const voice = japaneseVoice(voices);
   if (!voice) {
     $("voice-label").textContent = "日本語音声なし";
@@ -7764,21 +7795,28 @@ function speakText(text, item = null) {
   }
   const speech = new SpeechSynthesisUtterance(text);
   speech.voice = voice;
-  speech.lang = voice.lang.replace("_","-"); speech.rate = .96;
+  const rate = VOICE_SPEEDS[voiceSpeed][1];
+  speech.lang = voice.lang.replace("_","-"); speech.rate = rate;
   speech.volume = voiceVolume / 100;
   speech.onerror = event => {
+    if (speechLockUtterance === speech) setSpeechLock(false);
     if (!["canceled","interrupted"].includes(event.error)) diagnostic("speech",{outcome:"error",code:event.error});
   };
+  speech.onend = () => { if (speechLockUtterance === speech) setSpeechLock(false); };
   cancelSpeech();
+  speechLockUtterance = explain ? speech : null;
+  // 説明は最後まで聞いてから次へ進む（飛ばせない）。問題文の読み上げは止めない。
+  if (explain) setSpeechLock(true, Math.max(4000, text.length * 260 / rate + 3000));
   speechSynthesis.resume?.();
   speechSynthesis.speak(speech);
 }
+let speechLockUtterance = null;
 if (speechAvailable()) {
   speechSynthesis.addEventListener?.("voiceschanged",()=>{
     const pending = waitingSpeech;
     waitingSpeech = null;
     updateVoiceControl();
-    if (pending) speakText(pending.text,pending.item);
+    if (pending) speakText(pending.text,pending.item,{explain:pending.explain});
   });
 }
 function updateVoiceControl() {
@@ -7788,6 +7826,10 @@ function updateVoiceControl() {
   $("voice-volume").disabled = !available;
   $("voice-volume").value = String(voiceVolume);
   $("voice-volume-value").textContent = `${voiceVolume}%`;
+  const speed = $("voice-speed");
+  if (!speed.options.length) speed.append(...VOICE_SPEEDS.map(([label], index) => new Option(label, String(index))));
+  speed.disabled = !available;
+  speed.value = String(voiceSpeed);
   $("voice-label").textContent = !available ? "読み上げ未対応" :
     voices.length && !japaneseVoice(voices) ? "日本語音声なし" : "自動読み上げ";
 }
@@ -7799,7 +7841,7 @@ function readCurrent({announcePrefecture = false} = {}) {
     else if (regionTest.answer === null) speakText(EMBLEM_TEST_PROMPT + " " +
       [...(entry?.choices || []).map(id => args.discovery[id].reading), "選んだ名前を言ってね"].join("。"));
     else speakText((regionTest.answer === target ? "せいかい。 " : "答えは、") + args.discovery[target].reading + "です。" +
-      spokenReadings(args.discovery[target].emblem.meaning));
+      spokenReadings(args.discovery[target].emblem.meaning), null, {explain:true});
   } else if (stage === "region-test") {
     const target = regionTest.order[regionTest.index]?.key;
     if (!target) speakText($("region-test-score").textContent);
@@ -7815,14 +7857,14 @@ function readCurrent({announcePrefecture = false} = {}) {
       const capital = item.capital_reading || item.capital;
       const introduction = announcePrefecture ? `これは${prefecture}です。` : "";
       const emblem = item.emblem ? `${prefecture}の${item.emblem.reading}は、このマークです。${spokenReadings(item.emblem.meaning || "")}` : "";
-      speakText(`${introduction}${prefecture}の県庁所在地は、${capital}です。${emblem}`,item);
+      speakText(`${introduction}${prefecture}の県庁所在地は、${capital}です。${emblem}`,item,{explain:true});
     } else if (isStoryView(attempt.view)) {
       const {name, reading, intro} = selectedMapStory(mapStories(item));
-      speakText(`${reading || name}。${intro}`,item);
+      speakText(`${reading || name}。${intro}`,item,{explain:true});
     } else if (attempt.view === "land" && $("land-stories").querySelector(".local-story.active")) {
-      speakText($("land-stories").querySelector(".local-story.active").dataset.speech,item);
+      speakText($("land-stories").querySelector(".local-story.active").dataset.speech,item,{explain:true});
     } else {
-      speakText([$("fact-title").textContent,$("fact-text").textContent].filter(Boolean).join("。"),item);
+      speakText([$("fact-title").textContent,$("fact-text").textContent].filter(Boolean).join("。"),item,{explain:true});
     }
   } else if (stage === "game" && attempt?.phase === "quiz") {
     const entry = attempt.questions.at(-1), q = quizQuestions()[attempt.questions.length-1], prefecture = info();
@@ -7830,7 +7872,7 @@ function readCurrent({announcePrefecture = false} = {}) {
     const text = entry.choice !== undefined ? spokenReadings($("quiz-feedback").textContent) :
       prompt + " " + [...entry.options.map(key=>choiceVoiceForms(q.options[Number(key)])[0]),
         q.skill === "emblem" ? "選んだ答えを言ってね" : "選んだ名前を言ってね"].join("。");
-    speakText(text,prefecture);
+    speakText(text,prefecture,{explain:entry.choice !== undefined});
   } else if (stage === "result" && medalResult) {
     speakText($("medal-score").textContent,medalResult.info);
   }
@@ -8466,6 +8508,12 @@ $("voice-volume").oninput = () => {
   if (voiceVolume === 0) cancelSpeech();
 };
 $("voice-volume").onchange = () => save("voice-volume", voiceVolume);
+$("voice-speed").onchange = () => {
+  voiceSpeed = Number($("voice-speed").value);
+  save("voice-speed", voiceSpeed);
+  // 速さを変えたら、今の内容をその速さで読み直す。
+  if (autoVoice && voiceVolume) readCurrent();
+};
 $("medal-retry").onclick = () => { setMedalMode("saving"); sync(); };
 $("again").onclick = showMenu;
 $("retry").onclick = () => {
@@ -8716,11 +8764,14 @@ def main():
                 "header[data-testid='stHeader']{background:transparent}</style>", unsafe_allow_html=True)
     state = st.session_state.setdefault("geography", {})
     ticket = st.query_params.get("cm_launch")
+    hub_speed = st.query_params.get("cm_speech_speed")
     if ticket and re.fullmatch(r"[A-Za-z0-9_-]{20,128}", ticket):
         mark = hashlib.sha256(ticket.encode()).hexdigest()
         if mark != state.get("launch"):
             state.clear()
             state.update(ticket=ticket, launch=mark)
+    if hub_speed in ("0", "1", "2", "3", "4"):
+        state["hub_speech_speed"] = int(hub_speed)
     base = setting("SUPABASE_URL")
     configured = https(base) and bool(setting("SUPABASE_SERVICE_ROLE_KEY") or setting("SUPABASE_SECRET_KEY"))
     if configured and state.get("catalog_checked") != CATALOG_REVISION:
@@ -8759,7 +8810,7 @@ def main():
         legacy_menus=list(THREE_QUESTION_MENUS.values()), legacy_quiz_skills=list(THREE_QUESTION_SKILLS),
         region_test_menu=REGION_TEST_MENU, region_test_version=REGION_TEST_VERSION,
         emblem_test_menu=EMBLEM_TEST_MENU, emblem_test_version=EMBLEM_TEST_VERSION, emblem_test_count=EMBLEM_TEST_COUNT,
-        build=build, age=state.get("age"), go_top=state.get("go_top", 0),
+        build=build, age=state.get("age"), go_top=state.get("go_top", 0), hub_speech_speed=state.get("hub_speech_speed"),
         configured=configured, profile=state.get("profile"),
         plan_launch=bool(state.get("launch")), assignment=state.get("assignment"), ack=state.get("ack"), catalog_status=state.get("catalog_status"),
         key="geography_" + state.get("launch", "standalone")[:16], default=None)
