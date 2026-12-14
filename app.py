@@ -7354,8 +7354,18 @@ function mapWater(pref, item, toMap, scale, tx, ty) {
   }
 }
 
+// 地形や産業の紹介は、タブを開くたびに順番を入れかえる（いつも同じものから紹介されて、
+// それだけが頭に残らないように）。同じタブを見ているあいだは順番を変えない。
+function visitOrder(list, salt) {
+  let h = 2166136261;
+  for (const c of String(attempt.orderSeed || attempt.id)+":"+attempt.pref+":"+salt) { h ^= c.charCodeAt(0); h = Math.imul(h,16777619)>>>0; }
+  const rnd = () => { h ^= h<<13; h>>>=0; h ^= h>>>17; h ^= h<<5; h>>>=0; return h/4294967296; };
+  const out = [...list];
+  for (let i = out.length-1; i > 0; i--) { const j = Math.floor(rnd()*(i+1)); [out[i],out[j]] = [out[j],out[i]]; }
+  return out;
+}
 function mapStories(item, view = attempt.view) {
-  const stories = levelAttempt() ? levelStories(item, view) : item.industry_stories;
+  const stories = visitOrder(levelAttempt() ? levelStories(item, view) : item.industry_stories, view);
   return stories.map((story,index)=>({...story, number:index+1}));
 }
 function selectedMapStory(stories) {
@@ -7378,8 +7388,8 @@ function renderIndustryShortcuts(pref, stories, active) {
   $("fact-map-panel").classList.toggle("has-industry-shortcuts",Boolean(active));
   shortcuts.hidden = !active;
   if (!active) return;
-  if (shortcuts.dataset.prefecture !== pref.id+":"+attempt.view) {
-    shortcuts.dataset.prefecture = pref.id+":"+attempt.view;
+  if (shortcuts.dataset.prefecture !== pref.id+":"+attempt.view+":"+(attempt.orderSeed||"")) {
+    shortcuts.dataset.prefecture = pref.id+":"+attempt.view+":"+(attempt.orderSeed||"");
     shortcuts.replaceChildren(...stories.map(story=>{
       const pick = document.createElement("button");
       pick.type = "button";
@@ -7532,10 +7542,18 @@ function renderTerrain(item,{transform,toMap},industry) {
   const peaks = [...item.peaks.entries()].filter(([,peak]) => item.core_peaks.includes(peak.name));
   $("relief-controls").hidden = $("relief-list-title").hidden = industry || (!overlay && !rivers.length && !peaks.length);
   $("terrain-key-group").textContent = rivers.length && peaks.length ? "川・山と地形" : "地形";
+  const extras = levelExtras(item);
+  const order = visitOrder([
+    ...(overlay ? [["main",0,item.land]] : []),
+    ...rivers.map(([i,f])=>["river",i,f.name]),
+    ...peaks.map(([i,f])=>["peak",i,f.name]),
+    ...extras.map((f,i)=>["extra",i,f.name]),
+  ], "land");
+  // 最初に開く地形も、入れかえた順番のいちばん目にする（いつも主な地形から始めない）。
+  if (!industry && !attempt.relief && order.length) attempt.relief = {kind:order[0][0], index:order[0][1]};
   const selectedRelief = industry ? null : attempt.relief;
   const mainRiver = rivers.find(([,feature]) => feature.name === item.land)?.[1];
   const mainPeak = peaks.find(([,feature]) => feature.name.startsWith(item.land))?.[1];
-  const extras = levelExtras(item);
   const detail = selectedRelief?.kind==="river" ? rivers.find(([index])=>index===selectedRelief.index)?.[1] :
     selectedRelief?.kind==="peak" ? peaks.find(([index])=>index===selectedRelief.index)?.[1] :
     selectedRelief?.kind==="extra" ? extras[selectedRelief.index] : null;
@@ -7622,12 +7640,7 @@ function renderTerrain(item,{transform,toMap},industry) {
     ];
     return {occupied,labels};
   }
-  const controls = [
-    ...(overlay ? [["main",0,item.land]] : []),
-    ...rivers.map(([i,f])=>["river",i,f.name]),
-    ...peaks.map(([i,f])=>["peak",i,f.name]),
-    ...extras.map((f,i)=>["extra",i,f.name]),
-  ];
+  const controls = order;
   for (const [kind,index,name] of controls) {
     const button = document.createElement("button");
     button.type = "button";
@@ -7670,7 +7683,7 @@ function renderLandCards(item,overlay,controls,selectedRelief,mainRiver,mainPeak
   if (!cards.length) return;
   $("fact-map-panel").classList.add("has-industry-shortcuts");
   shortcuts.hidden = false;
-  const key = pref.id+":land:"+cards.length;
+  const key = pref.id+":land:"+cards.length+":"+(attempt.orderSeed||"");
   if (shortcuts.dataset.prefecture !== key) {
     shortcuts.dataset.prefecture = key;
     shortcuts.replaceChildren(...cards.map(c=>{
@@ -7683,7 +7696,7 @@ function renderLandCards(item,overlay,controls,selectedRelief,mainRiver,mainPeak
       return pick;
     }));
   }
-  const hostKey = pref.id+":"+cards.length;
+  const hostKey = pref.id+":"+cards.length+":"+(attempt.orderSeed||"");
   if (host.dataset.prefecture !== hostKey) {
     host.dataset.prefecture = hostKey;
     host.replaceChildren(...cards.map(c=>{
@@ -8026,8 +8039,8 @@ function photoFigure(photo) {
 }
 function renderIndustryStories(pref, stories, active) {
   const cards = $("industry-stories");
-  if (cards.dataset.prefecture !== pref.id+":"+attempt.view) {
-    cards.dataset.prefecture = pref.id+":"+attempt.view;
+  if (cards.dataset.prefecture !== pref.id+":"+attempt.view+":"+(attempt.orderSeed||"")) {
+    cards.dataset.prefecture = pref.id+":"+attempt.view+":"+(attempt.orderSeed||"");
     cards.replaceChildren(...stories.map(story => {
       const card = document.createElement("section");
       card.className = "local-story";
@@ -8068,6 +8081,7 @@ function openFeature(key) {
   attempt.view = key;
   attempt.relief = null;
   attempt.mapStory = null;
+  attempt.orderSeed = uuid();
   drawExplore(prefectures.get(attempt.pref));
   showMapAndPhoto();
   diagnostic("feature_opened",{feature:key});
