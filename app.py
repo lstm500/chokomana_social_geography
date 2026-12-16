@@ -6606,7 +6606,7 @@ function selectOwner(next) {
 let lastGoTop = null;
 function receive(event) {
   if (event.source !== parent || event.data?.type !== "streamlit:render") return;
-  const oldGraduation = JSON.stringify(args?.graduated_units || []);
+  const oldGraduation = JSON.stringify([args?.graduated_units || [], args?.unlocked_units || []]);
   args = event.data.args;
   applyHubVoiceSpeed();
   const goTop = args.go_top || 0;
@@ -6622,7 +6622,7 @@ function receive(event) {
     }
   }
   if (!prefectures) init();
-  else if (stage === "menu" && oldGraduation !== JSON.stringify(args.graduated_units || [])) showMenu();
+  else if (stage === "menu" && oldGraduation !== JSON.stringify([args.graduated_units || [], args.unlocked_units || []])) showMenu();
   const ack = args.ack;
   if (ack && ack.id === pending?.id) {
     const action = pending.action;
@@ -6903,8 +6903,9 @@ function levelInfo(level) { return args.levels.find(item => item.level === level
 function previousLevelMenu(menu) {
   return args.menus.find(item => item.region === menu.region && menuLevel(item) === menuLevel(menu) - 1);
 }
+function cmCourseIsUnlocked(menu) { return (args.unlocked_units || []).includes(menu?.menu_id); }
 function levelUnlocked(menu) {
-  if (menuLevel(menu) <= 1) return true;
+  if (menuLevel(menu) <= 1 || cmCourseIsUnlocked(menu)) return true;
   const previous = previousLevelMenu(menu);
   if (!previous) return false;
   const completed = completedPrefectures(previous.region !== "all", menuLevel(previous));
@@ -6931,6 +6932,7 @@ function nationalCourseUnlocked(level = selectedLevel()) {
     cmCourseIsGraduated(menu) || menu.prefectures.every(id => completed.has(id)));
 }
 function canOpenCourse(menu) {
+  if (cmCourseIsUnlocked(menu)) return true;
   return Boolean(menu && levelUnlocked(menu) && (menu.region !== "all" || nationalCourseUnlocked(menuLevel(menu))));
 }
 function beginCourse(menu, area, assignment = null, contentVersion = args.version) {
@@ -8771,7 +8773,7 @@ def cm_graduation_snapshot(rows, profile, source):
     if not isinstance(items, dict):
         raise ValueError('invalid graduation items')
     return {key: item for key, item in items.items()
-            if key.startswith(('unit:', 'question:')) and isinstance(item, dict)}
+            if key.startswith(('unit:', 'question:', 'unlock:')) and isinstance(item, dict)}
 
 
 def cm_poll_graduation(st, state, profile, source, read_rows):
@@ -8779,6 +8781,7 @@ def cm_poll_graduation(st, state, profile, source, read_rows):
     if state.get('_cm_graduation_owner') != profile:
         state['_cm_graduation_owner'] = profile
         state['_cm_graduation_units'] = []
+        state['_cm_unlock_units'] = []
         state.pop('_cm_graduation_checked', None)
     if not profile:
         return
@@ -8794,8 +8797,12 @@ def cm_poll_graduation(st, state, profile, source, read_rows):
         return
     units = sorted(key[5:] for key, item in items.items()
                    if key.startswith('unit:') and isinstance(item.get('record'), dict))
-    if units != state['_cm_graduation_units']:
+    # 集約アプリが「進む条件」を満たした単元の次の級に付ける鍵の解除（一度開いたら開いたまま）。
+    unlocked = sorted(key[7:] for key, item in items.items()
+                      if key.startswith('unlock:') and isinstance(item.get('record'), dict))
+    if units != state['_cm_graduation_units'] or unlocked != state.get('_cm_unlock_units', []):
         state['_cm_graduation_units'] = units
+        state['_cm_unlock_units'] = unlocked
         st.rerun()
 
 
@@ -8865,7 +8872,7 @@ def main():
     def check_graduation():
         cm_poll_graduation(st, state, profile, 'geography', lambda: cm_geography_graduation_rows(profile))
     check_graduation()
-    message = component(graduated_units=state.get('_cm_graduation_units', []), map=MAP, discovery=DISCOVERY, menus=list(LEVEL_MENUS.values()),
+    message = component(graduated_units=state.get('_cm_graduation_units', []), unlocked_units=state.get('_cm_unlock_units', []), map=MAP, discovery=DISCOVERY, menus=list(LEVEL_MENUS.values()),
         version=LEVEL_VERSION, quiz4_version=VERSION, quiz4_menus=list(MENUS.values()),
         levels=[dict(level=level, key=key, label=label, count=count) for level, key, label, count in LEVELS],
         tab_labels=TAB_LABELS, photo_bin=PHOTO_BIN_NAME, previous_version=TWO_QUESTION_VERSION, previous_menus=list(TWO_QUESTION_MENUS.values()),
