@@ -6541,6 +6541,53 @@ function sync() {
     updateConnection();
   }
 }
+// 学習の記録を、ちりのサーバー（Streamlit）を通さずにSupabaseのEdge Functionへ直接送る。
+// 終わってすぐ本体へ戻っても、ちりのサーバーとの通信が止まっても、本体の「今日やること」に反映させるため。
+// 1件ずつ独立に送るので、前の記録が送れなくても後ろの記録は止まらない。
+// 同じ記録が両方の経路で届いても、DB側は同じ回を二重に保存しない。
+let directBusy = false, directAgain = false;
+const directSkip = new Set();
+async function directFlush(reason) {
+  if (!profile || !cache || !args?.commit_url || !cache.queue.length) return;
+  if (directBusy) { directAgain = true; return; }
+  directBusy = true;
+  try {
+    for (const item of [...cache.queue]) {
+      if (directSkip.has(item.id)) continue;
+      const body = JSON.stringify({device, profile, attempt:item});
+      const started = performance.now();
+      let status = 0, result = null;
+      try {
+        const r = await fetch(args.commit_url, {method:"POST", headers:{"content-type":"application/json"},
+          body, keepalive:body.length < 60000, credentials:"omit"});
+        status = r.status;
+        result = await r.json().catch(() => null);
+      } catch (error) {
+        diagnostic("direct_save", {reason, outcome:"network", error:String(error?.name || "error").slice(0,40)});
+        break;
+      }
+      diagnostic("direct_save", {reason, outcome:result?.ok ? "saved" : "failed", code:status,
+        error:result?.ok ? null : String(result?.error || "").slice(0,40), ms:Math.round(performance.now()-started)});
+      if (result?.ok && result.attempt_id === item.id) {
+        cache.queue = cache.queue.filter(other => other.id !== item.id);
+        if (medalResult?.id === item.id && result.medal_saved) setMedalMode("saved");
+        if (hello === "retry" || hello === "invalid") hello = "linked";
+        persist();
+      } else if (status === 422 || status === 400) {
+        // 古い版の記録など、この経路で扱えない記録は、いつものサーバー経由に任せる。
+        directSkip.add(item.id);
+      } else if (status === 403) break;
+    }
+  } finally {
+    directBusy = false;
+    updateConnection();
+    if (directAgain) { directAgain = false; setTimeout(() => directFlush(reason + "_again"), 300); }
+  }
+}
+document.addEventListener("visibilitychange", () => { if (document.hidden) directFlush("hidden"); });
+window.addEventListener("pagehide", () => directFlush("pagehide"));
+// 送れていない記録が残っていれば、学習の邪魔をしないように裏でときどき送り直す。
+setInterval(() => { if (cache?.queue.some(item => !directSkip.has(item.id))) directFlush("interval"); }, 15000);
 function selectOwner(next) {
   if (cache && next === owner) return;
   if (cache) { stopTime(); persist(); }
@@ -6591,7 +6638,7 @@ function receive(event) {
       if (ack.status !== "linked" || !startAssignedCourse()) {
         if (stage === "menu") showMenu();
       }
-      if (profile) sync();
+      if (profile) { sync(); directFlush("hello"); }
     } else if (ack.status === "saved") {
       cache.queue = cache.queue.filter(item => item.id !== ack.attempt_id);
       if (medalResult?.id===ack.attempt_id && ack.medal_saved) setMedalMode("saved");
@@ -6832,6 +6879,7 @@ function nextRegionTestQuestion() {
   $("region-test-sync").hidden = false;
   persist();
   sync();
+  directFlush("finish");
   updateMedal();
   $("medal-dialog").showModal();
   readCurrent();
@@ -8406,6 +8454,7 @@ function finish(status) {
   attempt = null;
   persist();
   sync();
+  directFlush("finish");
   if (status === "completed") {
     display("result");
     updateMedal();
@@ -8826,6 +8875,7 @@ def main():
         emblem_test_menu=EMBLEM_TEST_MENU, emblem_test_version=EMBLEM_TEST_VERSION, emblem_test_count=EMBLEM_TEST_COUNT,
         build=build, age=state.get("age"), go_top=state.get("go_top", 0), hub_speech_speed=state.get("hub_speech_speed"),
         configured=configured, profile=state.get("profile"),
+        commit_url=(base.rstrip("/") + "/functions/v1/geography-learning-commit") if configured else None,
         plan_launch=bool(state.get("launch")), assignment=state.get("assignment"), ack=state.get("ack"), catalog_status=state.get("catalog_status"),
         key="geography_" + state.get("launch", "standalone")[:16], default=None)
     if isinstance(message, dict):
