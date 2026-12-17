@@ -6728,7 +6728,7 @@ function beginRegionTest(kind = "regions") {
   }
   if (regionPromptHtml === null) regionPromptHtml = $("region-test-prompt").innerHTML;
   const order = emblems
-    ? shuffled(Object.keys(args.discovery).filter(id => args.discovery[id].emblem))
+    ? cmPriorityFirst(shuffled(Object.keys(args.discovery).filter(id => args.discovery[id].emblem)), load("emblem-results") || {})
         .slice(0, args.emblem_test_count).map(key => ({key}))
     : shuffled(areas);
   regionTest = {id:uuid(), kind, started:time(), questions:[], intervals:[],
@@ -6826,6 +6826,7 @@ function answerRegionTest(key, method = "speech") {
   else wake();
   const correct = key === target;
   if (correct) regionTest.correct++;
+  if (emblemTest()) cmRecordResult("emblem-results", target, correct);
   for (const choice of $("region-test-choices").children) {
     if (choice.dataset.region === target) choice.classList.add("region-correct");
     else if (choice.dataset.region === key) choice.classList.add("region-incorrect");
@@ -7137,7 +7138,8 @@ function levelQuizQuestions() {
     for (const skill of slots) {
       const group = pool.filter(q => q.skill === skill && !chosen.includes(q.id));
       const least = Math.min(...group.map(q => counts[q.id] || 0));
-      const candidates = group.filter(q => (counts[q.id] || 0) === least);
+      const priority = cmPriorityGroup(group, counts);
+      const candidates = priority.length ? priority : group.filter(q => (counts[q.id] || 0) === least);
       chosen.push(candidates[Math.floor(Math.random() * candidates.length)].id);
     }
     for (const id of chosen) counts[id] = (counts[id] || 0) + 1;
@@ -7158,13 +7160,40 @@ function quizQuestions() {
   if (!attempt.quiz_ids) attempt.quiz_ids = chooseQuizIds(pool, skills);
   return attempt.quiz_ids.map((id, i) => pool[skills[i]].find(q => q.id === id) || pool[skills[i]][0]);
 }
+// 出題の優先（2026-12-17、ちょこまな共通）：
+// ①やったことない問題（まだ出していない・答えていない）と前回まちがえた問題を先に（その中はランダム）。
+// ②次に、正解したことはあるが正解率が低い問題（80%未満）を正解率の低い順に。③その次に、しばらく出ていない問題（最後に答えた日が古い順）。
+function cmResultEntry(value) { return value && typeof value === "object" ? value : null; }
+function cmPriorityKey(id, results, asked = true) {
+  const r = cmResultEntry(results[id]);
+  if (!asked || !r || r.last === false) return [0, Math.random()];
+  if (r.n && r.c / r.n < 0.8) return [1, r.c / r.n];
+  return [2, r.t || 0];
+}
+function cmPriorityOrder(ids, results, askedOf = () => true) {
+  const keyed = ids.map(id => [cmPriorityKey(id, results, askedOf(id)), id]);
+  return keyed.sort((a, b) => a[0][0] - b[0][0] || a[0][1] - b[0][1]).map(x => x[1]);
+}
+function cmPriorityGroup(group, counts) {
+  const results = load("quiz-results") || {};
+  const first = cmPriorityOrder(group.map(q => q.id), results, id => (counts[id] || 0) > 0)[0];
+  return group.filter(q => q.id === first);
+}
+// 県章名人も同じ順でえらぶ。
+function cmPriorityFirst(ids, results) { return cmPriorityOrder(ids, results); }
+function cmRecordResult(key, id, ok) {
+  const results = load(key) || {}, old = cmResultEntry(results[id]) || {n:0, c:0};
+  results[id] = {n:old.n + 1, c:old.c + (ok ? 1 : 0), last:ok, t:Date.now()};
+  save(key, results);
+}
 // Least-asked question first in each group (ties at random), so every landform and industry comes up.
 function chooseQuizIds(pool, skills) {
   const counts = load("quiz-counts") || {};
   const ids = skills.map(skill => {
     const group = pool[skill];
     const least = Math.min(...group.map(q => counts[q.id] || 0));
-    const candidates = group.filter(q => (counts[q.id] || 0) === least);
+    const priority = cmPriorityGroup(group, counts);
+    const candidates = priority.length ? priority : group.filter(q => (counts[q.id] || 0) === least);
     return candidates[Math.floor(Math.random() * candidates.length)].id;
   });
   for (const id of ids) counts[id] = (counts[id] || 0) + 1;
@@ -8416,6 +8445,10 @@ function answer(id, recorded, method = "speech") {
   recorded.choice = id;
   recorded.answered = time();
   recorded.input_method = method;
+  try {
+    const asked = quizQuestions()[attempt.questions.indexOf(recorded)];
+    if (asked?.id) cmRecordResult("quiz-results", asked.id, id === (asked.correct ?? "0"));
+  } catch (error) {}
   drawQuiz();
   $("next").focus();
   readCurrent();
