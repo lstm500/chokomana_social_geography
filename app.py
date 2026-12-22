@@ -1,4 +1,33 @@
 """ちょこまな・しゃかい（ちり）の Streamlit アプリ。"""
+# 2026-12-22：このファイルの教材づくり（下の全部）は、サーバーの起動中に1回だけ行う。
+# Streamlit は記録の保存などのたびに app.py を最初から実行し直すので、毎回組み立てると0.1秒前後ずつ余分にかかる。
+# app.py を差し替えたら（更新日時・サイズが変わったら）組み立て直す。画面を出す処理 main() は毎回実行する。
+def _cm_run_main_only():
+    import importlib.util
+    import sys
+    from pathlib import Path
+
+    import streamlit as st
+
+    @st.cache_resource(max_entries=1, show_spinner=False)
+    def load(stamp):
+        spec = importlib.util.spec_from_file_location('cm_app_main', __file__)
+        module = importlib.util.module_from_spec(spec)
+        sys.modules['cm_app_main'] = module
+        spec.loader.exec_module(module)
+        return module
+
+    info = Path(__file__).stat()
+    load((info.st_mtime_ns, info.st_size)).main()
+    st.stop()
+
+
+if __name__ == '__main__':
+    import sys as _cm_sys
+    import streamlit.runtime as _cm_runtime
+    if len(_cm_sys.argv) < 2 and _cm_runtime.exists():
+        _cm_run_main_only()
+
 from base64 import b64decode
 from datetime import datetime, timedelta, timezone
 import hashlib
@@ -8787,11 +8816,79 @@ def process(message, state, configured):
     return True
 
 
+def _cm_publish_page(frontend, folder, static_args=None):
+    """画面を folder に書き出す。変わらない大きな部分は別ファイルにして、ブラウザに覚えさせる（2026-12-22）。
+
+    index.html は Streamlit がキャッシュさせないので、中のプログラムは中身から名前を付けた .js に分ける。
+    static_args（教材など、いつも同じ引数）は、再描画のたびに送り直さず、画面側で受け取った引数に足す。
+    辞書どうしで名前が重なる引数は、毎回送る中身のほうを優先して1段だけ合わせる。
+    """
+    folder = Path(folder)
+    retry = ("onerror=\"try{const k='cm_asset_retry',t=Date.now();if(t-(+sessionStorage.getItem(k)||0)>20000)"
+             "{sessionStorage.setItem(k,t);location.reload()}}catch(e){}\"")
+
+    def script(name, content):
+        raw = content.encode('utf-8')
+        target = folder / f"{name}-{hashlib.sha256(raw).hexdigest()[:16]}.js"
+        if not target.exists() or target.stat().st_size != len(raw):
+            part = target.with_name(target.name + '.' + os.urandom(4).hex())
+            part.write_bytes(raw)
+            part.replace(target)
+        return f'<script charset="utf-8" src="{target.name}" {retry}></script>'
+
+    parts, position, first = [], 0, None
+    while (start := frontend.find('<script', position)) >= 0:
+        opened = frontend.index('>', start) + 1
+        closed = frontend.index('</script>', opened)
+        if first is None:
+            first = len(parts) + 1
+        parts.append(frontend[position:start])
+        body = frontend[opened:closed]
+        end = closed + len('</script>')
+        plain = frontend[start:opened] == '<script>' and len(body) > 50000
+        parts.append(script('app', body) if plain else frontend[start:end])
+        position = end
+    parts.append(frontend[position:])
+    if static_args:
+        text = json.dumps(static_args, ensure_ascii=False, separators=(',', ':'))
+        for before, after in (('\\', '\\\\'), ("'", "\\'"), ('\u2028', '\\u2028'), ('\u2029', '\\u2029')):
+            text = text.replace(before, after)
+        # いちばん先に登録するので、画面のプログラムが受け取る前に足し終わる。毎回新しい写しを渡す。
+        parts.insert(first, script('static', "(()=>{const text='" + text + """';
+addEventListener('message',event=>{
+ if(event.source!==parent||event.data?.type!=='streamlit:render'||!event.data.args)return;
+ const args=event.data.args,fixed=JSON.parse(text),plain=v=>v&&typeof v==='object'&&!Array.isArray(v);
+ for(const key in fixed)args[key]=plain(fixed[key])&&plain(args[key])?{...fixed[key],...args[key]}:fixed[key];
+});
+})();"""))
+    part = folder / ('index.html.' + os.urandom(4).hex())
+    part.write_text(''.join(parts), encoding='utf-8')
+    part.replace(folder / 'index.html')
+
+
+# いつも同じ引数（地図・県の教材・単元の一覧。約2.2MB）。画面側に1回だけ渡し、再描画のたびには送らない。
+def static_component_args():
+    return dict(map=MAP, discovery=DISCOVERY, menus=list(LEVEL_MENUS.values()),
+        version=LEVEL_VERSION, quiz4_version=VERSION, quiz4_menus=list(MENUS.values()),
+        levels=[dict(level=level, key=key, label=label, count=count) for level, key, label, count in LEVELS],
+        tab_labels=TAB_LABELS, photo_bin=PHOTO_BIN_NAME, previous_version=TWO_QUESTION_VERSION, previous_menus=list(TWO_QUESTION_MENUS.values()),
+        quiz_skills=list(QUIZ_SKILLS), legacy_version=THREE_QUESTION_VERSION,
+        legacy_menus=list(THREE_QUESTION_MENUS.values()), legacy_quiz_skills=list(THREE_QUESTION_SKILLS),
+        region_test_menu=REGION_TEST_MENU, region_test_version=REGION_TEST_VERSION,
+        emblem_test_menu=EMBLEM_TEST_MENU, emblem_test_version=EMBLEM_TEST_VERSION, emblem_test_count=EMBLEM_TEST_COUNT)
+
+
 @st.cache_resource(show_spinner=False)
-def frontend_folder(page):
+def frontend_folder(page, build):
     folder = TemporaryDirectory(prefix="chokomana_geography_")
-    (Path(folder.name) / "index.html").write_text(page, encoding="utf-8")
+    _cm_publish_page(page, folder.name, static_component_args())
     return folder
+
+
+@st.cache_resource(max_entries=1, show_spinner=False)
+def frontend_build(page):
+    static = json.dumps(static_component_args(), ensure_ascii=False)
+    return hashlib.sha256((page + static).encode("utf-8")).hexdigest()[:16]
 
 
 def cm_graduation_snapshot(rows, profile, source):
@@ -8898,21 +8995,14 @@ def main():
         # Tells the map app to return to its course menu; the current attempt stays resumable.
         if st.button("⌂ トップに戻る", key="geography_go_top", use_container_width=True):
             state["go_top"] = state.get("go_top", 0) + 1
-    build = hashlib.sha256(FRONTEND_HTML.encode("utf-8")).hexdigest()[:16]
-    component = declare_component(f"chokomana_geography_{build}", path=frontend_folder(FRONTEND_HTML).name)
+    build = frontend_build(FRONTEND_HTML)
+    component = declare_component(f"chokomana_geography_{build}", path=frontend_folder(FRONTEND_HTML, build).name)
     profile = state.get('profile') if configured else None
     @st.fragment(run_every=15)
     def check_graduation():
         cm_poll_graduation(st, state, profile, 'geography', lambda: cm_geography_graduation_rows(profile))
     check_graduation()
-    message = component(graduated_units=state.get('_cm_graduation_units', []), unlocked_units=state.get('_cm_unlock_units', []), map=MAP, discovery=DISCOVERY, menus=list(LEVEL_MENUS.values()),
-        version=LEVEL_VERSION, quiz4_version=VERSION, quiz4_menus=list(MENUS.values()),
-        levels=[dict(level=level, key=key, label=label, count=count) for level, key, label, count in LEVELS],
-        tab_labels=TAB_LABELS, photo_bin=PHOTO_BIN_NAME, previous_version=TWO_QUESTION_VERSION, previous_menus=list(TWO_QUESTION_MENUS.values()),
-        quiz_skills=list(QUIZ_SKILLS), legacy_version=THREE_QUESTION_VERSION,
-        legacy_menus=list(THREE_QUESTION_MENUS.values()), legacy_quiz_skills=list(THREE_QUESTION_SKILLS),
-        region_test_menu=REGION_TEST_MENU, region_test_version=REGION_TEST_VERSION,
-        emblem_test_menu=EMBLEM_TEST_MENU, emblem_test_version=EMBLEM_TEST_VERSION, emblem_test_count=EMBLEM_TEST_COUNT,
+    message = component(graduated_units=state.get('_cm_graduation_units', []), unlocked_units=state.get('_cm_unlock_units', []),
         build=build, age=state.get("age"), go_top=state.get("go_top", 0), hub_speech_speed=state.get("hub_speech_speed"),
         configured=configured, profile=state.get("profile"),
         commit_url=(base.rstrip("/") + "/functions/v1/geography-learning-commit") if configured else None,
