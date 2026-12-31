@@ -9492,6 +9492,327 @@ FRONTEND_HTML = _cm_cloud_tts_frontend(FRONTEND_HTML)
 FRONTEND_HTML = _cm_haste_frontend(FRONTEND_HTML)
 
 
+# ── 親への質問（2026-12-31）：「これ難しい」「これを知りたい」 ─────────────────────────
+# ほかの教科のアプリと同じボタン。クイズ・日本列島の種類・県章名人の問題の上に出し、みまもりの「親への質問」に届ける。
+# ちりは端末の連携先の表がほかのアプリと別なので、送り先は Supabase の geography-difficult（検査と保存の内容は同じ）。
+CM_DIFFICULT_JS = r"""
+function cmDifficultWidget(a){
+ const API='https://keewulninyoeylgflshb.supabase.co/functions/v1/geography-difficult';
+ let owner='',storeKey='',data={pending:[],sent:{}},flight=false,lastProof='',lastOwner='',initializing=false,identityFlight=null,messages=new Map();
+ const clean=(v,n)=>String(v??'').slice(0,n),uuid=v=>typeof v==='string'&&/^[a-f0-9-]{36}$/.test(v)?v:null;
+ const context=()=>{try{const c=a.context();return c&&c.question_id&&c.menu_id?c:null}catch{return null}};
+ const key=c=>[c.attempt_id||'',c.occurrence_id||'',c.menu_id,c.question_id].join('|');
+ function save(){localStorage.setItem(storeKey,JSON.stringify(data))}
+ function ready(){try{return /^[a-f0-9]{64}$/.test(a.proof()||'')}catch{return false}}
+ async function loadIdentity(){if(!ready()){owner='';storeKey='';lastProof='';lastOwner='';return}const proof=a.proof(),profile=String(a.owner()||'pending-device');if(!profile){owner='';storeKey='';return}if(lastProof===proof&&lastOwner===profile)return;owner='';storeKey='';initializing=true;
+  try{const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(a.source+':'+profile+':'+proof));if(!ready()||a.proof()!==proof||String(a.owner()||'pending-device')!==profile)return;
+   owner=Array.from(new Uint8Array(digest),x=>x.toString(16).padStart(2,'0')).join('');storeKey='cm_difficult_v1:'+owner;lastProof=proof;lastOwner=profile;
+   try{const old=JSON.parse(localStorage.getItem(storeKey)||'null');data=old&&Array.isArray(old.pending)&&old.sent&&typeof old.sent==='object'?old:{pending:[],sent:{}}}catch{data={pending:[],sent:{}}}
+  }finally{initializing=false}
+ }
+ async function identity(){if(identityFlight)return identityFlight;identityFlight=loadIdentity();try{return await identityFlight}finally{identityFlight=null}}
+ async function flush(){if(flight||!owner||!ready()||lastProof!==a.proof()||lastOwner!==String(a.owner()||'pending-device')||!data.pending.length||document.hidden)return;flight=true;const proof=lastProof,profile=lastOwner,own=owner,storage=storeKey,batch=data;
+  try{for(const row of [...batch.pending]){if(!ready()||a.proof()!==proof||String(a.owner()||'pending-device')!==profile||owner!==own)break;
+    const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json','X-CM-Child':proof},body:JSON.stringify({action:'child_difficult',source_app:a.source,...row.body}),signal:AbortSignal.timeout(15000)});const out=await r.json();if(!r.ok||!out.ok){row.error=r.status===401?'連携を確認できません。本体の課題から開き直してね。':(out.error||'つうしんを かくにんしてね。');try{save()}catch{}break}
+    batch.pending=batch.pending.filter(x=>x.body.request_id!==row.body.request_id);batch.sent[row.key]=true;
+    const keys=Object.keys(batch.sent);for(const k of keys.slice(0,Math.max(0,keys.length-300)))delete batch.sent[k];
+    try{localStorage.setItem(storage,JSON.stringify(batch))}catch{}
+   }
+  }catch{}finally{flight=false;draw()}
+ }
+ async function report(provided=null,kind=''){await identity();const c=provided||context();if(!c)return;if(!ready()){status('ちょこまな本体から開くと、おうちの人に知らせられるよ。');return}if(!owner){status('連携を確認しています。もういちど押してね。');return}const k=key(c)+(kind?'|'+kind:'');if(data.sent[k]||data.pending.some(x=>x.key===k))return true;
+  if(data.pending.length>=200){status('まだ おくれていない おしらせが あるよ。つうしんを かくにんしてね。');return}
+  let snapshot;try{snapshot=JSON.parse(JSON.stringify(c.snapshot||{}));if(new TextEncoder().encode(JSON.stringify(snapshot)).length>18000)throw Error()}catch{status('問題の情報を保存できませんでした。');return}
+  const body={request_id:crypto.randomUUID(),attempt_id:uuid(c.attempt_id),occurrence_id:uuid(c.occurrence_id),menu_id:clean(c.menu_id,200),question_id:clean(c.question_id,2000),category_label:clean(c.category_label||c.menu_id,200),question_label:clean(c.question_label||c.question_id,4000),snapshot:kind?{...snapshot,cm_kind:kind}:snapshot};
+  const row={key:k,body};messages.delete(messageKey());data.pending.push(row);try{save()}catch{data.pending.pop();status('端末に保存できません。保存を許可して、もう一度押してね。');return}draw();await flush();return true;
+ }
+ function messageKey(){const c=context();return String(a.owner()||'')+':'+(c?key(c):'')}
+ function status(text,remember=true){if(remember)messages.set(messageKey(),text);const n=document.querySelector('[data-cm-difficult] [role="status"]');if(n&&n.textContent!==text)n.textContent=text}
+ let stableBar=null;
+ function draw(){
+  const c=context();let host=null,active=!!c;try{active=!!(a.active?a.active():c);host=a.host(c)}catch{}
+  if(!active||!host){const removed=!!stableBar?.isConnected;stableBar?.remove();return removed}
+  if(!stableBar){
+   stableBar=document.createElement('div');stableBar.dataset.cmDifficult='';stableBar.className='cm-difficult-bar';
+   const b=document.createElement('button');b.type='button';b.className=a.buttonClass||'';b.innerHTML='これ<ruby>難<rt>むずか</rt></ruby>しい';b.setAttribute('aria-label','この問題が難しいことをおうちの人に知らせる');
+   b.onclick=()=>{const selected=context();if(selected)report(selected)};
+   const msg=document.createElement('span');msg.setAttribute('role','status');msg.setAttribute('aria-live','polite');const b2=document.createElement('button');b2.type='button';b2.className=a.buttonClass||'';b2.dataset.cmKind='know';b2.innerHTML='これを<ruby>知<rt>し</rt></ruby>りたい';b2.setAttribute('aria-label','この問題のことを知りたいとおうちの人に知らせる');b2.onclick=()=>{const selected=context();if(selected)report(selected,'know')};stableBar.append(b,b2,msg);
+  }
+  const mounted=stableBar.parentElement!==host;if(mounted)host.prepend(stableBar);
+  const k=c?key(c):'';let pending=null,sent=false;
+  for(const b of stableBar.querySelectorAll('button')){const kk=k+(b.dataset.cmKind?'|'+b.dataset.cmKind:''),p=owner&&c&&data.pending.find(x=>x.key===kk),s=owner&&c&&data.sent[kk];b.disabled=!c||!!(p||s);const pressed=s||p?'true':'false';if(b.getAttribute('aria-pressed')!==pressed)b.setAttribute('aria-pressed',pressed);if(p&&!pending)pending=p;if(s)sent=true}
+  const text=pending?(pending.error||'つながったら 自動で送るよ。'):sent?'おしらせしたよ。':!c?'問題が出たら押せるよ。':(messages.get(messageKey())||'');
+  status(text,false);return mounted;
+ }
+ const style=document.createElement('style');style.textContent=`
+ .cm-difficult-bar{box-sizing:border-box!important;display:grid!important;grid-template-columns:max-content max-content minmax(0,1fr)!important;align-items:center!important;gap:8px!important;height:52px!important;min-height:52px!important;max-height:52px!important;margin:4px 0 8px!important;flex-shrink:0!important;overflow:hidden!important;text-align:left!important}
+ .cm-difficult-bar>button{box-sizing:border-box!important;width:auto!important;min-width:0!important;max-width:100%!important;height:40px!important;min-height:40px!important;margin:0!important;padding:6px 12px!important;border:1px solid #b7c7c2!important;border-radius:10px!important;background:#f8fbfa!important;color:#28554c!important;font-family:inherit!important;font-size:14px!important;font-weight:600!important;line-height:1.3!important;white-space:nowrap!important;cursor:pointer;flex:none!important;box-shadow:none!important}
+ .cm-difficult-bar>button:disabled{opacity:.65;cursor:default}.cm-difficult-bar>button[aria-pressed=true]{border-color:#72a08b!important;background:#edf6f1!important}
+ .cm-difficult-bar>[role=status]{box-sizing:border-box!important;display:block!important;min-width:0!important;height:36px!important;max-height:36px!important;margin:0!important;padding:0!important;overflow:auto!important;font:12px/18px sans-serif!important;color:#52645d!important;overflow-wrap:anywhere!important}
+ `;document.head.append(style);
+ const refresh=()=>draw();document.addEventListener('cm:difficult-render',refresh);
+ // Render changes are handled before the browser paints, independent of identity/network timers.
+ const observer=new MutationObserver(()=>{if(draw()&&typeof a.resize==='function')a.resize()});
+ observer.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class','hidden']});
+ async function tick(){draw();await identity();draw()}
+ setInterval(tick,600);setInterval(flush,10000);window.addEventListener('online',()=>tick().then(flush));document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick().then(flush)});draw();tick().then(flush);return {report,refresh:draw};
+
+}
+
+const CM_LEVEL_TOPICS = {capital:"県庁所在地", emblem:"県章", map:"地形", industry:"産業・特産品", coast:"海・島", factory:"工業", transport:"交通", nature:"国立公園"};
+function cmDifficultContext() {
+  if (stage === "region-test" && regionTest && $("region-test-score").hidden) {
+    const last = regionTest.questions.at(-1), emblems = emblemTest();
+    if (!last) return null;
+    const menu = emblems ? args.emblem_test_menu : args.region_test_menu, pref = args.discovery[last.target];
+    return {attempt_id:regionTest.id, menu_id:menu, question_id:menu + "." + last.target,
+      category_label:"社会・地理・" + (emblems ? "県章名人" : "日本列島の種類"), question_label:emblems ? EMBLEM_TEST_PROMPT : REGION_TEST_PROMPT,
+      snapshot:{question:{question_id:menu + "." + last.target, prompt:emblems ? EMBLEM_TEST_PROMPT : REGION_TEST_PROMPT,
+        options:emblems ? last.choices.map(id => args.discovery[id].name) : Object.values(AREA_LABELS),
+        answer:emblems ? pref.name : AREA_LABELS[last.target], explanation:emblems ? pref.emblem.meaning : null}}};
+  }
+  if (stage !== "game" || attempt?.phase !== "quiz" || !attempt.questions.length) return null;
+  const q = quizQuestions()[attempt.questions.length - 1], menu = menuForVersion(attempt.menu, attempt.content_version);
+  if (!q) return null;
+  return {attempt_id:attempt.id, menu_id:attempt.menu, question_id:q.id,
+    category_label:"社会・地理・" + [info().name, CM_LEVEL_TOPICS[q.skill], levelInfo(menuLevel(menu)).label].filter(Boolean).join("・"),
+    question_label:q.prompt, snapshot:{prefecture_id:attempt.pref, content_version:attempt.content_version,
+      question:{question_id:q.id, prompt:q.prompt, options:q.options, answer:q.options[Number(q.correct)], explanation:q.explanation}}};
+}
+const cmGeographyDifficult = cmDifficultWidget({source:"geography", owner:() => profile, proof:() => profile ? device : "",
+  active:() => !window.CM_PREVIEW && (stage === "region-test" ? !!regionTest : stage === "game" && attempt?.phase === "quiz"),
+  host:() => stage === "region-test" ? $("region-test") : $("phase-quiz"), context:cmDifficultContext});
+"""
+# 読み上げの間（先へ進めないとき）も、このボタンは押せるようにする。
+CM_DIFFICULT_CSS = 'body.speech-locked #game .cm-difficult-bar,body.speech-locked #region-test .cm-difficult-bar{pointer-events:auto}body.speech-locked #game .cm-difficult-bar button,body.speech-locked #region-test .cm-difficult-bar button{opacity:1}.cm-difficult-bar rt{font-size:.55em}'
+
+# 親への質問：親と一緒に問題を開いたときの「説明」と金メダル（ほかの教科のアプリと同じもの）。
+CM_PARENT_QUESTION_JS = r"""<script>
+(function(){
+ if(!window.CM_PREVIEW||window.cmParentQuestion)return;
+ const API='https://keewulninyoeylgflshb.supabase.co/functions/v1/chokomana-parent-question';
+ const S={};
+ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const ruby=s=>esc(s).replace(/\{([^|{}]+)\|([^{}]+)\}/g,'<ruby>$1<rt>$2</rt></ruby>');
+ const plain=s=>String(s??'').replace(/\{([^|{}]+)\|[^{}]+\}/g,'$1');
+ async function call(body,ms){
+  const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(ms)});
+  const out=await r.json().catch(()=>({}));if(!r.ok||!out.ok)throw Error(out.error||'');return out}
+ function say(text){try{const u=new SpeechSynthesisUtterance(plain(text));u.lang='ja-JP';speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+ function quiet(){try{speechSynthesis.cancel()}catch(e){}}
+ let styled=false;
+ function css(){if(styled)return;styled=true;const st=document.createElement('style');st.textContent=
+  'html.cm-pq-active .cm-preview-end{display:none!important}'+
+  'html.cm-pq-active #cmPqIntro#cmPqIntro{display:block!important}'+
+  '#cmPqIntro{box-sizing:border-box;max-width:640px;margin:12px auto;padding:16px 14px;border:2px solid #e2c56d;border-radius:16px;background:#fffdf4;color:#24231f;text-align:center;font-family:inherit}'+
+  '#cmPqIntro h2{margin:0 0 8px;font-size:22px;line-height:2}'+
+  '#cmPqIntro rt,#cmPqMedals rt{font-size:.5em}'+
+  '#cmPqIntro .cm-pq-label{margin:0 0 8px;padding:8px 10px;border-radius:10px;background:#f3efe2;font-size:15px;line-height:1.6;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere}'+
+  '#cmPqIntro .cm-pq-sub{margin:0 0 10px;font-size:15px;line-height:2}'+
+  '#cmPqIntro .cm-pq-state{min-height:34px;margin:6px 0;font-size:17px;font-weight:700;line-height:2;color:#2f6c5c}'+
+  '#cmPqIntro .cm-pq-said{margin:8px 0;padding:8px 10px;border:1px solid #cfd9d5;border-radius:10px;background:#fff;text-align:left}'+
+  '#cmPqIntro .cm-pq-said small{display:block;font-size:12px;color:#52645d;line-height:2}'+
+  '#cmPqIntro .cm-pq-said p{margin:0;font-size:18px;line-height:2;overflow-wrap:anywhere}'+
+  '#cmPqIntro .cm-pq-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:10px 0 6px}'+
+  '#cmPqIntro .cm-pq-btn{box-sizing:border-box;min-height:54px;padding:8px 18px;border:2px solid #2f6c5c;border-radius:14px;background:#fff;color:#2f6c5c;font-family:inherit;font-size:18px;font-weight:700;line-height:1.8;cursor:pointer}'+
+  '#cmPqIntro .cm-pq-btn.primary{background:#2f6c5c;color:#fff}'+
+  '#cmPqIntro .cm-pq-skip{margin-top:6px;padding:6px 10px;border:0;background:none;color:#6b6b6b;font-family:inherit;font-size:13px;line-height:2;text-decoration:underline;cursor:pointer}'+
+  '#cmPqMedals{margin:14px auto 4px;text-align:center}'+
+  '#cmPqMedals .cm-pq-get{margin:0 0 8px;font-size:22px;font-weight:700;line-height:2;color:#8a5a00}'+
+  '#cmPqMedals .cm-pq-row{display:flex;gap:18px;justify-content:center;flex-wrap:wrap}'+
+  '#cmPqMedals figure{margin:0;width:132px}'+
+  '#cmPqMedals .cm-pq-medal{display:flex;flex-direction:column;align-items:center;justify-content:center;width:92px;height:92px;margin:0 auto 4px;border-radius:50%;border:4px solid #b98900;background:radial-gradient(circle at 32% 28%,#fff6c2,#f2c230 58%,#c8930a);box-shadow:0 2px 6px rgba(0,0,0,.25);color:#5b3d00}'+
+  '#cmPqMedals .cm-pq-medal ruby{font-size:40px;font-weight:700;line-height:1.1}'+
+  '#cmPqMedals .cm-pq-medal rt{font-size:12px;font-weight:400}'+
+  '#cmPqMedals figcaption{font-size:14px;line-height:2;color:#24231f}';
+  document.head.append(st)}
+ const toB64=blob=>new Promise((ok,ng)=>{const f=new FileReader();f.onload=()=>ok(String(f.result).split(',')[1]||'');f.onerror=()=>ng(Error());f.readAsDataURL(blob)});
+
+ // 問題を出す前に、説明を聞く。終わったら（説明しないで進むときも）start() を1回だけ呼ぶ。
+ async function before(id,start,opts){
+  opts=opts||{};const s=S[id]||(S[id]={});
+  const fit=()=>{try{opts.resize&&opts.resize()}catch(e){}try{window.dispatchEvent(new Event('resize'))}catch(e){}};
+  let box=null,done=false,current=null;
+  const go=()=>{if(done)return;done=true;if(current)current.cancel();quiet();if(box)box.remove();document.documentElement.classList.remove('cm-pq-active');fit();start()};
+  if(!s.info){try{s.info=await call({action:'start',id},12000)}catch(e){s.info=null}}
+  // 親への質問ではない・通信できない・「説」をもう持っている → そのまま問題へ。
+  if(!s.info||!s.info.question||(s.info.medals&&s.info.medals.explain)||s.token)return go();
+  css();
+  const know=s.info.kind==='know';
+  const Q=know?'この{問題|もんだい}で、{何|なに}を{知|し}りたい？':'この{問題|もんだい}は、どこが{難|むずか}しかった？';
+  box=document.createElement('section');box.id='cmPqIntro';box.dataset.cmText='off';
+  box.innerHTML='<h2>'+ruby(Q)+'</h2><p class="cm-pq-label"></p>'+
+   '<p class="cm-pq-sub">'+ruby('{声|こえ}で{教|おし}えてね。うまく{説明|せつめい}できたら、{金|きん}メダルを1つもらえるよ。')+'</p>'+
+   '<div class="cm-pq-state" role="status" aria-live="polite"></div><div class="cm-pq-said" hidden></div><div class="cm-pq-actions"></div>'+
+   '<button type="button" class="cm-pq-skip">'+ruby('{説明|せつめい}しないで{問題|もんだい}へ')+'</button>';
+  box.querySelector('.cm-pq-label').textContent=String(s.info.label||'');
+  box.querySelector('.cm-pq-skip').onclick=go;
+  try{(opts.mount||(c=>document.body.prepend(c)))(box)}catch(e){document.body.prepend(box)}
+  document.documentElement.classList.add('cm-pq-active');
+  const state=box.querySelector('.cm-pq-state'),said=box.querySelector('.cm-pq-said'),actions=box.querySelector('.cm-pq-actions');
+  const button=(text,fn,cls)=>{const b=document.createElement('button');b.type='button';b.className='cm-pq-btn'+(cls?' '+cls:'');b.innerHTML=ruby(text);b.onclick=fn;return b};
+  const show=(lines,buttons)=>{state.innerHTML=[].concat(lines).filter(Boolean).map(ruby).join('<br>');actions.replaceChildren(...buttons);fit()};
+  const talk=()=>button('🎤 {話|はな}す',record,'primary'),again=()=>button('🎤 もう{一度|いちど}{話|はな}す',record,'primary'),next=cls=>button('{問題|もんだい}へ{進|すす}む',go,cls);
+  const idle=()=>show('',[talk(),button('🔊 もう{一度|いちど}{聞|き}く',()=>say(Q))]);
+
+  async function judge(blob){
+   show('{考|かんが}えているよ…（{声|こえ}を{文字|もじ}にしているよ）',[]);
+   let out;
+   try{out=await call({action:'judge',id,audio:await toB64(blob),mime:blob.type||''},70000)}
+   catch(e){if(done)return;return show(e&&e.message?e.message:'うまく{聞|き}き{取|と}れなかったよ。もう{一度|いちど}{話|はな}してね。',[again(),next()])}
+   if(done)return;
+   if(!out.heard)return show('{声|こえ}が{聞|き}こえなかったよ。もう{一度|いちど}{話|はな}してね。',[again(),next()]);
+   said.hidden=false;said.innerHTML='<small>'+ruby('きみの{説明|せつめい}')+'</small><p>'+ruby(out.transcript||'')+'</p>';
+   if(out.explained){
+    s.token=out.token||null;say((out.reply||'')+'　よく説明できたね。');
+    show(['⭕ '+(out.reply||'よく{説明|せつめい}できたね！'),'{問題|もんだい}が{終|お}わったら「{説|せつ}」の{金|きん}メダルをもらえるよ。'],[next('primary')]);
+   }else{
+    say(out.reply||'もう少しくわしく教えてね。');
+    show([out.reply||'もう{少|すこ}しくわしく{教|おし}えてね。'],[again(),next()]);
+   }
+  }
+
+  async function record(){
+   if(current)return;quiet();
+   const MR=window.MediaRecorder;
+   if(!MR||!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return show('この{画面|がめん}ではマイクを{使|つか}えないよ。',[next('primary')]);
+   let stream;
+   // マイクの音声処理（エコー除去・雑音除去・自動音量調整）は使わない（ほかの録音と同じ設定）。
+   try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})}
+   catch(e){return show('マイクを{使|つか}えなかったよ。マイクを{許可|きょか}してから、もう{一度|いちど}{押|お}してね。',[talk(),next()])}
+   if(done){stream.getTracks().forEach(t=>t.stop());return}
+   const type=['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg;codecs=opus'].find(t=>{try{return MR.isTypeSupported(t)}catch(e){return false}})||'';
+   let rec;
+   try{rec=new MR(stream,type?{mimeType:type,audioBitsPerSecond:32000}:undefined)}
+   catch(e){stream.getTracks().forEach(t=>t.stop());return show('{録音|ろくおん}を{始|はじ}められなかったよ。',[talk(),next()])}
+   const chunks=[];let voiced=false,ended=false,cancelled=false,ctx=null,frame=0,timer=0;
+   const stop=manual=>{if(ended)return;ended=true;if(manual)voiced=true;clearTimeout(timer);cancelAnimationFrame(frame);try{rec.stop()}catch(e){}};
+   rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+   rec.onstop=()=>{stream.getTracks().forEach(t=>t.stop());try{ctx&&ctx.close()}catch(e){}current=null;
+    if(cancelled||done)return;
+    if(!voiced||!chunks.length)return show('{声|こえ}が{聞|き}こえなかったよ。もう{一度|いちど}{話|はな}してね。',[again(),next()]);
+    judge(new Blob(chunks,{type:rec.mimeType||type||'audio/webm'}))};
+   // 話し終わったら自動で止める：声が出たあと、静かな時間が1.8秒つづいたら終わり。
+   try{
+    ctx=new (window.AudioContext||window.webkitAudioContext)();
+    const an=ctx.createAnalyser();an.fftSize=1024;ctx.createMediaStreamSource(stream).connect(an);
+    const buf=new Float32Array(an.fftSize);let floor=0,n=0,quietAt=0;const t0=performance.now();
+    const tick=()=>{if(ended)return;an.getFloatTimeDomainData(buf);let sum=0;for(let i=0;i<buf.length;i++)sum+=buf[i]*buf[i];
+     const rms=Math.sqrt(sum/buf.length),now=performance.now();
+     if(now-t0<400){floor=(floor*n+rms)/(n+1);n++}
+     else if(rms>Math.max(.006,floor*3)){voiced=true;quietAt=0}
+     else if(voiced){quietAt=quietAt||now;if(now-quietAt>1800)return stop(false)}
+     else if(now-t0>10000)return stop(false);
+     frame=requestAnimationFrame(tick)};
+    tick();
+   }catch(e){voiced=true}
+   try{rec.start()}catch(e){stream.getTracks().forEach(t=>t.stop());try{ctx&&ctx.close()}catch(e2){}return show('{録音|ろくおん}を{始|はじ}められなかったよ。',[talk(),next()])}
+   timer=setTimeout(()=>stop(false),25000);
+   current={cancel(){cancelled=true;stop(false)}};
+   show(['{聞|き}いているよ…','{話|はな}し{終|お}わると、{自動|じどう}で{止|と}まるよ。'],[button('{話|はな}し{終|お}わった',()=>stop(true),'primary')]);
+  }
+  idle();say(Q);
+ }
+
+ // 問題が終わったとき：金メダルをわたして、終わりの画面（.cm-preview-end）に見せる。
+ async function after(id,opts){
+  opts=opts||{};const s=S[id]||(S[id]={});
+  if(s.info&&!s.info.question)return;
+  const draw=()=>{const host=document.querySelector('.cm-preview-end');if(!host||!s.result)return;
+   const old=host.querySelector('#cmPqMedals');if(old)old.remove();
+   const got=s.result.awarded||[];if(!got.length)return;css();
+   const d=document.createElement('div');d.id='cmPqMedals';d.dataset.cmText='off';
+   d.innerHTML='<p class="cm-pq-get">'+ruby('{金|きん}メダルを '+got.length+'つ ゲット！')+'</p><div class="cm-pq-row">'+
+    got.map(m=>'<figure><span class="cm-pq-medal"><ruby>'+esc(m.char)+'<rt>'+esc(m.reading)+'</rt></ruby></span><figcaption>'+
+     ruby(m.key==='explain'?'うまく{説明|せつめい}できた':'{親|おや}に{質問|しつもん}できた')+'</figcaption></figure>').join('')+'</div>';
+   host.append(d);try{opts.resize&&opts.resize()}catch(e){}try{window.dispatchEvent(new Event('resize'))}catch(e){}};
+  if(s.result)return draw();
+  if(s.finishing)return;s.finishing=true;
+  try{s.result=await call({action:'finish',id,token:s.token||null},15000)}catch(e){s.finishing=false;return}
+  if((s.result.awarded||[]).length)say('金メダルを'+s.result.awarded.length+'つゲット！');
+  draw();
+ }
+ window.cmParentQuestion={before,after};
+})();
+</script>"""
+
+CM_PREVIEW_HEAD_JS = r"""<script>
+// 確認モード（みまもりの「むずかしい」から開いたとき）。この画面では端末にも記録を残さない。
+(function(){const re=/[?&]cm_preview=[0-9a-fA-F-]{36}(?:&|#|$)/;let on=false;try{on=re.test(window.parent.location.search)}catch(e){}try{on=on||re.test(document.referrer||'')}catch(e){}
+ window.CM_PREVIEW=on;if(!on)return;
+ function mem(){const m=new Map();return{get length(){return m.size},key(i){return Array.from(m.keys())[i]??null},getItem(k){k=String(k);return m.has(k)?m.get(k):null},setItem(k,v){m.set(String(k),String(v))},removeItem(k){m.delete(String(k))},clear(){m.clear()}}}
+ const ls=mem(),ss=mem();
+ try{Object.defineProperty(window,'localStorage',{value:ls,configurable:true});Object.defineProperty(window,'sessionStorage',{value:ss,configurable:true});Object.defineProperty(window,'indexedDB',{value:undefined,configurable:true})}catch(e){}
+ window.CM_PREVIEW_SAFE=window.localStorage===ls;
+})();
+</script>"""
+
+GEOGRAPHY_PREVIEW_JS = r"""<style>.cm-preview-banner{position:sticky;top:0;z-index:1300;background:#fff1c9;color:#6b4b00;border-bottom:1px solid #e2c56d;padding:6px 12px;font-size:14px;font-weight:700;text-align:center}.cm-preview-banner rt,.cm-preview-end rt{font-size:.55em}.cm-preview .sync,.cm-preview #menu,.cm-preview #quit,.cm-preview #region-test-back,.cm-preview #course,.cm-preview #count,.cm-preview #region-test-count{display:none!important}.cm-preview.cm-pq-active #game,.cm-preview.cm-pq-active #region-test{display:none!important}.cm-preview-end{text-align:center;padding:24px 8px}.cm-preview-end h2{line-height:2.1}</style>
+<script>
+(function(){
+ if(!window.CM_PREVIEW)return;
+ document.documentElement.classList.add('cm-preview');
+ let item=null,state='';
+ const ruby=s=>String(s).replace(/\{([^|{}]+)\|([^{}]+)\}/g,'<ruby>$1<rt>$2</rt></ruby>');
+ const banner=document.createElement('div');banner.className='cm-preview-banner';banner.setAttribute('role','status');
+ banner.innerHTML=ruby('{確認|かくにん}モード：この{問題|もんだい}は{記録|きろく}されません');document.body.prepend(banner);
+ const end=document.createElement('section');end.className='cm-preview-end';end.hidden=true;banner.after(end);
+ function panel(text,retry){for(const name of ['game','region-test','result'])$(name).hidden=true;end.hidden=false;
+  end.innerHTML='<h2>'+ruby(text)+'</h2>'+(retry?'<button type="button">'+ruby('もう{一度|いちど} この{問題|もんだい}')+'</button>':'');
+  const b=end.querySelector('button');if(b)b.onclick=()=>{state='';run()}}
+ // 記録・送信をしない。
+ persist=function(){};sync=function(){};directFlush=async function(){};
+ function done(ok){state='done';stopTime();cancelSpeech();panel((ok?'{正解|せいかい}！':'{残念|ざんねん}…')+'<br>{確認|かくにん}が{終|お}わりました（{記録|きろく}はされていません）。',true);
+  attempt=null;regionTest=null;window.cmParentQuestion?.after(item.id)}
+ function open(){
+  const id=item.question_id,tests=[[args.region_test_menu,'regions'],[args.emblem_test_menu,'emblems']].find(([menu])=>id.startsWith(menu+'.'));
+  end.hidden=true;
+  if(tests){const key=id.slice(tests[0].length+1);if(tests[1]==='emblems'?!args.discovery[key]?.emblem:!AREA_LABELS[key])return false;
+   const areas=[...menus.values()].filter(menu=>menu.region!=='all').flatMap(courseAreas);
+   const target=tests[1]==='emblems'?{key}:areas.find(area=>area.key===key);if(!target)return false;
+   const first=drawRegionTestQuestion;
+   drawRegionTestQuestion=function(){drawRegionTestQuestion=first;regionTest.order=[target];first()};
+   beginRegionTest(tests[1]);return true}
+  const pref=Object.keys(args.discovery).find(key=>{const d=args.discovery[key];return d.level_pool.some(q=>(q.ref||q.id)===id)});
+  if(!pref)return false;
+  const own=menus.get(item.menu_id),menu=own&&own.prefectures.includes(pref)?own:[...menus.values()].filter(m=>m.prefectures.includes(pref)).sort((x,y)=>menuLevel(y)-menuLevel(x))[0];
+  attempt={id:uuid(),menu:menu.menu_id,pref,started:time(),content_version:args.version,area:null,phase:'quiz',actions:[],intervals:[],questions:[],quiz_ids:[id],assignment:null};
+  if(!quizQuestions()[0]){attempt=null;return false}
+  nextQuestion();return true}
+ function run(){
+  if(state||!item)return;
+  if(!window.CM_PREVIEW_SAFE)return panel('この{画面|がめん}では{確認|かくにん}モードを{使|つか}えません。',false);
+  state='intro';
+  const go=()=>{state='open';if(!item.found||!open()){state='none';panel('この{問題|もんだい}は{見|み}つかりませんでした。',false)}};
+  if(!item.found||!window.cmParentQuestion)return go();
+  cmParentQuestion.before(item.id,go,{mount:c=>banner.after(c)})}
+ // 1問で終わる。
+ $('next').onclick=()=>{const q=quizQuestions()[0];done(attempt.questions.at(-1).choice===(q.correct??'0'))};
+ $('region-test-next').onclick=()=>done(regionTest.answer===regionTest.order[0].key);
+ const label=()=>{for(const id of ['next','region-test-next'])if($(id).textContent!=='おわる')$(id).textContent='おわる'};
+ new MutationObserver(label).observe($('game'),{childList:true,subtree:true});new MutationObserver(label).observe($('region-test'),{childList:true,subtree:true});label();
+ addEventListener('message',event=>{if(event.source!==parent||event.data?.type!=='streamlit:render')return;
+  const next=event.data.args?.preview_question;if(next&&item?.id!==next.id){item=next;state=''}setTimeout(run,0)});
+})();
+</script>"""
+
+
+def _geography_question_frontend(frontend):
+    """「これ難しい」「これを知りたい」と、みまもりから開いた1問を記録せずに解く確認モードを加える。"""
+    for old, new in (
+        ('<meta charset="utf-8">', '<meta charset="utf-8">' + CM_PREVIEW_HEAD_JS + CM_PARENT_QUESTION_JS),
+        ('</style></head>', CM_DIFFICULT_CSS + '</style></head>'),
+        ('post("componentReady",{apiVersion:1});\n', CM_DIFFICULT_JS + 'post("componentReady",{apiVersion:1});\n'),
+    ):
+        assert frontend.count(old) == 1, 'parent question anchor: ' + old[:40]
+        frontend = frontend.replace(old, new, 1)
+    end = frontend.rindex('</body>')
+    return frontend[:end] + GEOGRAPHY_PREVIEW_JS + frontend[end:]
+
+
+FRONTEND_HTML = _geography_question_frontend(FRONTEND_HTML)
+
+
 def _cm_publish_page(frontend, folder, static_args=None):
     """画面を folder に書き出す。変わらない大きな部分は別ファイルにして、ブラウザに覚えさせる（2026-12-22）。
 
@@ -9633,6 +9954,33 @@ def hub_return_url():
     return urlunsplit(parts._replace(query=urlencode(query)))
 
 
+def cm_preview_row(raw, configured):
+    """みまもりの「親への質問」から ?cm_preview=<その記録のID> で開かれたときの問題。"""
+    raw = str(raw or "").strip().lower()
+    if not re.fullmatch(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}", raw):
+        return None
+    cached = st.session_state.get("cm_preview_row")
+    if isinstance(cached, dict) and cached.get("id") == raw:
+        return cached
+    row = {"id": raw, "found": False}
+    if not configured:
+        return row
+    key = setting("SUPABASE_SERVICE_ROLE_KEY") or setting("SUPABASE_SECRET_KEY")
+    headers = {"apikey": key}
+    if not key.startswith("sb_secret_"):
+        headers["Authorization"] = "Bearer " + key
+    params = urlencode({"id": "eq." + raw, "source_app": "eq." + SOURCE, "select": "question_id,menu_id", "limit": "1"})
+    try:
+        with urlopen(Request(setting("SUPABASE_URL").rstrip("/") + "/rest/v1/cm_watch_difficulties?" + params, headers=headers), timeout=8) as response:
+            data = json.load(response)
+    except (OSError, ValueError):
+        return row
+    if data:
+        row.update(question_id=data[0]["question_id"], menu_id=data[0]["menu_id"], found=True)
+    st.session_state["cm_preview_row"] = row
+    return row
+
+
 def main():
     st.set_page_config(page_title="ちょこまな｜しゃかい・ちり", page_icon="🗾", layout="wide",
                        initial_sidebar_state="collapsed")
@@ -9650,6 +9998,16 @@ def main():
         state["hub_speech_speed"] = int(hub_speed)
     base = setting("SUPABASE_URL")
     configured = https(base) and bool(setting("SUPABASE_SERVICE_ROLE_KEY") or setting("SUPABASE_SECRET_KEY"))
+    preview = cm_preview_row(st.query_params.get("cm_preview"), configured)
+    if preview:
+        # 確認モード：学習者の確認・記録の保存を行わず、1問だけ解く。画面からの保存の依頼は受け付けない。
+        build = frontend_build(FRONTEND_HTML)
+        component = declare_component(f"chokomana_geography_{build}", path=frontend_folder(FRONTEND_HTML, build).name)
+        component(graduated_units=[], unlocked_units=[], build=build, age=None, go_top=0, hub_speech_speed=None,
+                  cm_tts=cm_tts_config(base, setting("SUPABASE_SERVICE_ROLE_KEY") or setting("SUPABASE_SECRET_KEY")) if configured else None,
+                  cm_haste=None, configured=False, profile=None, commit_url=None, plan_launch=False, assignment=None, ack=None,
+                  catalog_status=None, preview_question=preview, key="geography_preview", default=None)
+        return
     if configured and state.get("catalog_checked") != CATALOG_REVISION:
         state["catalog_checked"] = CATALOG_REVISION
         start = perf_counter()
