@@ -6290,9 +6290,28 @@ for _level, _keys in SYMBOL_LEVELS.items():
 assert sorted(SYMBOLS) == sorted(key for keys in SYMBOL_LEVELS.values() for key in keys.split())
 SYMBOLS["museum"].update(name="{博物館|はくぶつかん}・{美術館|びじゅつかん}", reading="はくぶつかん、びじゅつかん")
 SYMBOLS["gyokou"]["forms"] += "、港（漁港）"
-SYMBOL_LEVEL_LABELS = {1: "初級", 2: "中級", 3: "上級"}
+# 名人：一覧だけにあった残りの記号（線や面の記号など）。出題は全部の記号。
+# ヒントは、なかま（道路・鉄道など）を伝える。まちがいの選択肢は、同じなかまの記号から選ぶ。
+_GROUP_TITLES = dict(SYMBOL_GROUPS)
+for _key, _extra in SYMBOL_EXTRAS.items():
+    _plain = re.sub(r"\{([^|{}]+)\|[^{}]+\}", r"\1", _extra["name"])
+    _same = [key for key, item in SYMBOL_EXTRAS.items() if item["group"] == _extra["group"] and key != _key][:3]
+    SYMBOLS[_key] = dict(step=4, group=_extra["group"], name=_extra["name"], reading=_extra["reading"],
+                         forms="、".join(dict.fromkeys([_plain, re.sub(r"（.*?）", "", _plain), _extra["reading"]])),
+                         near="、".join(_same), hint=_GROUP_TITLES[_extra["group"]] + "のなかまの{記号|きごう}だよ。{形|かたち}と{色|いろ}をよく{見|み}てね。",
+                         origin=_extra["origin"], svg=_extra["svg"], picture=None)
+# 声で答えるとき、ほかの記号と同じ言い方になるもの（「駅」など）は、名人の記号の言い方から外す。
+_SAID = {}
+for _item in SYMBOLS.values():
+    for _form in _item["forms"].split("、"):
+        _SAID[_form] = _SAID.get(_form, 0) + 1
+for _key in SYMBOL_EXTRAS:
+    SYMBOLS[_key]["forms"] = "、".join(form for form in SYMBOLS[_key]["forms"].split("、") if _SAID[form] == 1) or SYMBOLS[_key]["reading"]
+SYMBOL_EXTRAS.clear()
+SYMBOL_LEVEL_LABELS = {1: "初級", 2: "中級", 3: "上級", 4: "名人"}
 # 級ごとのメニュー。初級は前からあるメニューのまま。
-SYMBOL_TEST_MENUS = {1: SYMBOL_TEST_MENU, 2: "geography.symbols.intermediate", 3: "geography.symbols.advanced"}
+SYMBOL_TEST_MENUS = {1: SYMBOL_TEST_MENU, 2: "geography.symbols.intermediate", 3: "geography.symbols.advanced",
+                     4: "geography.symbols.master"}
 SYMBOL_PREVIOUS_VERSION = SYMBOL_TEST_VERSION
 SYMBOL_TEST_VERSION = "geography-symbols-2"
 
@@ -7343,19 +7362,32 @@ function symbolLevelOpen(level) {
 function symbolMenu(level = symbolLevel()) { return args.symbol_test_menus[String(level)]; }
 function renderSymbolStarts() {
   for (const box of document.querySelectorAll(".symbol-level-starts")) {
-    box.replaceChildren(...[1, 2, 3].map(level => {
+    box.replaceChildren(...[1, 2, 3, 4].map(level => {
       const open = symbolLevelOpen(level), button = document.createElement("button");
       button.type = "button";
       if (level > 1) button.className = "secondary";
       button.innerHTML = (open ? "" : "🔒 ") + args.symbol_level_labels[level] + "（" + symbolPool(level).length + "{個|こ}）・5{問|もん}にチャレンジ".replace(/\{([^|{}]+)\|([^{}]+)\}/g, "<ruby>$1<rt>$2</rt></ruby>");
       button.disabled = !open;
-      button.onclick = () => {
-        cancelSpeech();
-        beginRegionTest("symbols", level);
-        $("region-test").scrollIntoView({block:"start"});
-      };
+      // まず、その級の出題範囲の一覧を見せる。チャレンジはそこから始める。
+      button.onclick = () => { cancelSpeech(); showSymbolList(level); };
       return button;
     }));
+  }
+}
+function renderSymbolRangeStart(level) {
+  for (const box of document.querySelectorAll(".symbol-level-starts")) {
+    const start = document.createElement("button"), back = document.createElement("button");
+    start.type = back.type = "button";
+    start.innerHTML = markRuby("この{記号|きごう}から5{問|もん}にチャレンジ");
+    start.onclick = () => {
+      cancelSpeech();
+      beginRegionTest("symbols", level);
+      $("region-test").scrollIntoView({block:"start"});
+    };
+    back.className = "secondary";
+    back.innerHTML = markRuby("{地図|ちず}{記号|きごう}の{一覧|いちらん}に{戻|もど}る");
+    back.onclick = () => { cancelSpeech(); showSymbolList(); };
+    box.replaceChildren(start, back);
   }
 }
 // 地図記号の一覧。チャレンジの前に見て、押した記号の絵と説明を読み上げる。
@@ -7379,8 +7411,13 @@ function toggleSymbolDetail(key, button) {
   button.after(detail);
   readSymbolListItem();
 }
-function showSymbolList() {
+// range を渡すと、その級の出題範囲（初級＝初級、中級＝初級＋中級、上級＝全部）だけを見せる。
+let symbolListTitle = null;
+function showSymbolList(range = null) {
   symbolListKey = null;
+  if (symbolListTitle === null) symbolListTitle = $("symbol-list-title").innerHTML;
+  $("symbol-list-title").innerHTML = range ? markRuby(args.symbol_level_labels[range] + "の{出題|しゅつだい}{範囲|はんい}（" +
+    symbolPool(range).length + "{個|こ}）") : symbolListTitle;
   const grid = entries => {
     const box = document.createElement("div");
     box.className = "symbol-grid";
@@ -7395,26 +7432,25 @@ function showSymbolList() {
     return box;
   };
   const lockNotes = {2:"{初級|しょきゅう}の{記号|きごう}が{全部|ぜんぶ}できたら、{中級|ちゅうきゅう}のチャレンジが{開|ひら}くよ",
-    3:"{中級|ちゅうきゅう}までの{記号|きごう}が{全部|ぜんぶ}できたら、{上級|じょうきゅう}のチャレンジが{開|ひら}くよ"};
-  const steps = [1, 2, 3].flatMap(level => {
+    3:"{中級|ちゅうきゅう}までの{記号|きごう}が{全部|ぜんぶ}できたら、{上級|じょうきゅう}のチャレンジが{開|ひら}くよ",
+    4:"{上級|じょうきゅう}までの{記号|きごう}が{全部|ぜんぶ}できたら、{名人|めいじん}のチャレンジが{開|ひら}くよ"};
+  const steps = [1, 2, 3, 4].filter(level => !range || level <= range).flatMap(level => {
     const entries = Object.entries(args.symbols).filter(([, item]) => item.step === level);
     const heading = document.createElement("h3");
     heading.innerHTML = markRuby(args.symbol_level_labels[level]) + `（${entries.length}）` +
-      (symbolLevelOpen(level) ? "" : "<small>🔒 " + markRuby(lockNotes[level]) + "</small>");
-    return [heading, grid(entries)];
+      (range || symbolLevelOpen(level) ? "" : "<small>🔒 " + markRuby(lockNotes[level]) + "</small>");
+    if (level < 4) return [heading, grid(entries)];
+    // 名人の記号は数が多いので、なかまの名前を押すと開く。
+    return [heading, ...args.symbol_groups.map(([group, title]) => {
+      const members = entries.filter(([, item]) => item.group === group);
+      const box = document.createElement("details"), label = document.createElement("summary");
+      label.innerHTML = markRuby(title) + `（${members.length}）`;
+      box.append(label, grid(members));
+      return box;
+    }).filter(box => box.querySelector("button"))];
   });
-  // 線や面で表す記号など。数が多いので、なかまの名前を押すと開く。
-  const more = document.createElement("h3");
-  more.innerHTML = markRuby("ほかの{記号|きごう}") + "<small>" + markRuby("{見|み}るだけだよ。チャレンジには{出|で}ないよ") + "</small>";
-  const groups = args.symbol_groups.map(([group, title]) => {
-    const entries = Object.entries(args.symbol_extras).filter(([, item]) => item.group === group);
-    const box = document.createElement("details"), label = document.createElement("summary");
-    label.innerHTML = markRuby(title) + `（${entries.length}）`;
-    box.append(label, grid(entries));
-    return box;
-  });
-  $("symbol-list-groups").replaceChildren(...steps, more, ...groups);
-  renderSymbolStarts();
+  $("symbol-list-groups").replaceChildren(...steps);
+  if (range) renderSymbolRangeStart(range); else renderSymbolStarts();
   display("symbol-list");
   $("symbol-list-title").focus({preventScroll:true});
   $("symbol-list").scrollIntoView({block:"start"});
@@ -9357,7 +9393,7 @@ $("zoom").onclick = () => {
 $("age").onchange = () => { cache.age = Number($("age").value); persist(); showMenu(); };
 $("region-test-start").onclick = () => beginRegionTest("regions");
 $("emblem-test-start").onclick = () => beginRegionTest("emblems");
-$("symbol-test-start").onclick = showSymbolList;
+$("symbol-test-start").onclick = () => showSymbolList();
 for (const button of document.querySelectorAll(".symbol-list-back")) button.onclick = showMenu;
 $("emblem-test-hint").onclick = showEmblemHint;
 $("region-test-mic").onclick = listenForQuizAnswer;
@@ -10535,7 +10571,7 @@ GEOGRAPHY_PREVIEW_JS = r"""<style>.cm-preview-banner{position:sticky;top:0;z-ind
  function done(ok){state='done';stopTime();cancelSpeech();panel((ok?'{正解|せいかい}！':'{残念|ざんねん}…')+'<br>{確認|かくにん}が{終|お}わりました（{記録|きろく}はされていません）。',true);
   attempt=null;regionTest=null;window.cmParentQuestion?.after(item.id)}
  function open(){
-  const id=item.question_id,tests=[[args.region_test_menu,'regions'],[args.emblem_test_menu,'emblems'],...[1,2,3].map(level=>[args.symbol_test_menus[level],'symbols',level])].find(([menu])=>id.startsWith(menu+'.'));
+  const id=item.question_id,tests=[[args.region_test_menu,'regions'],[args.emblem_test_menu,'emblems'],...[1,2,3,4].map(level=>[args.symbol_test_menus[level],'symbols',level])].find(([menu])=>id.startsWith(menu+'.'));
   end.hidden=true;
   if(tests){const key=id.slice(tests[0].length+1);if(tests[1]==='symbols'?!args.symbols[key]:tests[1]==='emblems'?!args.discovery[key]?.emblem:!AREA_LABELS[key])return false;
    const areas=[...menus.values()].filter(menu=>menu.region!=='all').flatMap(courseAreas);
