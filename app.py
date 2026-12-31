@@ -6214,6 +6214,88 @@ SYMBOL_EXTRAS = {row[0]: dict(zip(("group", "name", "reading", "origin", "svg"),
 )}
 
 
+# ── 地図記号名人の級（2027-01-01） ──
+# 初級：社会コアプラス（地理編 p.13〜15）に出てくる33個。中級・上級：ほかの記号から、教科書やテストでよく見るものを選んだ。
+# 出題は、中級＝初級＋中級、上級＝全部。
+_GEAR = "".join(f'<path d="M50 30V12" transform="rotate({turn} 50 50)"/>' for turn in range(0, 360, 45))
+SYMBOLS.update({row[0]: dict(zip(("step", "name", "reading", "forms", "near", "hint", "origin", "svg", "picture"), row[1:])) for row in (
+    ("factory", 1, "{工場|こうじょう}", "こうじょう", "工場、こうば、工業", "hatsuden、onsen",
+     "{機械|きかい}の{歯車|はぐるま}の{形|かたち}だよ。ものをつくるところは、どこかな？",
+     "{機械|きかい}の{歯車|はぐるま}の{形|かたち}からできた{記号|きごう}です。2013{年|ねん}からの{国|くに}の{地形図|ちけいず}（2{万|まん}5{千分|せんぶん}の1）では{使|つか}われていませんが、テストにはよく{出|で}ます。",
+     _symbol_svg('<circle cx="50" cy="50" r="21"/>' + _GEAR, 7),
+     _symbol_picture('<path d="M8 92V46L30 58V46L52 58V46L74 58V20H90V92Z" fill="#b9c3cc" stroke="#6d7b88" stroke-width="3"/><path d="M78 20V8H86V20" fill="#6d7b88"/><rect x="18" y="70" width="12" height="12" fill="#fff"/><rect x="40" y="70" width="12" height="12" fill="#fff"/><rect x="62" y="70" width="12" height="12" fill="#fff"/>')),
+    ("kuwa", 1, "{桑畑|くわばたけ}", "くわばたけ", "桑畑、くわばたけ、桑、くわ、くわばた", "kaju、cha",
+     "{桑|くわ}の{木|き}を{横|よこ}から{見|み}た{形|かたち}だよ。カイコのえさになる{葉|は}を{育|そだ}てる{畑|はたけ}は、{何|なに}かな？",
+     "{桑|くわ}の{木|き}を{横|よこ}から{見|み}た{形|かたち}の{記号|きごう}です。{桑|くわ}の{葉|は}はカイコのえさで、カイコのまゆから{絹|きぬ}の{糸|いと}をつくります。2013{年|ねん}からの{国|くに}の{地形図|ちけいず}では{使|つか}われていませんが、テストにはよく{出|で}ます。",
+     _symbol_svg('<path d="M50 92V42M50 42L24 12M50 42L76 24M50 92H74"/>', 8),
+     _symbol_picture('<path d="M50 94V50" stroke="#8a5a2b" stroke-width="8"/><g fill="#5f9c4a" stroke="#3f6f31" stroke-width="3"><path d="M50 50C20 54 10 30 24 14C40 18 50 32 50 50Z"/><path d="M50 50C76 54 92 34 80 18C62 20 50 34 50 50Z"/></g><path d="M30 80Q40 72 50 80Q60 88 70 80" fill="none" stroke="#f2f2e8" stroke-width="7"/>')),
+    ("airport", 1, "{空港|くうこう}", "くうこう", "空港、くうこう、飛行場、ひこうじょう", "factory、gyokou",
+     "{飛行機|ひこうき}の{形|かたち}だよ。{飛行機|ひこうき}が{飛|と}び{立|た}つところは、どこかな？",
+     "{飛行機|ひこうき}の{形|かたち}の{記号|きごう}です。{飛行機|ひこうき}が{発着|はっちゃく}するところです。",
+     '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M46 8h8v30l38 10v10L54 52v26l14 8v6H32v-6l14-8V52L8 58V48l38-10Z" fill="#231815"/></svg>',
+     _symbol_picture('<path d="M0 84H100" stroke="#8a96a3" stroke-width="10"/><path d="M14 54L44 46L70 30Q84 24 88 30Q86 38 74 42L58 50L64 64L56 66L46 54L24 60Z" fill="#e8eef4" stroke="#4d6a86" stroke-width="3"/>')),
+)})
+# 線でかく記号のうち、チャレンジにも出すもの。キーは一覧のキーのまま。名前・言い方・似ている記号・ヒント。
+for _key, _level, _name, _forms, _near, _hint in (
+    ("jr_single", 1, "JR{線|せん}", "JR線、JR、ジェイアール、じぇいあーる、じぇいあーるせん", "rail_single、subway",
+     "{白|しろ}と{黒|くろ}が{交互|こうご}にならぶ{線|せん}だよ。{全国|ぜんこく}を{走|はし}る、JRの{会社|かいしゃ}の{鉄道|てつどう}は？"),
+    ("rail_single", 1, "{私鉄|してつ}（JR{以外|いがい}の{鉄道|てつどう}）", "私鉄、してつ、JR以外、JRいがい、JR以外の鉄道", "jr_single、subway",
+     "{線|せん}に{短|みじか}い{横|よこ}の{線|せん}がたくさんついているね。JRではない{会社|かいしゃ}の{鉄道|てつどう}は？"),
+    ("station_jr", 1, "{駅|えき}", "駅、えき", "rail_tunnel、road_bridge",
+     "{線路|せんろ}のとちゅうに{白|しろ}い{四角|しかく}があるね。{電車|でんしゃ}に{乗|の}り{降|お}りするところは？"),
+    ("rail_tunnel", 1, "トンネル", "トンネル、とんねる", "station_jr、road_bridge",
+     "{線路|せんろ}がとちゅうで{点線|てんせん}になっているね。{山|やま}の{中|なか}を{通|とお}るところは？"),
+    ("road_bridge", 1, "{橋|はし}", "橋、はし、道路橋、どうろきょう", "rail_tunnel、station_jr",
+     "{両|りょう}はしが{外|そと}に{開|ひら}いた2{本|ほん}の{線|せん}だよ。{川|かわ}の{上|うえ}をわたるところは？"),
+    ("road_express", 2, "{高速|こうそく}{道路|どうろ}", "高速道路、こうそくどうろ、高速", "road_national、jr_single",
+     "{緑色|みどりいろ}にぬった{太|ふと}い{道路|どうろ}だよ。{車|くるま}が{速|はや}く{走|はし}るための{道路|どうろ}は？"),
+    ("road_national", 2, "{国道|こくどう}", "国道、こくどう", "road_express、border_pref",
+     "{赤|あか}っぽい{色|いろ}でぬった{道路|どうろ}だよ。{国|くに}が{決|き}めた{大切|たいせつ}な{道路|どうろ}は？"),
+    ("subway", 2, "{地下鉄|ちかてつ}", "地下鉄、ちかてつ", "rail_single、rail_tunnel",
+     "{点線|てんせん}の{鉄道|てつどう}だよ。{地面|じめん}の{下|した}を{走|はし}る{鉄道|てつどう}は？"),
+    ("border_pref", 2, "{都府県界|とふけんかい}", "都府県界、とふけんかい、県境、けんざかい、都道府県の境", "border_city",
+     "{点|てん}と{線|せん}をくり{返|かえ}す{太|ふと}い{線|せん}だよ。{県|けん}と{県|けん}の{境|さかい}は？"),
+    ("border_city", 2, "{市区|しく}{町村界|ちょうそんかい}", "市区町村界、しくちょうそんかい、市の境、町の境", "border_pref",
+     "{点|てん}が2つずつ{入|はい}る{線|せん}だよ。{市|し}や{町|まち}や{村|むら}の{境|さかい}は？"),
+    ("dam", 3, "ダム", "ダム、だむ", "gate、waterfall", "{水|みず}をせき{止|と}める{壁|かべ}の{形|かたち}だよ。{川|かわ}の{水|みず}をためるところは？"),
+    ("waterfall", 3, "{滝|たき}", "滝、たき", "dam、gate", "{水色|みずいろ}の{帯|おび}に、{点|てん}がならんでいるね。{水|みず}が{高|たか}いところから{落|お}ちるところは？"),
+    ("powerline", 3, "{送電線|そうでんせん}", "送電線、そうでんせん、電線", "jr_single、border_city", "{線|せん}の{上|うえ}と{下|した}に、{点|てん}がならんでいるね。{電気|でんき}を{送|おく}る{線|せん}は？"),
+    ("rock_cliff", 3, "{岩|いわ}がけ", "岩がけ、いわがけ、岩の崖", "earth_cliff、gravel", "ごつごつした{岩|いわ}がならぶ{形|かたち}だよ。{岩|いわ}でできたがけは？"),
+    ("earth_cliff", 3, "{土|つち}がけ", "土がけ、つちがけ、土の崖", "rock_cliff、contour_bold", "{線|せん}に{細|こま}かいとげがついているね。{土|つち}でできたがけは？"),
+    ("wetland", 3, "{湿地|しっち}", "湿地、しっち", "gravel、arechi", "{横|よこ}の{短|みじか}い{線|せん}がならんでいるね。じめじめした{土地|とち}は？"),
+    ("gravel", 3, "{砂|すな}れき{地|ち}", "砂れき地、されきち、すなれきち、砂利", "wetland、arechi", "{小|ちい}さな{点|てん}がたくさんあるね。{砂|すな}や{小石|こいし}が{広|ひろ}がるところは？"),
+    ("contour_bold", 3, "{計|けい}{曲線|きょくせん}（{太|ふと}い{等高線|とうこうせん}）", "計曲線、けいきょくせん、太い等高線", "contour、earth_cliff",
+     "{太|ふと}い{等高線|とうこうせん}だよ。{何|なに}という{線|せん}かな？"),
+    ("contour", 3, "{主|しゅ}{曲線|きょくせん}（{細|ほそ}い{等高線|とうこうせん}）", "主曲線、しゅきょくせん、細い等高線、等高線、とうこうせん", "contour_bold、earth_cliff",
+     "{細|ほそ}い{等高線|とうこうせん}だよ。{何|なに}という{線|せん}かな？"),
+    ("height_point", 3, "{標高点|ひょうこうてん}", "標高点、ひょうこうてん", "sankaku、suijun", "{点|てん}のとなりに{数字|すうじ}が{書|か}いてあるね。その{場所|ばしょ}の{高|たか}さを{表|あらわ}すのは？"),
+    ("lift", 3, "リフト・ロープウェイ", "リフト、ロープウェイ、ろーぷうぇい、索道、さくどう", "powerline、jr_single", "{線|せん}のとちゅうに、{小|ちい}さなぎざぎざがならんでいるね。ロープにつるした{乗|の}り{物|もの}は？"),
+    ("gate", 3, "{水門|すいもん}", "水門、すいもん", "dam、waterfall", "{線|せん}の{両|りょう}はしに、{黒|くろ}い{丸|まる}があるね。{開|あ}けたり{閉|し}めたりして{水|みず}の{流|なが}れを{調整|ちょうせい}するのは？"),
+):
+    _extra = SYMBOL_EXTRAS.pop(_key)
+    SYMBOLS[_key] = dict(step=_level, name=_name, reading=_extra["reading"], forms=_forms, near=_near, hint=_hint,
+                         origin=_extra["origin"], svg=_extra["svg"], picture=None)
+# 級。step の数字は級（1＝初級、2＝中級、3＝上級）。
+SYMBOL_LEVELS = {
+    1: "school koukou hospital hoken keisatsu city post fire shrine temple factory hatsuden windmill rojin library museum "
+       "shiro shiseki kinenhi onsen jr_single rail_single station_jr rail_tunnel road_bridge gyokou airport ta hatake kuwa cha chikurin arechi",
+    2: "koban toudai kaju kouyou shinyou yakuba kankou saiban zeimu entotsu denpa denshou kouwan bochi sankaku suijun "
+       "road_express road_national subway border_pref border_city",
+    3: "funka denshi koutou yusei saikou sasa yashi haimatsu dam waterfall powerline rock_cliff earth_cliff wetland gravel "
+       "contour_bold contour height_point lift gate",
+}
+for _level, _keys in SYMBOL_LEVELS.items():
+    for _key in _keys.split():
+        SYMBOLS[_key]["step"] = _level
+assert sorted(SYMBOLS) == sorted(key for keys in SYMBOL_LEVELS.values() for key in keys.split())
+SYMBOLS["museum"].update(name="{博物館|はくぶつかん}・{美術館|びじゅつかん}", reading="はくぶつかん、びじゅつかん")
+SYMBOLS["gyokou"]["forms"] += "、港（漁港）"
+SYMBOL_LEVEL_LABELS = {1: "初級", 2: "中級", 3: "上級"}
+# 級ごとのメニュー。初級は前からあるメニューのまま。
+SYMBOL_TEST_MENUS = {1: SYMBOL_TEST_MENU, 2: "geography.symbols.intermediate", 3: "geography.symbols.advanced"}
+SYMBOL_PREVIOUS_VERSION = SYMBOL_TEST_VERSION
+SYMBOL_TEST_VERSION = "geography-symbols-2"
+
 def symbol_component_data():
     return {key: {**item, "forms": item["forms"].split("、"), "near": item["near"].split("、")} for key, item in SYMBOLS.items()}
 
@@ -6226,10 +6308,18 @@ def build_emblem_records(raw, profile, now=None):
 
 
 def build_symbol_records(raw, profile, now=None):
-    """地図記号名人: 地図記号を見て、3つの名前から選ぶ。"""
-    return build_mark_records(raw, profile, now, menu=SYMBOL_TEST_MENU, version=SYMBOL_TEST_VERSION, total=SYMBOL_TEST_COUNT,
-        keys=SYMBOLS, category="map_symbols", difficulty="symbols", label="地図記号名人", target_key="symbol_id",
-        skill="symbol", app_version="9.0.0")
+    """地図記号名人: 地図記号を見て、3つの名前から選ぶ。級の記号は、その級までの記号（中級＝初級＋中級、上級＝全部）。"""
+    level = {menu: level for level, menu in SYMBOL_TEST_MENUS.items()}[raw.get("menu")]
+    if raw.get("content_version") == SYMBOL_PREVIOUS_VERSION and level == 1:
+        # 級を分ける前に始めた回。そのときの記号の決まりのまま受け取る。
+        return build_mark_records(raw, profile, now, menu=SYMBOL_TEST_MENU, version=SYMBOL_PREVIOUS_VERSION,
+            total=SYMBOL_TEST_COUNT, keys=SYMBOLS, category="map_symbols", difficulty="symbols", label="地図記号名人",
+            target_key="symbol_id", skill="symbol", app_version="9.0.0")
+    keys = {key for key, item in SYMBOLS.items() if item["step"] <= level}
+    return build_mark_records(raw, profile, now, menu=SYMBOL_TEST_MENUS[level], version=SYMBOL_TEST_VERSION,
+        total=SYMBOL_TEST_COUNT, keys=keys, category="map_symbols" if level == 1 else f"map_symbols_{level}",
+        difficulty="symbols" if level == 1 else f"symbols_{level}", label="地図記号名人（" + SYMBOL_LEVEL_LABELS[level] + "）",
+        target_key="symbol_id", skill="symbol", app_version="9.1.0")
 
 
 def build_mark_records(raw, profile, now, *, menu, version, total, keys, category, difficulty, label, target_key, skill, app_version):
@@ -6300,7 +6390,7 @@ def build_mark_records(raw, profile, now, *, menu, version, total, keys, categor
 
 
 def build_records(raw, profile, assignment=None, now=None):
-    if raw.get("menu") == SYMBOL_TEST_MENU:
+    if raw.get("menu") in SYMBOL_TEST_MENUS.values():
         return build_symbol_records(raw, profile, now)
     if raw.get("menu") == EMBLEM_TEST_MENU:
         return build_emblem_records(raw, profile, now)
@@ -6515,6 +6605,7 @@ button.challenge small{display:block;color:var(--muted);font-weight:500;font-siz
 #symbol-test-image svg,#symbol-test-picture svg{display:block;width:124px;height:124px;margin:0 auto}
 .symbol-list-note{margin:0 0 8px;font-size:.9rem;line-height:2}
 .symbol-list-actions{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}
+.symbol-level-starts{display:flex;flex-wrap:wrap;gap:8px;width:100%}
 #symbol-list h3{margin:12px 0 6px;font-size:1rem;line-height:2}
 #symbol-list h3 small{display:block;color:var(--muted);font-weight:500;font-size:.8rem}
 #symbol-list details{margin:6px 0;border:1px solid var(--edge);border-radius:12px;background:var(--panel);padding:0 8px}
@@ -6808,9 +6899,9 @@ body:has(#medal-dialog[open]){min-height:365px}
   <section id="symbol-list" hidden>
     <h2 id="symbol-list-title" class="menu-title" tabindex="-1"><ruby>地図<rt>ちず</rt></ruby><ruby>記号<rt>きごう</rt></ruby>の<ruby>一覧<rt>いちらん</rt></ruby></h2>
     <p class="symbol-list-note"><ruby>記号<rt>きごう</rt></ruby>を<ruby>押<rt>お</rt></ruby>すと、<ruby>絵<rt>え</rt></ruby>と<ruby>説明<rt>せつめい</rt></ruby>が<ruby>出<rt>で</rt></ruby>るよ。</p>
-    <div class="symbol-list-actions"><button type="button" class="symbol-list-start">5<ruby>問<rt>もん</rt></ruby>にチャレンジ</button><button type="button" class="secondary symbol-list-back">トップへ<ruby>戻<rt>もど</rt></ruby>る</button></div>
+    <div class="symbol-list-actions"><div class="symbol-level-starts"></div><button type="button" class="secondary symbol-list-back">トップへ<ruby>戻<rt>もど</rt></ruby>る</button></div>
     <div id="symbol-list-groups"></div>
-    <div class="symbol-list-actions"><button type="button" class="symbol-list-start">5<ruby>問<rt>もん</rt></ruby>にチャレンジ</button><button type="button" class="secondary symbol-list-back">トップへ<ruby>戻<rt>もど</rt></ruby>る</button></div>
+    <div class="symbol-list-actions"><div class="symbol-level-starts"></div><button type="button" class="secondary symbol-list-back">トップへ<ruby>戻<rt>もど</rt></ruby>る</button></div>
   </section>
   <section id="region-test" hidden>
     <div class="progress"><strong id="region-test-title">日本列島の種類</strong><span id="region-test-count"></span></div>
@@ -7239,11 +7330,33 @@ const SYMBOL_TEST_PROMPT = "この{地図|ちず}{記号|きごう}は、{何|�
 function symbolTest() { return regionTest?.kind === "symbols"; }
 function markPlain(text) { return String(text).replace(/\{([^|{}]+)\|[^{}]+\}/g, "$1"); }
 function markRuby(text) { return String(text).replace(/\{([^|{}]+)\|([^{}]+)\}/g, "<ruby>$1<rt>$2</rt></ruby>"); }
-function symbolPool() {
-  const results = load("symbol-results") || {}, keys = Object.keys(args.symbols);
-  let step = 1;
-  while (keys.some(key => args.symbols[key].step > step) && keys.every(key => args.symbols[key].step > step || results[key]?.last === true)) step++;
-  return keys.filter(key => args.symbols[key].step <= step);
+// 級（step 1＝初級、2＝中級、3＝上級）。出題は、その級までの記号。
+// 中級は初級の記号、上級は初級・中級の記号が全部（最後の答えで）正解になると開く。
+function symbolLevel() { return regionTest?.symbolLevel || 1; }
+function symbolPool(level = symbolLevel()) {
+  return Object.keys(args.symbols).filter(key => args.symbols[key].step <= level);
+}
+function symbolLevelOpen(level) {
+  const results = load("symbol-results") || {};
+  return Object.keys(args.symbols).every(key => args.symbols[key].step >= level || results[key]?.last === true);
+}
+function symbolMenu(level = symbolLevel()) { return args.symbol_test_menus[String(level)]; }
+function renderSymbolStarts() {
+  for (const box of document.querySelectorAll(".symbol-level-starts")) {
+    box.replaceChildren(...[1, 2, 3].map(level => {
+      const open = symbolLevelOpen(level), button = document.createElement("button");
+      button.type = "button";
+      if (level > 1) button.className = "secondary";
+      button.innerHTML = (open ? "" : "🔒 ") + args.symbol_level_labels[level] + "（" + symbolPool(level).length + "{個|こ}）・5{問|もん}にチャレンジ".replace(/\{([^|{}]+)\|([^{}]+)\}/g, "<ruby>$1<rt>$2</rt></ruby>");
+      button.disabled = !open;
+      button.onclick = () => {
+        cancelSpeech();
+        beginRegionTest("symbols", level);
+        $("region-test").scrollIntoView({block:"start"});
+      };
+      return button;
+    }));
+  }
 }
 // 地図記号の一覧。チャレンジの前に見て、押した記号の絵と説明を読み上げる。
 let symbolListKey = null;
@@ -7268,7 +7381,6 @@ function toggleSymbolDetail(key, button) {
 }
 function showSymbolList() {
   symbolListKey = null;
-  const open = Math.max(...symbolPool().map(key => args.symbols[key].step));
   const grid = entries => {
     const box = document.createElement("div");
     box.className = "symbol-grid";
@@ -7282,10 +7394,14 @@ function showSymbolList() {
     }));
     return box;
   };
-  const steps = ["{身近|みぢか}な{記号|きごう}", "{次|つぎ}の{記号|きごう}", "もっと{知|し}りたい{記号|きごう}", "{少|すこ}しむずかしい{記号|きごう}"].flatMap((title, index) => {
+  const lockNotes = {2:"{初級|しょきゅう}の{記号|きごう}が{全部|ぜんぶ}できたら、{中級|ちゅうきゅう}のチャレンジが{開|ひら}くよ",
+    3:"{中級|ちゅうきゅう}までの{記号|きごう}が{全部|ぜんぶ}できたら、{上級|じょうきゅう}のチャレンジが{開|ひら}くよ"};
+  const steps = [1, 2, 3].flatMap(level => {
+    const entries = Object.entries(args.symbols).filter(([, item]) => item.step === level);
     const heading = document.createElement("h3");
-    heading.innerHTML = markRuby(title) + (index + 1 > open ? "<small>🔒 " + markRuby("{前|まえ}の{記号|きごう}が{全部|ぜんぶ}できたら、チャレンジに{出|で}るよ") + "</small>" : "");
-    return [heading, grid(Object.entries(args.symbols).filter(([, item]) => item.step === index + 1))];
+    heading.innerHTML = markRuby(args.symbol_level_labels[level]) + `（${entries.length}）` +
+      (symbolLevelOpen(level) ? "" : "<small>🔒 " + markRuby(lockNotes[level]) + "</small>");
+    return [heading, grid(entries)];
   });
   // 線や面で表す記号など。数が多いので、なかまの名前を押すと開く。
   const more = document.createElement("h3");
@@ -7298,11 +7414,14 @@ function showSymbolList() {
     return box;
   });
   $("symbol-list-groups").replaceChildren(...steps, more, ...groups);
+  renderSymbolStarts();
   display("symbol-list");
   $("symbol-list-title").focus({preventScroll:true});
   $("symbol-list").scrollIntoView({block:"start"});
 }
 function showSymbolPicture(key) {
+  // 線でかく記号には絵がない。
+  if (!args.symbols[key].picture) return;
   $("symbol-test-picture").innerHTML = args.symbols[key].picture + markRuby("{絵|え}で{見|み}ると");
   $("symbol-test-picture").hidden = $("symbol-test-arrow").hidden = false;
 }
@@ -7314,7 +7433,7 @@ function emblemHint(pid) {
 }
 
 // 日本列島の種類（kind="regions"）と県章名人（kind="emblems"）は同じ画面と音声回答を使う。
-function beginRegionTest(kind = "regions") {
+function beginRegionTest(kind = "regions", level = 1) {
   const emblems = kind === "emblems", symbols = kind === "symbols";
   const areas = availableCourses().flatMap(courseAreas);
   const outlines = $("region-test-outlines");
@@ -7326,12 +7445,12 @@ function beginRegionTest(kind = "regions") {
   const order = emblems
     ? cmPriorityFirst(shuffled(Object.keys(args.discovery).filter(id => args.discovery[id].emblem)), load("emblem-results") || {})
         .slice(0, args.emblem_test_count).map(key => ({key}))
-    : symbols ? cmPriorityFirst(shuffled(symbolPool()), load("symbol-results") || {}).slice(0, args.symbol_test_count).map(key => ({key}))
+    : symbols ? cmPriorityFirst(shuffled(symbolPool(level)), load("symbol-results") || {}).slice(0, args.symbol_test_count).map(key => ({key}))
     : shuffled(areas);
   regionTest = {id:uuid(), kind, started:time(), questions:[], intervals:[],
-    order, index:0, correct:0, answer:null};
+    order, index:0, correct:0, answer:null, ...(symbols ? {symbolLevel:level} : {})};
   medalResult = null;
-  $("region-test-title").textContent = symbols ? "地図記号名人" : emblems ? "県章名人" : "日本列島の種類";
+  $("region-test-title").textContent = symbols ? "地図記号名人（" + args.symbol_level_labels[level] + "）" : emblems ? "県章名人" : "日本列島の種類";
   $("region-test-map-frame").hidden = emblems || symbols;
   $("emblem-test-figure").hidden = !emblems && !symbols;
   $("emblem-test-figure").classList.toggle("symbols", symbols);
@@ -7522,13 +7641,13 @@ function nextRegionTestQuestion() {
   const grade = ["gold","silver","bronze"][questions.length-correct] || "white";
   const emblems = emblemTest(), symbols = symbolTest();
   const record = {id, started, questions, intervals, ended:time(), status:"completed",
-    menu:symbols ? args.symbol_test_menu : emblems ? args.emblem_test_menu : args.region_test_menu,
+    menu:symbols ? symbolMenu() : emblems ? args.emblem_test_menu : args.region_test_menu,
     content_version:symbols ? args.symbol_test_version : emblems ? args.emblem_test_version : args.region_test_version};
   cache.history.push(record);
   if (profile) cache.queue.push(record);
   medalResult = {id,grade,mode:profile ? "saving" : "local",regionTest:true,emblems,symbols};
   $("emblem-test-meaning").hidden = true;
-  $("medal-score").textContent = (symbols ? "地図記号名人　" : emblems ? "県章名人　" : "日本列島の種類　") + score.textContent;
+  $("medal-score").textContent = (symbols ? "地図記号名人（" + args.symbol_level_labels[symbolLevel()] + "）　" : emblems ? "県章名人　" : "日本列島の種類　") + score.textContent;
   $("region-test-sync").hidden = false;
   persist();
   sync();
@@ -9239,11 +9358,6 @@ $("age").onchange = () => { cache.age = Number($("age").value); persist(); showM
 $("region-test-start").onclick = () => beginRegionTest("regions");
 $("emblem-test-start").onclick = () => beginRegionTest("emblems");
 $("symbol-test-start").onclick = showSymbolList;
-for (const button of document.querySelectorAll(".symbol-list-start")) button.onclick = () => {
-  cancelSpeech();
-  beginRegionTest("symbols");
-  $("region-test").scrollIntoView({block:"start"});
-};
 for (const button of document.querySelectorAll(".symbol-list-back")) button.onclick = showMenu;
 $("emblem-test-hint").onclick = showEmblemHint;
 $("region-test-mic").onclick = listenForQuizAnswer;
@@ -10090,7 +10204,7 @@ CM_HASTE_HOOKS = (
     ('  recorded.choice = id;\n  recorded.answered = time();\n  recorded.input_method = method;\n',
      '  recorded.choice = id;\n  recorded.answered = time();\n  recorded.input_method = method;\n  try {\n    const cmAt = attempt.questions.indexOf(recorded), cmAsked = quizQuestions()[cmAt];\n    window.cmHaste && window.cmHaste.response({profile_id:profile, attempt_id:attempt.id, occurrence_id:"quiz-" + cmAt,\n      question_id:cmAsked?.id, menu_id:attempt.menu, ms:Date.parse(recorded.answered) - Date.parse(recorded.shown),\n      correct:cmAsked ? id === (cmAsked.correct ?? "0") : null});\n  } catch (error) {}\n'),
     ('  Object.assign(regionTest.questions.at(-1), {choice:key, answered:time(), input_method:method === "choice" ? "choice" : "speech"});\n',
-     '  Object.assign(regionTest.questions.at(-1), {choice:key, answered:time(), input_method:method === "choice" ? "choice" : "speech"});\n  try {\n    const cmLast = regionTest.questions.at(-1), cmMenu = symbolTest() ? args.symbol_test_menu : emblemTest() ? args.emblem_test_menu : args.region_test_menu;\n    window.cmHaste && window.cmHaste.response({profile_id:profile, attempt_id:regionTest.id, occurrence_id:"test-" + regionTest.index,\n      question_id:target, menu_id:typeof cmMenu === "string" ? cmMenu : cmMenu?.menu_id,\n      ms:Date.parse(cmLast.answered) - Date.parse(cmLast.shown), correct:key === target});\n  } catch (error) {}\n'),
+     '  Object.assign(regionTest.questions.at(-1), {choice:key, answered:time(), input_method:method === "choice" ? "choice" : "speech"});\n  try {\n    const cmLast = regionTest.questions.at(-1), cmMenu = symbolTest() ? symbolMenu() : emblemTest() ? args.emblem_test_menu : args.region_test_menu;\n    window.cmHaste && window.cmHaste.response({profile_id:profile, attempt_id:regionTest.id, occurrence_id:"test-" + regionTest.index,\n      question_id:target, menu_id:typeof cmMenu === "string" ? cmMenu : cmMenu?.menu_id,\n      ms:Date.parse(cmLast.answered) - Date.parse(cmLast.shown), correct:key === target});\n  } catch (error) {}\n'),
     ('  const grade = ["gold","silver","bronze"][questions.length-correct] || "white";\n',
      '  const grade0 = ["gold","silver","bronze"][questions.length-correct] || "white";\n  const grade = window.cmHaste ? window.cmHaste.lower(id, grade0) : grade0;\n'),
     ('    $("summary").textContent = `${right === total ? "金" : "銀"}メダル\u3000${item.name}\u3000${right} / ${total}問 正解`;\n    medalResult = {id:attempt.id,grade:right===total?"gold":"silver",mode:profile?"saving":"local",info:item};\n',
@@ -10214,8 +10328,8 @@ function cmDifficultContext() {
     const last = regionTest.questions.at(-1), emblems = emblemTest();
     if (!last) return null;
     if (symbolTest()) {
-      const item = args.symbols[last.target], id = args.symbol_test_menu + "." + last.target;
-      return {attempt_id:regionTest.id, menu_id:args.symbol_test_menu, question_id:id,
+      const item = args.symbols[last.target], id = symbolMenu() + "." + last.target;
+      return {attempt_id:regionTest.id, menu_id:symbolMenu(), question_id:id,
         category_label:"社会・地理・地図記号名人", question_label:markPlain(SYMBOL_TEST_PROMPT) + "（" + markPlain(item.name) + "）",
         snapshot:{question:{question_id:id, prompt:markPlain(SYMBOL_TEST_PROMPT), options:last.choices.map(key => markPlain(args.symbols[key].name)),
           answer:markPlain(item.name), explanation:markPlain(item.origin)}}};
@@ -10421,14 +10535,14 @@ GEOGRAPHY_PREVIEW_JS = r"""<style>.cm-preview-banner{position:sticky;top:0;z-ind
  function done(ok){state='done';stopTime();cancelSpeech();panel((ok?'{正解|せいかい}！':'{残念|ざんねん}…')+'<br>{確認|かくにん}が{終|お}わりました（{記録|きろく}はされていません）。',true);
   attempt=null;regionTest=null;window.cmParentQuestion?.after(item.id)}
  function open(){
-  const id=item.question_id,tests=[[args.region_test_menu,'regions'],[args.emblem_test_menu,'emblems'],[args.symbol_test_menu,'symbols']].find(([menu])=>id.startsWith(menu+'.'));
+  const id=item.question_id,tests=[[args.region_test_menu,'regions'],[args.emblem_test_menu,'emblems'],...[1,2,3].map(level=>[args.symbol_test_menus[level],'symbols',level])].find(([menu])=>id.startsWith(menu+'.'));
   end.hidden=true;
   if(tests){const key=id.slice(tests[0].length+1);if(tests[1]==='symbols'?!args.symbols[key]:tests[1]==='emblems'?!args.discovery[key]?.emblem:!AREA_LABELS[key])return false;
    const areas=[...menus.values()].filter(menu=>menu.region!=='all').flatMap(courseAreas);
    const target=tests[1]!=='regions'?{key}:areas.find(area=>area.key===key);if(!target)return false;
    const first=drawRegionTestQuestion;
    drawRegionTestQuestion=function(){drawRegionTestQuestion=first;regionTest.order=[target];first()};
-   beginRegionTest(tests[1]);return true}
+   beginRegionTest(tests[1],tests[2]||1);return true}
   const pref=Object.keys(args.discovery).find(key=>{const d=args.discovery[key];return d.level_pool.some(q=>(q.ref||q.id)===id)});
   if(!pref)return false;
   const own=menus.get(item.menu_id),menu=own&&own.prefectures.includes(pref)?own:[...menus.values()].filter(m=>m.prefectures.includes(pref)).sort((x,y)=>menuLevel(y)-menuLevel(x))[0];
@@ -10530,6 +10644,7 @@ def static_component_args():
         region_test_menu=REGION_TEST_MENU, region_test_version=REGION_TEST_VERSION,
         emblem_test_menu=EMBLEM_TEST_MENU, emblem_test_version=EMBLEM_TEST_VERSION, emblem_test_count=EMBLEM_TEST_COUNT,
         symbols=symbol_component_data(), symbol_extras=SYMBOL_EXTRAS, symbol_groups=[list(group) for group in SYMBOL_GROUPS], symbol_test_menu=SYMBOL_TEST_MENU, symbol_test_version=SYMBOL_TEST_VERSION,
+        symbol_test_menus={str(level): menu for level, menu in SYMBOL_TEST_MENUS.items()}, symbol_level_labels=SYMBOL_LEVEL_LABELS,
         symbol_test_count=SYMBOL_TEST_COUNT)
 
 
