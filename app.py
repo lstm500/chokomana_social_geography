@@ -6216,6 +6216,17 @@ button.challenge small{display:block;color:var(--muted);font-weight:500;font-siz
 #emblem-test-figure.symbols{display:flex;align-items:center;justify-content:center;gap:14px}
 #symbol-test-image,#symbol-test-picture{margin:0;text-align:center;color:var(--muted);font-size:.8rem}
 #symbol-test-image svg,#symbol-test-picture svg{display:block;width:124px;height:124px;margin:0 auto}
+.symbol-list-note{margin:0 0 8px;font-size:.9rem;line-height:2}
+.symbol-list-actions{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}
+#symbol-list h3{margin:12px 0 6px;font-size:1rem;line-height:2}
+#symbol-list rt{font-size:.55em}
+.symbol-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));grid-auto-flow:dense;gap:8px}
+.symbol-grid button{display:grid;justify-items:center;align-content:space-between;gap:4px;min-width:0;padding:8px 2px;background:#fffef5;color:var(--ink);border-color:var(--edge);font-size:.88rem;line-height:1.9;white-space:nowrap}
+.symbol-grid button svg{display:block;width:58px;height:58px}
+.symbol-grid button[aria-expanded=true]{background:#fff1d6;border-color:#8a5b19}
+.symbol-detail{grid-column:1/-1;display:flex;align-items:center;gap:12px;padding:10px;background:#fffef5;border:2px solid #8a5b19;border-radius:12px}
+.symbol-detail svg{flex:none;display:block;width:92px;height:92px}
+.symbol-detail p{margin:0;line-height:2.1}
 #symbol-test-arrow{color:var(--muted);font-size:1.5rem}
 #symbol-test-picture[hidden],#symbol-test-arrow[hidden],#symbol-test-image[hidden]{display:none}
 #emblem-test-hint-text rt,#emblem-test-meaning rt{font-size:.55em}
@@ -6476,7 +6487,7 @@ body:has(#medal-dialog[open]){min-height:365px}
       <div class="challenge-grid">
         <button id="region-test-start" type="button" class="challenge"><span class="challenge-icon" aria-hidden="true">🗾</span><span><b><ruby>日本列島<rt>にほんれっとう</rt></ruby>の<ruby>種類<rt>しゅるい</rt></ruby></b><small><ruby>地方<rt>ちほう</rt></ruby>をえらぶ・9<ruby>問<rt>もん</rt></ruby></small></span></button>
         <button id="emblem-test-start" type="button" class="challenge"><span class="challenge-icon" aria-hidden="true">🏅</span><span><b><ruby>県章<rt>けんしょう</rt></ruby><ruby>名人<rt>めいじん</rt></ruby></b><small>マークでえらぶ・5<ruby>問<rt>もん</rt></ruby></small></span></button>
-        <button id="symbol-test-start" type="button" class="challenge"><span class="challenge-icon" aria-hidden="true">🗺️</span><span><b><ruby>地図<rt>ちず</rt></ruby><ruby>記号<rt>きごう</rt></ruby><ruby>名人<rt>めいじん</rt></ruby></b><small><ruby>記号<rt>きごう</rt></ruby>でえらぶ・5<ruby>問<rt>もん</rt></ruby></small></span></button>
+        <button id="symbol-test-start" type="button" class="challenge"><span class="challenge-icon" aria-hidden="true">🗺️</span><span><b><ruby>地図<rt>ちず</rt></ruby><ruby>記号<rt>きごう</rt></ruby><ruby>名人<rt>めいじん</rt></ruby></b><small><ruby>一覧<rt>いちらん</rt></ruby>を<ruby>見<rt>み</rt></ruby>て5<ruby>問<rt>もん</rt></ruby></small></span></button>
       </div>
     </section>
     <div class="region-heading">
@@ -6491,6 +6502,13 @@ body:has(#medal-dialog[open]){min-height:365px}
       <span id="national-courses" class="national-courses"></span>
       <button id="export" class="secondary">UI・通信ログを保存</button>
     </div>
+  </section>
+  <section id="symbol-list" hidden>
+    <h2 id="symbol-list-title" class="menu-title" tabindex="-1"><ruby>地図<rt>ちず</rt></ruby><ruby>記号<rt>きごう</rt></ruby>の<ruby>一覧<rt>いちらん</rt></ruby></h2>
+    <p class="symbol-list-note"><ruby>記号<rt>きごう</rt></ruby>を<ruby>押<rt>お</rt></ruby>すと、<ruby>絵<rt>え</rt></ruby>と<ruby>説明<rt>せつめい</rt></ruby>が<ruby>出<rt>で</rt></ruby>るよ。</p>
+    <div class="symbol-list-actions"><button type="button" class="symbol-list-start">5<ruby>問<rt>もん</rt></ruby>にチャレンジ</button><button type="button" class="secondary symbol-list-back">トップへ<ruby>戻<rt>もど</rt></ruby>る</button></div>
+    <div id="symbol-list-groups"></div>
+    <div class="symbol-list-actions"><button type="button" class="symbol-list-start">5<ruby>問<rt>もん</rt></ruby>にチャレンジ</button><button type="button" class="secondary symbol-list-back">トップへ<ruby>戻<rt>もど</rt></ruby>る</button></div>
   </section>
   <section id="region-test" hidden>
     <div class="progress"><strong id="region-test-title">日本列島の種類</strong><span id="region-test-count"></span></div>
@@ -6897,7 +6915,7 @@ function display(next) {
     diagnostic("screen",{view:next});
   }
   stage = next;
-  for (const name of ["menu", "region-test", "game", "result"]) $(name).hidden = name !== next;
+  for (const name of ["menu", "symbol-list", "region-test", "game", "result"]) $(name).hidden = name !== next;
 }
 function ageValue() {
   return Number(args.age || cache.age || 6);
@@ -6922,6 +6940,49 @@ function markRuby(text) { return String(text).replace(/\{([^|{}]+)\|([^{}]+)\}/g
 function symbolPool() {
   const results = load("symbol-results") || {}, keys = Object.keys(args.symbols), first = keys.filter(key => args.symbols[key].step === 1);
   return first.every(key => results[key]?.last === true) ? keys : first;
+}
+// 地図記号の一覧。チャレンジの前に見て、押した記号の絵と説明を読み上げる。
+let symbolListKey = null;
+function readSymbolListItem() {
+  if (stage !== "symbol-list" || !symbolListKey) return;
+  const item = args.symbols[symbolListKey];
+  speakText(markPlain(item.name).replace(/（.*/u, "") + "。" + markPlain(item.origin));
+}
+function toggleSymbolDetail(key, button) {
+  cancelSpeech();
+  document.querySelector(".symbol-detail")?.remove();
+  for (const other of $("symbol-list-groups").querySelectorAll("button")) other.setAttribute("aria-expanded", "false");
+  symbolListKey = symbolListKey === key ? null : key;
+  if (!symbolListKey) return;
+  const detail = document.createElement("div");
+  detail.className = "symbol-detail";
+  detail.innerHTML = args.symbols[key].picture + "<p>" + markRuby(args.symbols[key].origin) + "</p>";
+  button.setAttribute("aria-expanded", "true");
+  button.after(detail);
+  readSymbolListItem();
+}
+function showSymbolList() {
+  symbolListKey = null;
+  const all = symbolPool().length === Object.keys(args.symbols).length;
+  const groups = [[1, "{身近|みぢか}な{記号|きごう}"], [2, all ? "{次|つぎ}の{記号|きごう}" :
+    "{次|つぎ}の{記号|きごう}（{身近|みぢか}な{記号|きごう}が{全部|ぜんぶ}できたら、チャレンジに{出|で}るよ）"]];
+  $("symbol-list-groups").replaceChildren(...groups.flatMap(([step, title]) => {
+    const heading = document.createElement("h3"), grid = document.createElement("div");
+    heading.innerHTML = markRuby(title);
+    grid.className = "symbol-grid";
+    grid.append(...Object.entries(args.symbols).filter(([, item]) => item.step === step).map(([key, item]) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.setAttribute("aria-expanded", "false");
+      button.innerHTML = item.svg + "<span>" + markRuby(item.name) + "</span>";
+      button.onclick = () => toggleSymbolDetail(key, button);
+      return button;
+    }));
+    return [heading, grid];
+  }));
+  display("symbol-list");
+  $("symbol-list-title").focus({preventScroll:true});
+  $("symbol-list").scrollIntoView({block:"start"});
 }
 function showSymbolPicture(key) {
   $("symbol-test-picture").innerHTML = args.symbols[key].picture + markRuby("{絵|え}で{見|み}ると");
@@ -8199,6 +8260,7 @@ function updateVoiceControl() {
     voices.length && !japaneseVoice(voices) ? "日本語音声なし" : "自動読み上げ";
 }
 function readCurrent({announcePrefecture = false} = {}) {
+  if (stage === "symbol-list") { readSymbolListItem(); return; }
   if (stage === "region-test" && emblemTest()) {
     const target = regionTest.order[regionTest.index]?.key;
     const entry = regionTest.questions.at(-1);
@@ -8858,7 +8920,13 @@ $("zoom").onclick = () => {
 $("age").onchange = () => { cache.age = Number($("age").value); persist(); showMenu(); };
 $("region-test-start").onclick = () => beginRegionTest("regions");
 $("emblem-test-start").onclick = () => beginRegionTest("emblems");
-$("symbol-test-start").onclick = () => beginRegionTest("symbols");
+$("symbol-test-start").onclick = showSymbolList;
+for (const button of document.querySelectorAll(".symbol-list-start")) button.onclick = () => {
+  cancelSpeech();
+  beginRegionTest("symbols");
+  $("region-test").scrollIntoView({block:"start"});
+};
+for (const button of document.querySelectorAll(".symbol-list-back")) button.onclick = showMenu;
 $("emblem-test-hint").onclick = showEmblemHint;
 $("region-test-mic").onclick = listenForQuizAnswer;
 $("region-test-voice-confirm").onclick = confirmSpokenChoice;
