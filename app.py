@@ -2350,7 +2350,7 @@ DESCRIPTIVE_VERSION = "geography-prefecture-discovery-4"
 TWO_QUESTION_VERSION = "geography-prefecture-discovery-5"
 THREE_QUESTION_VERSION = "geography-prefecture-discovery-6"
 VERSION = "geography-prefecture-discovery-7"
-CATALOG_REVISION = "geography-prefecture-discovery-8:levels-3"
+CATALOG_REVISION = "geography-prefecture-discovery-8:levels-3:symbols-1"
 # 年齢の帯は、ホームの年齢設定と単独利用の年齢選択で共通。
 AGE_BANDS = [(1, 6, 2), (7, 7, 4), (8, 9, 6), (10, 10, 8), (11, 100, 10)]
 SKILLS = {
@@ -5691,6 +5691,22 @@ def catalog():
                 menu_ids=[key for key, menu in LEVEL_MENUS.items()
                           if pid in menu["prefectures"] and menu["level"] >= q["level"]],
                 assessment_method="automatic", correct_option_id=q["correct"]))
+    # 地図記号名人（2027-01-01から「きょうやること」・みまもりに出す）。版は記号の決まりの版。
+    def symbol_entry(kind, ident, payload):
+        return dict(schema_version=1, source_app=SOURCE, content_version=SYMBOL_TEST_VERSION,
+                    entry_type=kind, entry_id=ident, payload=payload)
+    yield symbol_entry("skill", "geography.discovery.symbol", dict(skill_id="geography.discovery.symbol", label="地図記号"))
+    for ident, menu in SYMBOL_MENUS.items():
+        yield symbol_entry("menu", ident, menu)
+    for level, ident in SYMBOL_TEST_MENUS.items():
+        for key, item in SYMBOLS.items():
+            if item["step"] > level:
+                continue
+            name = re.sub(r"\{([^|{}]+)\|[^{}]+\}", r"\1", item["name"])
+            yield symbol_entry("question", ident + "." + key, dict(
+                question_id=ident + "." + key, prompt="この地図記号は、何を表す？（" + name + "）", label=name,
+                skill_ids=["geography.discovery.symbol"], question_family_id="geography.discovery.symbol",
+                symbol_id=key, level=item["step"], menu_ids=[ident], assessment_method="automatic", correct_option_id=key))
 
 
 REGION_TEST_MENU = "geography.regions.japan"
@@ -6314,6 +6330,24 @@ SYMBOL_TEST_MENUS = {1: SYMBOL_TEST_MENU, 2: "geography.symbols.intermediate", 3
                      4: "geography.symbols.master"}
 SYMBOL_PREVIOUS_VERSION = SYMBOL_TEST_VERSION
 SYMBOL_TEST_VERSION = "geography-symbols-2"
+# 「きょうやること」・みまもりの単元。初級→中級→上級→名人の順に進む（本体は next_menu_ids で次の級を出す）。
+SYMBOL_LEVEL_KEYS = {1: "beginner", 2: "intermediate", 3: "advanced", 4: "master"}
+SYMBOL_MENUS = {}
+for _level, _ident in SYMBOL_TEST_MENUS.items():
+    _count = sum(1 for item in SYMBOLS.values() if item["step"] <= _level)
+    SYMBOL_MENUS[_ident] = {
+        "menu_id": _ident, "category_id": "map_symbols" if _level == 1 else f"map_symbols_{_level}",
+        "label": "地図記号名人（" + SYMBOL_LEVEL_LABELS[_level] + "）", "category_label": "地図記号名人",
+        "difficulty_id": "symbols" if _level == 1 else f"symbols_{_level}", "difficulty_label": SYMBOL_LEVEL_LABELS[_level],
+        "difficulty_order": _level, "progression_group_id": "geography.symbols", "symbol_level": _level,
+        "skill_ids": ["geography.discovery.symbol"], "mode_options": ["challenge"], "assessment_method": "automatic",
+        "estimated_duration_ms": 150_000, "duration_basis": "provisional",
+        "question_count_default": SYMBOL_TEST_COUNT, "planned_question_count": SYMBOL_TEST_COUNT,
+        "age_min": 1, "age_max": 100, "supports_direct_launch": True, "is_active": True,
+        "next_menu_ids": [SYMBOL_TEST_MENUS[_level + 1]] if _level + 1 in SYMBOL_TEST_MENUS else [],
+        "selection_instructions": ["出題範囲（" + str(_count) + "個）の地図記号を一覧で見る",
+                                   "地図記号を見て、何を表すかを3つから選ぶ（" + str(SYMBOL_TEST_COUNT) + "問）"],
+    }
 
 def symbol_component_data():
     return {key: {**item, "forms": item["forms"].split("、"), "near": item["near"].split("、")} for key, item in SYMBOLS.items()}
@@ -6326,7 +6360,7 @@ def build_emblem_records(raw, profile, now=None):
         skill="emblem", app_version="7.0.0")
 
 
-def build_symbol_records(raw, profile, now=None):
+def build_symbol_records(raw, profile, now=None, assignment=None):
     """地図記号名人: 地図記号を見て、3つの名前から選ぶ。級の記号は、その級までの記号（中級＝初級＋中級、上級＝全部）。"""
     level = {menu: level for level, menu in SYMBOL_TEST_MENUS.items()}[raw.get("menu")]
     if raw.get("content_version") == SYMBOL_PREVIOUS_VERSION and level == 1:
@@ -6335,13 +6369,19 @@ def build_symbol_records(raw, profile, now=None):
             total=SYMBOL_TEST_COUNT, keys=SYMBOLS, category="map_symbols", difficulty="symbols", label="地図記号名人",
             target_key="symbol_id", skill="symbol", app_version="9.0.0")
     keys = {key for key, item in SYMBOLS.items() if item["step"] <= level}
-    return build_mark_records(raw, profile, now, menu=SYMBOL_TEST_MENUS[level], version=SYMBOL_TEST_VERSION,
+    # 「きょうやること」から始めた回は、その項目の番号を記録に付ける。
+    plan_id = None
+    if (raw.get("assignment") and assignment and assignment["plan_item_id"] == raw["assignment"]
+            and assignment["menu_id"] == SYMBOL_TEST_MENUS[level] and assignment["content_version"] == SYMBOL_TEST_VERSION):
+        plan_id = assignment["plan_item_id"]
+    return build_mark_records(raw, profile, now, menu=SYMBOL_TEST_MENUS[level], version=SYMBOL_TEST_VERSION, plan_id=plan_id,
         total=SYMBOL_TEST_COUNT, keys=keys, category="map_symbols" if level == 1 else f"map_symbols_{level}",
         difficulty="symbols" if level == 1 else f"symbols_{level}", label="地図記号名人（" + SYMBOL_LEVEL_LABELS[level] + "）",
         target_key="symbol_id", skill="symbol", app_version="9.1.0")
 
 
-def build_mark_records(raw, profile, now, *, menu, version, total, keys, category, difficulty, label, target_key, skill, app_version):
+def build_mark_records(raw, profile, now, *, menu, version, total, keys, category, difficulty, label, target_key, skill, app_version,
+                       plan_id=None):
     attempt = UUID(raw["id"])
     lo, hi = parse(raw["started"]), parse(raw["ended"])
     questions, intervals = raw["questions"], raw["intervals"]
@@ -6357,7 +6397,8 @@ def build_mark_records(raw, profile, now, *, menu, version, total, keys, categor
 
     add(lo, "session_started", dict(menu_id=menu, category_id=category,
         difficulty_id=difficulty, planned_question_count=total, mode="challenge",
-        settings_snapshot={"activity": category, "question_count": total}))
+        settings_snapshot={"activity": category, "question_count": total},
+        **({"plan_item_id": plan_id} if plan_id else {})))
     previous, seen, correct = lo, set(), 0
     for index, question in enumerate(questions, 1):
         target, choice, choices = question["target"], question["choice"], question["choices"]
@@ -6410,7 +6451,7 @@ def build_mark_records(raw, profile, now, *, menu, version, total, keys, categor
 
 def build_records(raw, profile, assignment=None, now=None):
     if raw.get("menu") in SYMBOL_TEST_MENUS.values():
-        return build_symbol_records(raw, profile, now)
+        return build_symbol_records(raw, profile, now, assignment)
     if raw.get("menu") == EMBLEM_TEST_MENU:
         return build_emblem_records(raw, profile, now)
     if raw.get("menu") == REGION_TEST_MENU:
@@ -7356,8 +7397,18 @@ function symbolPool(level = symbolLevel()) {
   return Object.keys(args.symbols).filter(key => args.symbols[key].step <= level);
 }
 function symbolLevelOpen(level) {
+  // 「きょうやること」で出た級、みまもりで1つ下の級を修了・この級の鍵を解除した級も開いている。
+  if (level <= 1 || symbolAssignedLevel() === level) return true;
+  if (cmCourseIsGraduated({menu_id:symbolMenu(level - 1)}) || (args.unlocked_units || []).includes(symbolMenu(level))) return true;
   const results = load("symbol-results") || {};
   return Object.keys(args.symbols).every(key => args.symbols[key].step >= level || results[key]?.last === true);
+}
+// 「きょうやること」から地図記号名人の級が出ているときの級（なければ 0）。
+function symbolAssignedLevel() {
+  const assignment = args.assignment;
+  if (!assignment?.plan_item_id || assignment.content_version !== args.symbol_test_version) return 0;
+  const found = Object.entries(args.symbol_test_menus).find(([, menu]) => menu === assignment.menu_id);
+  return found ? Number(found[0]) : 0;
 }
 function symbolMenu(level = symbolLevel()) { return args.symbol_test_menus[String(level)]; }
 function renderSymbolStarts() {
@@ -7484,7 +7535,8 @@ function beginRegionTest(kind = "regions", level = 1) {
     : symbols ? cmPriorityFirst(shuffled(symbolPool(level)), load("symbol-results") || {}).slice(0, args.symbol_test_count).map(key => ({key}))
     : shuffled(areas);
   regionTest = {id:uuid(), kind, started:time(), questions:[], intervals:[],
-    order, index:0, correct:0, answer:null, ...(symbols ? {symbolLevel:level} : {})};
+    order, index:0, correct:0, answer:null,
+    ...(symbols ? {symbolLevel:level, assignment:symbolAssignedLevel() === level ? args.assignment.plan_item_id : null} : {})};
   medalResult = null;
   $("region-test-title").textContent = symbols ? "地図記号名人（" + args.symbol_level_labels[level] + "）" : emblems ? "県章名人" : "日本列島の種類";
   $("region-test-map-frame").hidden = emblems || symbols;
@@ -7678,7 +7730,8 @@ function nextRegionTestQuestion() {
   const emblems = emblemTest(), symbols = symbolTest();
   const record = {id, started, questions, intervals, ended:time(), status:"completed",
     menu:symbols ? symbolMenu() : emblems ? args.emblem_test_menu : args.region_test_menu,
-    content_version:symbols ? args.symbol_test_version : emblems ? args.emblem_test_version : args.region_test_version};
+    content_version:symbols ? args.symbol_test_version : emblems ? args.emblem_test_version : args.region_test_version,
+    ...(symbols && regionTest.assignment ? {assignment:regionTest.assignment} : {})};
   cache.history.push(record);
   if (profile) cache.queue.push(record);
   medalResult = {id,grade,mode:profile ? "saving" : "local",regionTest:true,emblems,symbols};
@@ -7799,6 +7852,13 @@ function assignedCourse() {
 }
 function startAssignedCourse() {
   if (!args.plan_launch || !profile || planLaunchHandled || stage !== "menu") return false;
+  const symbolLevelAssigned = symbolAssignedLevel();
+  if (symbolLevelAssigned) {
+    // 地図記号名人：まず出題範囲の一覧を出す。チャレンジはそこから始める。
+    planLaunchHandled = true;
+    showSymbolList(symbolLevelAssigned);
+    return true;
+  }
   const course = assignedCourse();
   if (!course || cmCourseIsGraduated(course.menu)) return false;
   const {assignment, menu} = course;
@@ -7819,9 +7879,12 @@ function showMenu() {
   $("age").value = String(Math.min(age,11));
   $("age").disabled = Boolean(args.age);
   $("resume").hidden = !attempt || !canOpenCourse(menus.get(attempt.menu));
-  const course = assignedCourse();
-  $("assigned-course").hidden = !course;
-  if (course) {
+  const course = assignedCourse(), symbolAssigned = symbolAssignedLevel();
+  $("assigned-course").hidden = !course && !symbolAssigned;
+  if (symbolAssigned) {
+    $("assigned-course").replaceChildren(courseButton("きょうの課題　地図記号名人（" + args.symbol_level_labels[symbolAssigned] + "）",
+      `${args.symbol_test_count}問`, () => showSymbolList(symbolAssigned)));
+  } else if (course) {
     const {assignment, menu} = course;
     $("assigned-course").replaceChildren(cmCourseButton(menu, "きょうの課題　"+menu.region_label,
       `1つの都道府県・${menu.planned_question_count}問`,
@@ -10681,6 +10744,7 @@ def static_component_args():
         emblem_test_menu=EMBLEM_TEST_MENU, emblem_test_version=EMBLEM_TEST_VERSION, emblem_test_count=EMBLEM_TEST_COUNT,
         symbols=symbol_component_data(), symbol_extras=SYMBOL_EXTRAS, symbol_groups=[list(group) for group in SYMBOL_GROUPS], symbol_test_menu=SYMBOL_TEST_MENU, symbol_test_version=SYMBOL_TEST_VERSION,
         symbol_test_menus={str(level): menu for level, menu in SYMBOL_TEST_MENUS.items()}, symbol_level_labels=SYMBOL_LEVEL_LABELS,
+        symbol_menus=list(SYMBOL_MENUS.values()),
         symbol_test_count=SYMBOL_TEST_COUNT)
 
 
