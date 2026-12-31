@@ -5771,7 +5771,7 @@ EMBLEM_TEST_COUNT = 5
 # ── 地図記号名人（2027-01-01） ─────────────────────────────────────────────
 # 記号の形は国土地理院「地図記号一覧（電子地形図25000）」に合わせて描いたもの（地図記号は許可・出典の表示なしで使える）。
 # 横に出す絵も自作。文の {漢字|よみ} は、画面ではふりがな、読み上げでは漢字のまま。
-# step 1（身近な記号）が全部正解になると、step 2 の記号も出る。
+# step 1（身近な記号）が全部正解になると step 2、それも全部正解になると step 3、step 4 の記号も出る。
 SYMBOL_TEST_MENU = "geography.symbols.japan"
 SYMBOL_TEST_VERSION = "geography-symbols-1"
 SYMBOL_TEST_COUNT = 5
@@ -5914,6 +5914,303 @@ SYMBOLS = {row[0]: dict(zip(("step", "name", "reading", "forms", "near", "hint",
      "すぎの{木|き}を、{横|よこ}から{見|み}た{形|かたち}からできた{記号|きごう}です。",
      _symbol_svg('<path d="M27 90L50 14L73 90M54 90H92"/>', 8),
      _symbol_picture('<path d="M4 92H96" stroke="#8bb174" stroke-width="8"/><rect x="45" y="74" width="10" height="16" fill="#8a5a2b"/><path d="M50 4L68 34H60L76 56H66L84 78H16L34 56H24L40 34H32Z" fill="#2f7d4f" stroke="#1f5c38" stroke-width="2"/>')),
+)}
+
+
+_ANCHOR = '<path d="M50 {top}V88M12 66C20 82 34 90 50 90S80 82 88 66"/><path d="M4 56L22 64L8 76ZM96 56L78 64L92 76Z" fill="#231815" stroke="none"/>'
+_ROCK = '<path d="M20 50a13 13 0 0 1 14-18a14 14 0 0 1 24-4a14 14 0 0 1 22 12a13 13 0 0 1 2 22a14 14 0 0 1-20 14a14 14 0 0 1-24 2a14 14 0 0 1-18-14a10 10 0 0 1 0-14Z"/>'
+
+# 身近な10個・次の14個のあとに出る記号（step 3・4）。step 4 は測量の点など、少しむずかしいもの。
+SYMBOLS.update({row[0]: dict(zip(("step", "name", "reading", "forms", "near", "hint", "origin", "svg", "picture"), row[1:])) for row in (
+    ("yakuba", 3, "{町村役場|ちょうそんやくば}", "ちょうそんやくば", "役場、やくば、町役場、村役場", "city、kankou",
+     "{丸|まる}が1つだけだよ。{町|まち}や{村|むら}の{仕事|しごと}をする{建物|たてもの}は、{何|なに}かな？",
+     "{丸|まる}が1つなら{町|まち}や{村|むら}の{役場|やくば}、2つ{重|かさ}なっていたら{市役所|しやくしょ}です。",
+     _symbol_svg('<circle cx="50" cy="50" r="41"/>'),
+     _symbol_picture('<path d="M0 92H100" stroke="#8bb174" stroke-width="8"/><path d="M8 46L50 24L92 46Z" fill="#7d8f9b" stroke="#54636d" stroke-width="3"/><rect x="14" y="46" width="72" height="42" fill="#f3e6cb" stroke="#7a6850" stroke-width="3"/><g fill="#7fb0cc"><rect x="21" y="55" width="14" height="13"/><rect x="65" y="55" width="14" height="13"/></g><rect x="42" y="60" width="16" height="28" fill="#8a5a2b"/>')),
+    ("kankou", 3, "{官公署|かんこうしょ}", "かんこうしょ", "役所、国の役所、官庁", "saiban、zeimu",
+     "{漢字|かんじ}の「{公|こう}」の{古|ふる}い{形|かたち}をもとにしているよ。{国|くに}の{仕事|しごと}をする{役所|やくしょ}のことを、{何|なん}というかな？",
+     "{漢字|かんじ}の「{公|こう}」の{古|ふる}い{形|かたち}を{図|ず}にした{記号|きごう}といわれています。{国|くに}の{役所|やくしょ}などを{表|あらわ}します。",
+     _symbol_svg('<circle cx="50" cy="66" r="24"/><path d="M50 8V42"/><g fill="#231815" stroke="none"><circle cx="26" cy="22" r="7"/><circle cx="74" cy="22" r="7"/></g>'),
+     _symbol_picture('<path d="M50 20V2" stroke="#6b5b4b" stroke-width="3"/><path d="M51 3H72V15H51Z" fill="#fff" stroke="#b7b7b7" stroke-width="2"/><circle cx="61" cy="9" r="4" fill="#d9322b"/><rect x="8" y="20" width="84" height="70" fill="#dfe5ea" stroke="#7a8791" stroke-width="3"/><g fill="#6f9dbb"><rect x="15" y="28" width="70" height="8"/><rect x="15" y="42" width="70" height="8"/><rect x="15" y="56" width="70" height="8"/></g><rect x="40" y="70" width="20" height="20" fill="#54636d"/>')),
+    ("saiban", 3, "{裁判所|さいばんしょ}", "さいばんしょ", "裁判、さいばん", "zeimu、kankou",
+     "{昔|むかし}、{裁判|さいばん}で{決|き}まったことを{知|し}らせた、{立|た}て{札|ふだ}の{形|かたち}だよ。もめごとやつみを{法律|ほうりつ}で{決|き}めるところは、どこかな？",
+     "{昔|むかし}、{裁判|さいばん}の{内容|ないよう}を{知|し}らせた{立|た}て{札|ふだ}の{形|かたち}からできた{記号|きごう}です。",
+     _symbol_svg('<path d="M50 14L86 66H14ZM50 66V94"/>'),
+     _symbol_picture('<path d="M50 40V96" stroke="#8a5a2b" stroke-width="8"/><rect x="16" y="26" width="68" height="40" fill="#f0d9ac" stroke="#8a5a2b" stroke-width="4"/><path d="M8 28L50 6L92 28" fill="none" stroke="#6b4423" stroke-width="7"/><path d="M28 34V58M40 34V54M52 34V58M64 34V50M74 34V56" stroke="#3a2a22" stroke-width="3"/>')),
+    ("zeimu", 3, "{税務署|ぜいむしょ}", "ぜいむしょ", "税務所、ぜいむ", "saiban、kankou",
+     "そろばんの{玉|たま}の{形|かたち}だよ。{税金|ぜいきん}の{仕事|しごと}をするところは、どこかな？",
+     "そろばんの{玉|たま}と、{玉|たま}を{通|とお}すじくの{形|かたち}からできた{記号|きごう}です。",
+     _symbol_svg('<path d="M8 50L50 28L92 50L50 72ZM50 28V6M50 72V94"/>'),
+     _symbol_picture('<rect x="4" y="10" width="92" height="80" rx="4" fill="none" stroke="#6b4423" stroke-width="7"/><path d="M4 34H96" stroke="#6b4423" stroke-width="5"/><path d="M28 12V88M50 12V88M72 12V88" stroke="#a5713c" stroke-width="3"/><g fill="#c98f4d" stroke="#6b4423" stroke-width="2"><path d="M16 23L28 16L40 23L28 30Z"/><path d="M38 23L50 16L62 23L50 30Z"/><path d="M60 23L72 16L84 23L72 30Z"/><path d="M16 66L28 59L40 66L28 73ZM16 80L28 73L40 80L28 87Z"/><path d="M38 80L50 73L62 80L50 87Z"/><path d="M60 52L72 45L84 52L72 59ZM60 66L72 59L84 66L72 73ZM60 80L72 73L84 80L72 87Z"/></g>')),
+    ("hoken", 3, "{保健所|ほけんじょ}", "ほけんじょ", "保険所、ほけんしょ、保健、保険", "hospital、keisatsu",
+     "{丸|まる}の{中|なか}に{十字|じゅうじ}があるね。{町|まち}のみんなが{病気|びょうき}にならないように{仕事|しごと}をするところは、どこかな？",
+     "{丸|まる}の{中|なか}に{十字|じゅうじ}がある{記号|きごう}です。{病院|びょういん}は、たての{形|かたち}の{中|なか}に{十字|じゅうじ}があります。",
+     _symbol_svg('<circle cx="50" cy="50" r="41" stroke-width="5"/><path d="M50 22V78M22 50H78"/>'),
+     _symbol_picture('<rect x="12" y="28" width="76" height="60" fill="#f4f7f5" stroke="#7a8791" stroke-width="3"/><path d="M6 28H94" stroke="#7fa893" stroke-width="8"/><circle cx="50" cy="50" r="13" fill="#2f7d5b"/><path d="M50 42V58M42 50H58" stroke="#fff" stroke-width="5"/><rect x="42" y="68" width="16" height="20" fill="#7fb0cc"/><rect x="18" y="40" width="13" height="12" fill="#7fb0cc"/><rect x="69" y="40" width="13" height="12" fill="#7fb0cc"/>')),
+    ("entotsu", 3, "{煙突|えんとつ}", "えんとつ", "円突", "denpa、kinenhi",
+     "{高|たか}いつつから、けむりが{出|で}ているよ。{何|なに}かな？",
+     "えんとつと、そのかげと、けむりを{合|あ}わせた{記号|きごう}です。{大|おお}きなえんとつを{表|あらわ}します。",
+     _symbol_svg('<path d="M28 40V92M52 40V92M24 40H56M24 92H74"/><path d="M36 28H56M48 18H70M62 8H88" stroke-width="6"/>', 7),
+     _symbol_picture('<path d="M34 92L39 34H57L62 92Z" fill="#e6ddd2" stroke="#8c7f70" stroke-width="3"/><path d="M37 52H59M36 68H60" stroke="#d9432c" stroke-width="8" stroke-linecap="butt"/><g fill="#c3cbd1"><circle cx="54" cy="24" r="9"/><circle cx="68" cy="17" r="11"/><circle cx="85" cy="11" r="10"/></g><path d="M6 94H94" stroke="#8bb174" stroke-width="7"/>')),
+    ("denpa", 3, "{電波塔|でんぱとう}", "でんぱとう", "アンテナ、電波", "entotsu、toudai",
+     "アンテナから、ギザギザの{電波|でんぱ}が{出|で}ているよ。テレビやラジオの{電波|でんぱ}を{送|おく}るものは、{何|なに}かな？",
+     "アンテナと、{電波|でんぱ}の{波|なみ}の{形|かたち}を{合|あ}わせた{記号|きごう}です。",
+     _symbol_svg('<circle cx="36" cy="72" r="20"/><path d="M36 52V8L54 28L68 12L78 26L94 6"/>', 7),
+     _symbol_picture('<path d="M50 22L28 92M50 22L72 92M42 48H58M36 66H64M31 82H69M42 48L64 66M58 48L36 66M36 66L69 82M64 66L31 82" fill="none" stroke="#d9552b" stroke-width="4"/><circle cx="50" cy="18" r="5" fill="#d9432c"/><path d="M36 28A18 18 0 0 1 36 6M26 34A30 30 0 0 1 26 2M64 28A18 18 0 0 0 64 6M74 34A30 30 0 0 0 74 2" fill="none" stroke="#3b82b8" stroke-width="4"/>')),
+    ("kinenhi", 3, "{記念碑|きねんひ}", "きねんひ", "記念日、石碑", "denshou、bochi",
+     "{石|いし}でできた「ひ」を、{正面|しょうめん}から{見|み}た{形|かたち}だよ。{大切|たいせつ}なできごとや{人|ひと}をわすれないために{建|た}てるものは、{何|なに}かな？",
+     "{石|いし}でできた{記念碑|きねんひ}を{正面|しょうめん}から{見|み}た{形|かたち}と、そのかげからできた{記号|きごう}です。",
+     _symbol_svg('<path d="M34 86V38a16 18 0 0 1 32 0V86M30 87H84"/>'),
+     _symbol_picture('<path d="M0 94H100" stroke="#8bb174" stroke-width="8"/><rect x="18" y="76" width="64" height="14" fill="#8d959b"/><path d="M30 76V34a20 22 0 0 1 40 0V76Z" fill="#b4bbc0" stroke="#737c83" stroke-width="3"/><path d="M41 38H59M41 48H59M41 58H59" stroke="#737c83" stroke-width="4"/>')),
+    ("denshou", 3, "{自然災害|しぜんさいがい}{伝承碑|でんしょうひ}", "しぜんさいがい、でんしょうひ", "伝承碑、でんしょうひ、自然災害伝承碑、しぜんさいがいでんしょうひ、自然災害", "kinenhi、bochi",
+     "{記念碑|きねんひ}の{中|なか}に、たての{線|せん}があるよ。{昔|むかし}の{津波|つなみ}や{洪水|こうずい}を{今|いま}に{伝|つた}えるものは、{何|なに}かな？",
+     "{記念碑|きねんひ}の{記号|きごう}に、{書|か}かれた{文字|もじ}を{表|あらわ}すたての{線|せん}をたした{形|かたち}です。{昔|むかし}の{災害|さいがい}を{伝|つた}えます。",
+     _symbol_svg('<path d="M30 88V34a20 22 0 0 1 40 0V88M26 89H88"/><path d="M50 40V74" stroke-width="6"/>', 9),
+     _symbol_picture('<path d="M0 94Q12 78 25 90T50 90T75 90T100 88V100H0Z" fill="#4f8fc0"/><path d="M32 82V30a18 20 0 0 1 36 0V82Z" fill="#b4bbc0" stroke="#737c83" stroke-width="3"/><path d="M50 26V70" stroke="#4d555b" stroke-width="5"/><path d="M2 60Q10 34 26 46Q18 48 20 60Z" fill="#7db4dc"/>')),
+    ("chikurin", 3, "{竹林|ちくりん}", "ちくりん", "竹やぶ、たけやぶ、竹、たけばやし", "sasa、arechi",
+     "{竹|たけ}が{生|は}えているようすと、そのかげだよ。{竹|たけ}がたくさん{生|は}えているところを、{何|なん}というかな？",
+     "{竹|たけ}が{生|は}えているようすと、そのかげからできた{記号|きごう}です。",
+     _symbol_svg('<path d="M48 12V88H86M34 20L12 42M62 20L86 42"/>', 8),
+     _symbol_picture('<path d="M0 94H100" stroke="#8bb174" stroke-width="8"/><g stroke="#5f9e41" stroke-width="9" stroke-linecap="butt"><path d="M26 92V6M52 92V2M78 92V10"/></g><path d="M20 30H32M20 56H32M46 24H58M46 50H58M46 74H58M72 36H84M72 62H84" stroke="#3f7a28" stroke-width="3"/><g fill="#7cbf52"><path d="M30 22Q42 16 46 28Q36 32 30 22ZM56 40Q68 34 72 46Q62 50 56 40ZM22 44Q10 38 6 50Q16 54 22 44ZM82 24Q92 18 98 28Q88 34 82 24Z"/></g>')),
+    ("arechi", 3, "{荒地|あれち}", "あれち", "荒れ地、荒れた土地", "sasa、ta",
+     "ざっ{草|そう}が{生|は}えているようすだよ。{田|た}や{畑|はたけ}に{使|つか}われていない{土地|とち}を、{何|なん}というかな？",
+     "ざっ{草|そう}が{生|は}えているようすからできた{記号|きごう}です。",
+     _symbol_svg('<path d="M24 46V80M50 22V80M76 46V80"/>', 10),
+     _symbol_picture('<path d="M0 90H100" stroke="#a5865a" stroke-width="14"/><g fill="none" stroke="#7f9a3c" stroke-width="5"><path d="M22 84Q22 60 10 46M24 84Q26 58 26 40M26 84Q32 62 42 52M66 84Q64 52 52 34M68 84Q70 48 70 24M70 84Q78 56 92 42"/></g>')),
+    ("kouwan", 3, "{港湾|こうわん}", "こうわん", "港、みなと、紅湾", "gyokou、toudai",
+     "{大|おお}きな{船|ふね}のいかりの{形|かたち}だよ。{大|おお}きな{船|ふね}が{出入|でい}りするところを、{何|なん}というかな？",
+     "{大|おお}きな{船|ふね}の「いかり」の{形|かたち}からできた{記号|きごう}です。{上|うえ}の{丸|まる}は、{中|なか}が{白|しろ}です。",
+     _symbol_svg('<circle cx="50" cy="16" r="10"/><path d="M34 37H66"/>' + _ANCHOR.format(top=26), 7),
+     _symbol_picture('<rect width="100" height="100" rx="8" fill="#cfe8f5"/><path d="M0 74Q12 66 25 74T50 74T75 74T100 74V100H0Z" fill="#4f8fc0"/><path d="M8 54H92L82 78H20Z" fill="#c23a2b"/><rect x="60" y="30" width="20" height="24" fill="#fff" stroke="#9fb0ba" stroke-width="2"/><g stroke="#54636d" stroke-width="2"><rect x="18" y="42" width="12" height="12" fill="#e0a83c"/><rect x="31" y="42" width="12" height="12" fill="#5d9a7a"/><rect x="44" y="42" width="12" height="12" fill="#5b88b8"/><rect x="24" y="30" width="12" height="12" fill="#5b88b8"/><rect x="37" y="30" width="12" height="12" fill="#e0a83c"/></g>')),
+    ("gyokou", 3, "{漁港|ぎょこう}", "ぎょこう", "港、みなと、漁業の港", "kouwan、toudai",
+     "いかりの{上|うえ}に、{黒|くろ}い{丸|まる}があるよ。{魚|さかな}をとる{船|ふね}が{集|あつ}まる{港|みなと}を、{何|なん}というかな？",
+     "{魚|さかな}をとる{船|ふね}の{港|みなと}です。いかりの{上|うえ}が{黒|くろ}い{丸|まる}なら{漁港|ぎょこう}、{白|しろ}い{丸|まる}なら{港湾|こうわん}です。",
+     _symbol_svg('<circle cx="50" cy="16" r="12" fill="#231815" stroke="none"/>' + _ANCHOR.format(top=20), 7),
+     _symbol_picture('<rect width="100" height="100" rx="8" fill="#cfe8f5"/><path d="M0 66Q12 58 25 66T50 66T75 66T100 66V100H0Z" fill="#4f8fc0"/><path d="M12 48H88L76 68H24Z" fill="#fff" stroke="#3b6f98" stroke-width="3"/><path d="M50 48V14M50 16L74 44" stroke="#8a5a2b" stroke-width="4"/><rect x="26" y="34" width="16" height="14" fill="#e0a83c"/><path d="M30 84Q44 72 60 84L72 76V92L60 84Q44 96 30 84Z" fill="#c9d3da"/><circle cx="38" cy="83" r="2" fill="#33404a"/>')),
+    ("bochi", 3, "{墓地|ぼち}", "ぼち", "お墓、墓、はか、おはか", "kinenhi、shiseki",
+     "お{墓|はか}を{横|よこ}から{見|み}た{形|かたち}だよ。お{墓|はか}があるところを、{何|なん}というかな？",
+     "お{墓|はか}を{横|よこ}から{見|み}た{形|かたち}からできた{記号|きごう}です。",
+     _symbol_svg('<path d="M50 20V78M20 79H80"/>', 9),
+     _symbol_picture('<path d="M0 94H100" stroke="#8bb174" stroke-width="8"/><rect x="16" y="76" width="68" height="14" fill="#7f888e"/><rect x="26" y="62" width="48" height="14" fill="#99a2a8"/><rect x="36" y="16" width="28" height="46" fill="#b4bbc0" stroke="#737c83" stroke-width="2"/><path d="M50 24V54" stroke="#737c83" stroke-width="4"/><path d="M22 62V48M78 62V48" stroke="#5f9e41" stroke-width="4"/><circle cx="22" cy="45" r="6" fill="#e58aa5"/><circle cx="78" cy="45" r="6" fill="#f0c94a"/>')),
+    ("shiseki", 3, "{史跡|しせき}・{名勝|めいしょう}・{天然|てんねん}{記念物|きねんぶつ}", "しせき、めいしょう、てんねんきねんぶつ", "史跡、しせき、名勝、めいしょう、天然記念物、てんねんきねんぶつ、史跡名勝天然記念物", "cha、shiro",
+     "3つの{黒|くろ}い{丸|まる}だよ。{国|くに}が{守|まも}ると{決|き}めた、{昔|むかし}のあとや{美|うつく}しい{景色|けしき}は、{何|なに}かな？",
+     "{法律|ほうりつ}で{守|まも}ると{決|き}められた、{昔|むかし}のあとや{美|うつく}しい{景色|けしき}、めずらしい{生|い}き{物|もの}などの{場所|ばしょ}です。",
+     _symbol_svg('<g fill="#231815" stroke="none"><circle cx="50" cy="26" r="14"/><circle cx="20" cy="76" r="14"/><circle cx="80" cy="76" r="14"/></g>'),
+     _symbol_picture('<rect width="100" height="100" rx="8" fill="#e8f2dc"/><path d="M0 60L24 26L42 50L56 34L100 72V100H0Z" fill="#9fbf83"/><path d="M50 50L22 82H78Z" fill="#c79a63" stroke="#7a5532" stroke-width="3"/><path d="M50 82V64" stroke="#5a3a1f" stroke-width="10" stroke-linecap="butt"/><path d="M0 90H100" stroke="#8bb174" stroke-width="16"/>')),
+    ("funka", 3, "{噴火口|ふんかこう}・{噴気口|ふんきこう}", "ふんかこう、ふんきこう", "噴火口、ふんかこう、噴気口、ふんきこう、火口、かこう、火山、噴火、噴火口噴気口", "onsen、entotsu",
+     "{火山|かざん}の{穴|あな}から、けむりが{出|で}ているよ。{何|なに}かな？",
+     "{火山|かざん}の{火口|かこう}と、そこから{立|た}ちのぼるけむりの{形|かたち}からできた{記号|きごう}です。",
+     _symbol_svg('<path d="M24 58C-2 68 12 92 50 92S102 68 76 58"/><path d="M34 76H70M32 62H64M40 48H70M48 34H80M56 20H92" stroke-width="6" />', 7),
+     _symbol_picture('<path d="M4 92L36 40H64L96 92Z" fill="#8a6a55" stroke="#5d4435" stroke-width="3"/><path d="M36 40Q50 50 64 40L60 54L54 48L48 62L42 48Z" fill="#e8562b"/><g fill="#a9b2b8"><circle cx="50" cy="28" r="10"/><circle cx="62" cy="18" r="12"/><circle cx="80" cy="12" r="11"/><circle cx="44" cy="16" r="9"/></g>')),
+    ("sankaku", 4, "{三角点|さんかくてん}", "さんかくてん", "三角", "suijun、denshi",
+     "{三角|さんかく}の{中|なか}に、{点|てん}があるよ。{山|やま}の{上|うえ}などにあって、{場所|ばしょ}を{正|ただ}しくはかるための{点|てん}は、{何|なに}かな？",
+     "{場所|ばしょ}を{正|ただ}しくはかるための{点|てん}です。{山|やま}の{上|うえ}など、{見晴|みは}らしのよいところに{多|おお}くあります。",
+     _symbol_svg('<path d="M50 14L90 84H10Z"/><circle cx="50" cy="60" r="9" fill="#231815" stroke="none"/>'),
+     _symbol_picture('<path d="M0 96L50 48L100 96Z" fill="#8bb174"/><rect x="36" y="30" width="28" height="42" fill="#c3cbd1" stroke="#737c83" stroke-width="3"/><path d="M36 30L46 22H74L64 30Z" fill="#dfe5ea" stroke="#737c83" stroke-width="2"/><path d="M64 30L74 22V62L64 72Z" fill="#99a2a8"/><path d="M51 26H60M55 23V29" stroke="#4d555b" stroke-width="2"/>')),
+    ("suijun", 4, "{水準点|すいじゅんてん}", "すいじゅんてん", "水準、すいじゅん", "sankaku、denshi",
+     "{四角|しかく}の{中|なか}に、{点|てん}があるよ。{土地|とち}の{高|たか}さをはかるための{点|てん}は、{何|なに}かな？",
+     "{土地|とち}の{高|たか}さを{正|ただ}しくはかるための{点|てん}です。",
+     _symbol_svg('<path d="M18 18H82V82H18Z"/><circle cx="50" cy="50" r="10" fill="#231815" stroke="none"/>'),
+     _symbol_picture('<path d="M0 88H100" stroke="#a5865a" stroke-width="16"/><rect x="26" y="52" width="48" height="30" fill="#c3cbd1" stroke="#737c83" stroke-width="3"/><path d="M34 52a16 14 0 0 1 32 0Z" fill="#99a2a8" stroke="#737c83" stroke-width="2"/><path d="M88 10V80M80 14H88M83 26H88M80 38H88M83 50H88M80 62H88" stroke="#d9552b" stroke-width="3"/>')),
+    ("denshi", 4, "{電子|でんし}{基準点|きじゅんてん}", "でんしきじゅんてん", "基準点、きじゅんてん", "sankaku、denpa",
+     "{三角点|さんかくてん}の{上|うえ}に、アンテナがついているよ。{人工|じんこう}{衛星|えいせい}の{電波|でんぱ}で{場所|ばしょ}をはかるものは、{何|なに}かな？",
+     "{三角点|さんかくてん}と{電波塔|でんぱとう}の{記号|きごう}を{合|あ}わせた{形|かたち}です。{人工|じんこう}{衛星|えいせい}の{電波|でんぱ}を{受|う}けて、{場所|ばしょ}をはかります。",
+     _symbol_svg('<path d="M46 42L78 92H14Z"/><circle cx="46" cy="74" r="7" fill="#231815" stroke="none"/><path d="M46 42V8L60 24L70 10L78 22L92 4"/>', 7),
+     _symbol_picture('<path d="M0 94H100" stroke="#8bb174" stroke-width="8"/><path d="M44 90L46 38H56L58 90Z" fill="#dfe5ea" stroke="#8a96a0" stroke-width="3"/><path d="M36 38a15 13 0 0 1 30 0Z" fill="#fff" stroke="#8a96a0" stroke-width="3"/><path d="M78 12L90 20L82 32L70 24Z" fill="#e0a83c"/><path d="M72 6L78 12M88 32L96 38" stroke="#3b82b8" stroke-width="7"/><path d="M68 32L62 40" stroke="#3b82b8" stroke-width="3" stroke-dasharray="4 5"/>')),
+    ("koutou", 4, "{高塔|こうとう}", "こうとう", "高い塔、塔、タワー", "denpa、yusei",
+     "{足|あし}が4{本|ほん}ある{高|たか}いタワーを、{真上|まうえ}から{見|み}た{形|かたち}だよ。{高|たか}い{塔|とう}のことを、{何|なん}というかな？",
+     "4{本|ほん}の{足|あし}で{立|た}つ{東京|とうきょう}タワーを、{真上|まうえ}から{見|み}た{形|かたち}からできた{記号|きごう}です。",
+     _symbol_svg('<path d="M28 28H72V72H28ZM28 28L10 10M72 28L90 10M28 72L10 90M72 72L90 90"/>'),
+     _symbol_picture('<path d="M0 94H100" stroke="#8bb174" stroke-width="8"/><path d="M50 4V20M50 18L26 92M50 18L74 92M44 38H56M38 58H62M33 74H67M44 38L62 58M56 38L38 58M38 58L67 74M62 58L33 74" fill="none" stroke="#e0562b" stroke-width="4"/><rect x="38" y="52" width="24" height="8" fill="#fff" stroke="#8a96a0" stroke-width="2"/>')),
+    ("yusei", 4, "{油井|ゆせい}・ガス{井|せい}", "ゆせい、がすせい", "油井、ゆせい、ガス井、がすせい、油井ガス井、井戸", "koutou、saikou",
+     "「{井|い}」という{漢字|かんじ}に{似|に}ているね。{石油|せきゆ}やガスをくみ{上|あ}げる{井戸|いど}は、{何|なに}かな？",
+     "{石油|せきゆ}やガスを、{地面|じめん}の{下|した}からくみ{上|あ}げている{井戸|いど}です。{漢字|かんじ}の「{井|い}」に{似|に}た{形|かたち}です。",
+     _symbol_svg('<path d="M32 10V90M68 10V90M10 32H90M10 68H90"/>', 9),
+     _symbol_picture('<path d="M0 92H100" stroke="#a5865a" stroke-width="10"/><path d="M30 86L46 36L62 86M22 30L84 44" fill="none" stroke="#4d6b85" stroke-width="6"/><path d="M80 34Q96 42 86 56Q76 52 80 34Z" fill="#d9552b"/><path d="M84 56V86" stroke="#54636d" stroke-width="4"/><rect x="10" y="26" width="18" height="16" fill="#54636d"/>')),
+    ("saikou", 4, "{採鉱地|さいこうち}", "さいこうち", "鉱山、こうざん、採鉱", "yusei、koban",
+     "2{本|ほん}の{道具|どうぐ}が{重|かさ}なっているよ。{山|やま}から{鉄|てつ}や{石|いし}などをほり{出|だ}しているところを、{何|なん}というかな？",
+     "{鉱物|こうぶつ}をほり{出|だ}しているところです。{交差|こうさ}した{道具|どうぐ}の{形|かたち}をしています。",
+     _symbol_svg('<path d="M14 90L78 22M86 90L22 22"/><g fill="#231815" stroke="none"><path d="M62 14L74 4L94 26L96 44L82 36L78 40Z"/><path d="M38 14L26 4L6 26L4 44L18 36L22 40Z"/></g>'),
+     _symbol_picture('<path d="M0 96L30 58L52 82L74 52L100 96Z" fill="#8a7a6b"/><g stroke="#8a5a2b" stroke-width="7"><path d="M22 84L68 22M78 84L32 22"/></g><g fill="none" stroke="#6d7b88" stroke-width="8"><path d="M48 14Q70 14 84 36M52 14Q30 14 16 36"/></g><g fill="#f0c94a"><circle cx="50" cy="88" r="5"/><circle cx="34" cy="92" r="4"/><circle cx="66" cy="92" r="4"/></g>')),
+    ("sasa", 4, "{笹地|ささち}", "ささち", "笹、ささ、佐々地", "chikurin、arechi",
+     "{竹林|ちくりん}に{似|に}ているけれど、かげがないよ。ささがいっぱい{生|は}えているところを、{何|なん}というかな？",
+     "ささがすきまなく{生|は}えているところです。{竹林|ちくりん}と{似|に}ていますが、{下|した}の{横|よこ}の{線|せん}がありません。",
+     _symbol_svg('<path d="M50 46V88M36 16L14 38M64 16L86 38"/>', 9),
+     _symbol_picture('<path d="M0 92H100" stroke="#a5865a" stroke-width="10"/><path d="M50 88V40M26 88V58M74 88V58" stroke="#5f9e41" stroke-width="4"/><g fill="#7cbf52" stroke="#4c8230" stroke-width="2"><path d="M50 42Q34 34 20 10Q46 14 50 42ZM50 42Q66 34 80 10Q54 14 50 42ZM50 46Q46 24 50 4Q56 24 50 46Z"/><path d="M26 62Q14 58 6 42Q24 44 26 62ZM26 62Q36 56 40 42Q26 44 26 62ZM74 62Q62 58 58 42Q72 44 74 62ZM74 62Q86 56 94 42Q76 44 74 62Z"/></g>')),
+    ("yashi", 4, "ヤシ{科|か}{樹林|じゅりん}", "やしかじゅりん", "ヤシ、やし、やしの木、ヤシ科樹林", "haimatsu、chikurin",
+     "{葉|は}が{両側|りょうがわ}にたれている{木|き}だよ。{暖|あたた}かい{南|みなみ}の{島|しま}に{生|は}える、ヤシの{木|き}の{林|はやし}は、{何|なに}かな？",
+     "ヤシの{仲間|なかま}の{木|き}が{生|は}えているところです。{葉|は}がたれているようすに{似|に}た{形|かたち}です。",
+     _symbol_svg('<path d="M50 24V88H86M50 30C46 8 18 8 10 36M50 30C54 8 82 8 90 36"/>'),
+     _symbol_picture('<path d="M0 92Q50 80 100 92V100H0Z" fill="#ecd9a0"/><path d="M44 92Q42 60 52 30" fill="none" stroke="#a5713c" stroke-width="8"/><g fill="none" stroke="#4f9a43" stroke-width="8"><path d="M52 30Q34 10 10 30M52 30Q70 10 94 30M52 30Q36 24 20 52M52 30Q70 24 84 52M52 30Q50 14 58 4"/></g><circle cx="47" cy="36" r="5" fill="#6b4423"/><circle cx="58" cy="37" r="5" fill="#6b4423"/>')),
+    ("haimatsu", 4, "ハイマツ{地|ち}", "はいまつち", "ハイマツ、はいまつ、這松", "yashi、hatake",
+     "{矢印|やじるし}が{下|した}を{向|む}いているような{形|かたち}だよ。{高|たか}い{山|やま}で、{地面|じめん}をはうように{生|は}える{松|まつ}のところは、{何|なに}かな？",
+     "{高|たか}い{山|やま}で、{地面|じめん}をはうように{低|ひく}く{生|は}える「ハイマツ」が{広|ひろ}がるところです。",
+     _symbol_svg('<path d="M50 12V80M12 42L50 82L88 42"/>', 9),
+     _symbol_picture('<rect width="100" height="100" rx="8" fill="#dcecf5"/><path d="M0 96L52 12L100 96Z" fill="#a8a196"/><path d="M52 12L66 36L56 32L48 38L40 32Z" fill="#fff"/><g fill="#3f7d4c"><ellipse cx="28" cy="84" rx="24" ry="9"/><ellipse cx="66" cy="80" rx="26" ry="9"/><ellipse cx="48" cy="92" rx="30" ry="8"/></g>')),
+)})
+
+
+# 一覧だけに出す記号（線や面で表すもの・数字がつくもの）。1つの形を見て答えるクイズには向かないので、チャレンジには出さない。
+_GRAY, _OCHRE, _BLUE, _WATER = "#808080", "#c0943a", "#2f66b3", "#bccbe8"
+
+
+def _p(d, color=_GRAY, width=4, extra=""):
+    return f'<path d="{d}" fill="none" stroke="{color}" stroke-width="{width}" {extra}/>'
+
+
+def _h(ys, color=_GRAY, width=3, dash="", x0=4, x1=96):
+    return "".join(_p(f"M{x0} {y}H{x1}", color, width, f'stroke-dasharray="{dash}"' if dash else "") for y in ys)
+
+
+def _map_svg(body):
+    return f'<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">{body}</svg>'
+
+
+def _t(text, x, y, size, color="#231815"):
+    return f'<text x="{x}" y="{y}" font-size="{size}" text-anchor="middle" font-family="sans-serif" fill="{color}">{text}</text>'
+
+
+def _jr(y=50, x0=4, x1=96, double=False, w=11):
+    out, x, dark = "", x0, True
+    while x < x1:
+        end = min(x + 23, x1)
+        if not dark:
+            out += f'<rect x="{x}" y="{y-w/2}" width="{end-x}" height="{w}" fill="#fff" stroke="{_GRAY}" stroke-width="2"/>'
+            out += _p(f"M{(x+end)/2} {y-w/2}V{y+w/2}", _GRAY, 3) if double else ""
+        else:
+            out += f'<rect x="{x}" y="{y-w/2}" width="{end-x}" height="{w}" fill="{_GRAY}"/>'
+        x, dark = end, not dark
+    return out
+
+
+def _rail(y=50, ticks=(20, 50, 80), x0=4, x1=96, width=5, tick=9):
+    return _p(f"M{x0} {y}H{x1}", _GRAY, width) + "".join(_p(f"M{x} {y-tick}V{y+tick}", _GRAY, 3) for x in ticks)
+
+
+def _hatch(y, x0=32, x1=68, h=8):
+    return (f'<rect x="{x0}" y="{y-h}" width="{x1-x0}" height="{2*h}" fill="#fff"/>'
+            + "".join(_p(f"M{x} {y-h}L{x+7} {y+h}", _GRAY, 2.5) for x in range(x0, x1 - 5, 5)))
+
+
+def _box(y=50, color=_GRAY, dash="", h=16):
+    return f'<rect x="34" y="{y-h/2}" width="32" height="{h}" fill="#fff" stroke="{color}" stroke-width="3" ' + (f'stroke-dasharray="{dash}"' if dash else "") + '/>'
+
+
+def _dots(points, color, r=2.6):
+    return "".join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="{color}"/>' for x, y in points)
+
+
+def _scatter(color, cols=9, rows=7, r=2.8):
+    return _dots([(14 + c * 9 + (row % 2) * 4 + (c * row) % 3, 22 + row * 9 + (c * 5 + row) % 4) for row in range(rows) for c in range(cols)], color, r)
+
+
+def _tunnel(y, body, color=_GRAY, dash="6 5"):
+    return body + f'<rect x="30" y="{y-12}" width="40" height="24" fill="#fff"/>' + _p(f"M30 {y-10}Q38 {y} 30 {y+10}M70 {y-10}Q62 {y} 70 {y+10}", _GRAY, 3) + _p(f"M37 {y}H63", color, 4, f'stroke-dasharray="{dash}"')
+
+
+def _cliff(color):
+    return _p("M8 74V38L15 28L22 38V74M22 38L29 28L36 38V74M36 38L43 28L50 38V74M50 38L57 28L64 38V74M64 38L71 28L78 38V74M78 38L85 28L92 38V74" , color, 3) + "".join(_p(f"M{x} {y}L{x+6} {y-3}", color, 2.5) for x in (8, 22, 36, 50, 64, 78) for y in (50, 61, 72))
+
+
+_RINGS = "M8 44Q12 20 44 22Q84 18 92 46Q84 78 50 80Q14 78 8 44ZM26 46Q30 32 50 34Q74 32 76 48Q70 66 50 67Q30 66 26 46ZM40 50Q42 43 52 44Q62 45 60 52Q54 58 46 57Q39 56 40 50Z"
+_LOOP = "M10 62Q12 38 36 36Q56 22 82 24Q96 32 88 54Q80 66 64 66Q56 82 34 78Q10 80 10 62Z"
+_BUILD = '<rect x="18" y="26" width="64" height="48" fill="{fill}" stroke="#e8834f" stroke-width="3" {extra}/>'
+_CLIP = '<g stroke="#e8834f" stroke-width="3">' + "".join(f'<path d="M{x} 26L{min(x+40,82)} {26+min(40,82-x)*1.2}"/>' for x in range(18, 82, 12)) + '<path d="M18 40L46 74M18 56L33 74"/></g>'
+_CLIP2 = '<g stroke="#e8834f" stroke-width="3" transform="translate(100 0) scale(-1 1)">' + "".join(f'<path d="M{x} 26L{min(x+40,82)} {26+min(40,82-x)*1.2}"/>' for x in range(18, 82, 12)) + '<path d="M18 40L46 74M18 56L33 74"/></g>'
+_TREAD = "".join(_p(f"M{x} 42V58", _GRAY, 2.5) for x in range(8, 96, 6))
+
+SYMBOL_GROUPS = (("road", "{道路|どうろ}"), ("rail", "{鉄道|てつどう}"), ("river", "{川|かわ}・{湖|みずうみ}・{海|うみ}"), ("building", "{建物|たてもの}"),
+                 ("structure", "{人|ひと}がつくったもの"), ("land", "{山|やま}や{土地|とち}の{形|かたち}"), ("depth", "{水|みず}の{底|そこ}の{形|かたち}"),
+                 ("border", "{境|さかい}の{線|せん}"), ("number", "{高|たか}さ・{深|ふか}さの{数字|すうじ}"))
+
+# key, なかま, 名前, よみ, 意味, 記号
+SYMBOL_EXTRAS = {row[0]: dict(zip(("group", "name", "reading", "origin", "svg"), row[1:])) for row in (
+    ("road_walk2", "road", "2{車線|しゃせん}の{道路|どうろ}（{歩道|ほどう}あり）", "にしゃせんのどうろ。ほどうあり", "はばが13メートルから19.5メートルの{道路|どうろ}です。", _map_svg(_h((38, 62)))),
+    ("road_2", "road", "2{車線|しゃせん}の{道路|どうろ}（{歩道|ほどう}なし）", "にしゃせんのどうろ。ほどうなし", "はばが5.5メートルから13メートルの{道路|どうろ}です。", _map_svg(_h((41, 59)))),
+    ("road_1", "road", "1{車線|しゃせん}の{道路|どうろ}", "いっしゃせんのどうろ", "はばが3メートルから5.5メートルの{道路|どうろ}です。", _map_svg(_h((44, 56)))),
+    ("road_light", "road", "{軽車道|けいしゃどう}", "けいしゃどう", "はばが1メートルから3メートルの、せまい{道|みち}です。", _map_svg(_h((50,), width=6))),
+    ("road_foot", "road", "{徒歩道|とほどう}", "とほどう", "はばが1メートルより{細|ほそ}い、{歩|ある}くための{道|みち}です。", _map_svg(_h((50,), width=6, dash="17 8"))),
+    ("road_toll", "road", "{有料|ゆうりょう}{道路|どうろ}", "ゆうりょうどうろ", "{通|とお}るときにお{金|かね}がかかる{道路|どうろ}です。", _map_svg(_h((36, 64), width=6) + _dots([(18, 50), (39, 50), (61, 50), (82, 50)], _GRAY, 5))),
+    ("road_divider", "road", "{分離帯|ぶんりたい}", "ぶんりたい", "{道路|どうろ}のまん{中|なか}で、{行|い}く{車|くるま}と{来|く}る{車|くるま}を{分|わ}けるところです。", _map_svg(_h((36, 64), width=5) + _p("M8 50H56M66 50H96", _GRAY, 3))),
+    ("road_snow", "road", "{雪|ゆき}おおい{等|など}（{道路|どうろ}）", "どうろの、ゆきおおい", "{雪|ゆき}や{石|いし}が{落|お}ちてこないように、{道路|どうろ}にかけた{屋根|やね}です。", _map_svg(_h((42, 58)) + _hatch(50))),
+    ("road_garden", "road", "{庭園路|ていえんろ}", "ていえんろ", "{公園|こうえん}の{中|なか}などにある、ふつうの{車|くるま}が{通|とお}れない{道|みち}です。", _map_svg(_h((42, 58), dash="11 6"))),
+    ("road_steps", "road", "{石段|いしだん}", "いしだん", "{石|いし}などでできた{階段|かいだん}です。", _map_svg(_h((42, 58)) + _TREAD)),
+    ("road_number", "road", "{国道|こくどう}{番号|ばんごう}", "こくどうばんごう", "{国道|こくどう}の{番号|ばんごう}です。{青|あお}いおにぎりのような{形|かたち}です。", _map_svg('<path d="M50 90C24 76 8 46 10 24C24 10 76 10 90 24C92 46 76 76 50 90Z" fill="#2f66b3"/>' + _t("408", 50, 55, 32, "#fff").replace("<text", '<text font-weight="700"'))),
+    ("road_express", "road", "{高速|こうそく}{道路|どうろ}", "こうそくどうろ", "{車|くるま}が{速|はや}く{走|はし}るための{道路|どうろ}です。{緑色|みどりいろ}でぬります。", _map_svg('<rect x="4" y="34" width="92" height="32" fill="#9bd09f"/>' + _h((34, 66), width=5))),
+    ("road_national", "road", "{国道|こくどう}", "こくどう", "{国|くに}が{決|き}めた、{大切|たいせつ}な{道路|どうろ}です。{赤|あか}っぽい{色|いろ}でぬります。", _map_svg('<rect x="4" y="34" width="92" height="32" fill="#e28d8d"/>' + _h((34, 66), width=5))),
+    ("road_pref", "road", "{都道府県道|とどうふけんどう}", "とどうふけんどう", "{都道府県|とどうふけん}が{決|き}めた{道路|どうろ}です。{黄色|きいろ}でぬります。", _map_svg('<rect x="4" y="34" width="92" height="32" fill="#f2ee70"/>' + _h((34, 66), width=5))),
+    ("road_bridge", "road", "{道路橋|どうろきょう}", "どうろきょう", "{川|かわ}や{谷|たに}などをわたる、{道路|どうろ}の{橋|はし}です。", _map_svg(_p("M4 42H26M74 42H96M4 58H26M74 58H96", _GRAY, 3) + _p("M24 32L32 42H68L76 32M24 68L32 58H68L76 68", _GRAY, 4))),
+    ("road_tunnel", "road", "トンネル（{道路|どうろ}）", "どうろの、とんねる", "{道路|どうろ}が、{山|やま}などの{中|なか}を{通|とお}るところです。{中|なか}は{点線|てんせん}でかきます。", _map_svg(_p("M4 42H28M72 42H96M4 58H28M72 58H96", _GRAY, 4) + _p("M28 34Q40 50 28 66M72 34Q60 50 72 66", _GRAY, 4) + _p("M40 42H62M40 58H62", _GRAY, 3, 'stroke-dasharray="6 4"'))),
+    ("road_wide", "road", "{真幅|しんぷく}{道路|どうろ}", "しんぷくどうろ", "はばが19.5メートル{以上|いじょう}の{広|ひろ}い{道路|どうろ}です。{本当|ほんとう}のはばに{合|あ}わせてかきます。", _map_svg(_h((28, 72), width=6))),
+    ("jr_double", "rail", "JR{線|せん}（{複線|ふくせん}）", "じぇいあーるせん、ふくせん", "{線路|せんろ}が2{本|ほん}{以上|いじょう}ならぶ、JRの{鉄道|てつどう}です。{白|しろ}いところに{線|せん}が{入|はい}ります。", _map_svg(_jr(double=True))),
+    ("jr_single", "rail", "JR{線|せん}（{単線|たんせん}）", "じぇいあーるせん、たんせん", "{線路|せんろ}が1{本|ほん}の、JRの{鉄道|てつどう}です。", _map_svg(_jr())),
+    ("rail_double", "rail", "JR{以外|いがい}の{鉄道|てつどう}（{複線|ふくせん}）", "じぇいあーるいがいのてつどう、ふくせん", "{線路|せんろ}が2{本|ほん}{以上|いじょう}ならぶ、JRではない{鉄道|てつどう}です。{短|みじか}い{線|せん}が2{本|ほん}ずつあります。", _map_svg(_rail(ticks=(14, 21, 46, 53, 79, 86)))),
+    ("rail_single", "rail", "JR{以外|いがい}の{鉄道|てつどう}（{単線|たんせん}）", "じぇいあーるいがいのてつどう、たんせん", "{線路|せんろ}が1{本|ほん}の、JRではない{鉄道|てつどう}です。", _map_svg(_rail())),
+    ("subway", "rail", "{地下鉄|ちかてつ}", "ちかてつ", "{地面|じめん}の{下|した}を{走|はし}る{鉄道|てつどう}です。{黄土色|おうどいろ}の{点線|てんせん}です。", _map_svg(_p("M4 50H66", _OCHRE, 6, 'stroke-dasharray="11 7"') + _p("M80 38Q68 50 80 62", _GRAY, 4) + _rail(ticks=(88,), x0=80))),
+    ("tram", "rail", "{路面|ろめん}の{鉄道|てつどう}", "ろめんのてつどう", "{道路|どうろ}の{上|うえ}を{走|はし}る{電車|でんしゃ}の{線路|せんろ}です。", _map_svg(_h((36, 64)) + _h((50,), width=5))),
+    ("special_rail", "rail", "{特殊|とくしゅ}{鉄道|てつどう}", "とくしゅてつどう", "{物|もの}を{運|はこ}ぶためなどに、{特別|とくべつ}につくった{鉄道|てつどう}です。{工場|こうじょう}の{中|なか}の{線路|せんろ}などです。", _map_svg(_rail(ticks=(12, 31, 50, 69, 88), width=3))),
+    ("lift", "rail", "リフト・ロープウェイ（{索道|さくどう}）", "りふと、ろーぷうぇい", "ロープにつるした{乗|の}り{物|もの}が{通|とお}るところです。", _map_svg(_h((50,), width=2.5) + '<g fill="#808080"><path d="M12 54L22 42V50L30 46L22 58V52Z"/><path d="M40 54L50 42V50L58 46L50 58V52Z"/><path d="M68 54L78 42V50L86 46L78 58V52Z"/></g>')),
+    ("station_jr", "rail", "{駅|えき}（JR{線|せん}）", "じぇいあーるせんの、えき", "JRの{駅|えき}です。{線路|せんろ}のとちゅうに{白|しろ}い{四角|しかく}をかきます。", _map_svg(_jr() + _box())),
+    ("station_other", "rail", "{駅|えき}（JR{以外|いがい}）", "じぇいあーるいがいの、えき", "JRではない{鉄道|てつどう}の{駅|えき}です。", _map_svg(_rail(ticks=(16, 84)) + _box())),
+    ("siding", "rail", "{側線|そくせん}", "そくせん", "{駅|えき}や{車庫|しゃこ}などで、{本線|ほんせん}から{分|わ}かれた{線路|せんろ}です。", _map_svg(_jr(y=30) + _p("M28 36L40 74H96M34 54H96", _GRAY, 3))),
+    ("jr_building", "rail", "{建設中|けんせつちゅう}・{休止中|きゅうしちゅう}の{鉄道|てつどう}（JR）", "けんせつちゅう、きゅうしちゅうの、じぇいあーるせん", "つくっているとちゅうか、{今|いま}は{電車|でんしゃ}が{走|はし}っていないJRの{線路|せんろ}です。", _map_svg(_h((43, 57)) + "".join(_p(f"M{x} 43V57", _GRAY, 3) for x in (16, 39, 62, 85)))),
+    ("rail_building", "rail", "{建設中|けんせつちゅう}・{休止中|きゅうしちゅう}の{鉄道|てつどう}（JR{以外|いがい}）", "けんせつちゅう、きゅうしちゅうの、じぇいあーるいがいのてつどう", "つくっているとちゅうか、{今|いま}は{電車|でんしゃ}が{走|はし}っていない、JRではない{線路|せんろ}です。", _map_svg(_p("M4 50H28M36 50H64M72 50H96", _GRAY, 6) + "".join(_p(f"M{x} 41V59", _GRAY, 3) for x in (16, 50, 84)))),
+    ("rail_bridge", "rail", "{鉄道橋|てつどうきょう}・{高架|こうか}", "てつどうきょう、こうか", "{川|かわ}や{道路|どうろ}の{上|うえ}を{通|とお}る、{線路|せんろ}の{橋|はし}です。", _map_svg(_jr() + _p("M20 36H80M20 64H80", _GRAY, 3) + _dots([(32, 32), (68, 32), (32, 68), (68, 68)], _GRAY, 4))),
+    ("rail_tunnel", "rail", "トンネル（{鉄道|てつどう}）", "てつどうの、とんねる", "{線路|せんろ}が、{山|やま}などの{中|なか}を{通|とお}るところです。{中|なか}は{黄土色|おうどいろ}の{点線|てんせん}です。", _map_svg(_tunnel(50, _jr(), _OCHRE, "9 6"))),
+    ("rail_snow", "rail", "{雪|ゆき}おおい{等|など}（{鉄道|てつどう}）", "てつどうの、ゆきおおい", "{雪|ゆき}や{石|いし}が{落|お}ちてこないように、{線路|せんろ}にかけた{屋根|やね}です。", _map_svg(_jr() + _hatch(50))),
+    ("station_special", "rail", "{駅|えき}（{路面|ろめん}の{鉄道|てつどう}・リフトなど）", "ろめんのてつどうや、りふとなどの、えき", "{路面|ろめん}の{鉄道|てつどう}、リフト、{特殊|とくしゅ}{鉄道|てつどう}の{駅|えき}です。", _map_svg(_h((40, 60)) + _h((50,), width=4) + _box(h=13))),
+    ("station_subway", "rail", "{駅|えき}（{地下鉄|ちかてつ}）", "ちかてつの、えき", "{地下鉄|ちかてつ}の{駅|えき}です。{黄土色|おうどいろ}の{点線|てんせん}の{四角|しかく}です。", _map_svg(_p("M4 50H34M66 50H96", _OCHRE, 6, 'stroke-dasharray="11 6"') + _box(color=_OCHRE, dash="8 4"))),
+    ("river_1", "river", "1{条|じょう}{河川|かせん}", "いちじょうかせん", "{細|ほそ}い{川|かわ}です。1{本|ほん}の{青|あお}い{線|せん}でかきます。", _map_svg('<path d="M66 50Q72 24 96 20V84H68Q60 66 66 50Z" fill="#bccbe8"/>' + _p("M4 26Q20 24 24 38Q38 46 66 50Q60 66 68 84M66 50Q72 24 96 20", _BLUE, 4))),
+    ("river_2", "river", "2{条|じょう}{河川|かせん}・{湖沼|こしょう}", "にじょうかせん、こしょう", "{広|ひろ}い{川|かわ}や、{湖|みずうみ}、{沼|ぬま}です。{岸|きし}を{線|せん}でかき、{中|なか}を{水色|みずいろ}にぬります。", _map_svg('<path d="M4 18Q22 16 24 36Q40 42 48 62V78Q26 66 12 40Q2 30 4 18Z" fill="#bccbe8"/><path d="M66 16H78V36Q94 40 92 52H98V62H92Q86 80 70 76Q50 70 56 50Q58 40 66 38Z" fill="#bccbe8"/>' + _p("M4 18Q22 16 24 36Q40 42 48 62M4 18Q2 30 12 40Q26 66 48 78M66 16V38Q58 40 56 50Q50 70 70 76Q86 80 92 62H98M78 16V36Q94 40 92 52H98", _BLUE, 3))),
+    ("water_under", "river", "{地下|ちか}の{水路|すいろ}", "ちかのすいろ", "{地面|じめん}の{下|した}を{通|とお}る{水|みず}の{道|みち}です。{地下|ちか}は{点線|てんせん}でかきます。", _map_svg(_p("M4 50H26M74 50H96", _BLUE, 4) + _p("M28 40Q36 50 28 60M72 40Q64 50 72 60", _GRAY, 3) + _p("M37 50H63", _BLUE, 4, 'stroke-dasharray="7 4"'))),
+    ("water_bridge", "river", "{空間|くうかん}の{水路|すいろ}", "くうかんのすいろ", "{橋|はし}の{上|うえ}などを{通|とお}る{水|みず}の{道|みち}です。", _map_svg(_h((50,), _BLUE, 4) + '<rect x="24" y="44" width="52" height="12" fill="#fff" stroke="#808080" stroke-width="3"/>')),
+    ("river_dry", "river", "かれ{川|かわ}", "かれがわ", "いつもは{水|みず}が{流|なが}れていない{川|かわ}です。{点々|てんてん}でかきます。", _map_svg('<rect x="4" y="38" width="92" height="24" fill="#bccbe8"/>' + _h((38, 62), _BLUE, 3) + '<rect x="28" y="30" width="44" height="40" fill="#fff"/>' + _dots([(31 + c * 6 + (r % 2) * 3, 33 + r * 7) for r in range(6) for c in range(7)], "#c8743c", 1.8))),
+    ("coast", "river", "{海岸線|かいがんせん}", "かいがんせん", "{海|うみ}と{陸|りく}の{境目|さかいめ}の{線|せん}です。", _map_svg('<path d="M6 42L36 18Q44 34 56 32Q74 24 96 28V84H10Q22 60 6 42Z" fill="#bccbe8"/>' + _p("M10 84Q22 60 6 42M36 18Q44 34 56 32Q74 24 96 28", _BLUE, 4))),
+    ("flow", "river", "{流水|りゅうすい}{方向|ほうこう}", "りゅうすいほうこう", "{川|かわ}の{水|みず}が{流|なが}れる{向|む}きです。{矢印|やじるし}でかきます。", _map_svg('<path d="M56 10H82Q90 36 62 90H22Q58 50 56 10Z" fill="#bccbe8"/>' + _p("M56 10Q58 50 22 90M82 10Q90 36 62 90", _BLUE, 3) + _p("M70 28Q68 50 54 70", _GRAY, 5) + '<path d="M44 82L48 60L64 70Z" fill="#808080"/>')),
+    ("ferry", "river", "{水上|すいじょう}・{海上|かいじょう}{交通|こうつう}", "すいじょう、かいじょうこうつう", "{船|ふね}が{通|とお}る{道|みち}です。{船|ふね}の{形|かたち}と{点線|てんせん}でかきます。", _map_svg('<rect x="4" y="14" width="92" height="72" fill="#bccbe8"/>' + _p("M30 50H94", _GRAY, 4, 'stroke-dasharray="10 7"') + '<path d="M8 43H22L30 50L22 57H8Z" fill="#fff" stroke="#808080" stroke-width="3"/>')),
+    ("normal_building", "building", "{普通|ふつう}{建物|たてもの}", "ふつうたてもの", "{家|いえ}など、ふつうの{建物|たてもの}です。", _map_svg(_BUILD.format(fill="#fbdcb9", extra=""))),
+    ("solid_building", "building", "{堅|けん}ろう{建物|たてもの}", "けんろうたてもの", "3{階|かい}{以上|いじょう}で60メートルより{低|ひく}い、{木造|もくぞう}ではないじょうぶな{建物|たてもの}です。", _map_svg(_BUILD.format(fill="#fff", extra="") + _CLIP)),
+    ("tall_building", "building", "{高層|こうそう}{建物|たてもの}", "こうそうたてもの", "{高|たか}さが60メートル{以上|いじょう}の{高|たか}い{建物|たてもの}です。", _map_svg(_BUILD.format(fill="#fff", extra="") + _CLIP + _CLIP2)),
+    ("open_building", "building", "{無壁舎|むへきしゃ}", "むへきしゃ", "{横|よこ}のかべがない{建物|たてもの}です。{温室|おんしつ}や{市場|いちば}などです。", _map_svg(_BUILD.format(fill="#fff", extra='stroke-dasharray="9 5"') + _CLIP)),
+    ("point", "building", "{指示点|しじてん}", "しじてん", "{決|き}まった{記号|きごう}がないものの{場所|ばしょ}を{示|しめ}す{点|てん}です。{横|よこ}に{名前|なまえ}を{書|か}きます。", _map_svg(_dots([(50, 50)], "#231815", 8))),
+    ("tank", "structure", "タンク", "たんく", "ガスや{石油|せきゆ}などをためておく、{大|おお}きな{入|い}れ{物|もの}です。", _map_svg('<circle cx="50" cy="50" r="34" fill="#fff" stroke="#e8834f" stroke-width="3" stroke-dasharray="12 5"/><g stroke="#e8834f" stroke-width="3"><path d="M30 24L76 70M20 34L66 80M44 18L82 56M17 52L48 83"/></g>')),
+    ("mine_mouth", "structure", "{坑口|こうぐち}", "こうぐち", "{地面|じめん}の{下|した}へ{入|はい}る、{穴|あな}の{入|い}り{口|ぐち}です。", _map_svg(_p("M20 64Q50 22 80 64", _GRAY, 7))),
+    ("gate", "structure", "{水門|すいもん}", "すいもん", "{開|あ}けたり{閉|し}めたりして、{水|みず}の{流|なが}れや{量|りょう}を{調整|ちょうせい}する{門|もん}です。", _map_svg(_h((50,), x0=14, x1=86) + _dots([(14, 50), (86, 50)], _GRAY, 9))),
+    ("breakwater", "structure", "{防波堤|ぼうはてい}{等|など}", "ぼうはていなど", "{港|みなと}を{大|おお}きな{波|なみ}から{守|まも}るかべです。", _map_svg('<rect x="4" y="12" width="92" height="76" fill="#bccbe8"/><path d="M4 12H34L20 34L4 62Z" fill="#fff"/>' + _p("M34 12L20 34L4 62", _BLUE, 3) + _p("M20 34L56 70L86 34", _GRAY, 14) + _p("M20 34L56 70L86 34", "#fff", 9))),
+    ("dam", "structure", "ダム", "だむ", "{川|かわ}の{水|みず}をせき{止|と}めて、ためておくところです。", _map_svg('<path d="M4 50Q24 50 40 24H66V76H40Q24 50 4 50Z" fill="#bccbe8"/>' + _p("M4 50Q24 50 40 24H66M4 50Q24 50 40 76H66", _BLUE, 3) + '<rect x="68" y="20" width="16" height="60" fill="#d8d8d8" stroke="#808080" stroke-width="3"/>' + _dots([(66, y) for y in range(26, 80, 9)], _GRAY, 3))),
+    ("weir", "structure", "せき", "せき", "{川|かわ}の{水|みず}を{取|と}り{入|い}れるためなどに、{水|みず}をせき{止|と}めるものです。", _map_svg(_h((58,), width=5) + _h((42,), width=5, dash="14 6"))),
+    ("groyne", "structure", "{水制|すいせい}", "すいせい", "{水|みず}の{勢|いきお}いを{弱|よわ}めて、{岸|きし}がけずられるのを{防|ふせ}ぐものです。", _map_svg(_dots([(18 + c * 13, 34 + r * 15) for r in range(3) for c in range(6)], _GRAY, 4.5))),
+    ("powerline", "structure", "{送電線|そうでんせん}", "そうでんせん", "{発電所|はつでんしょ}でつくった{電気|でんき}を{送|おく}る{線|せん}です。", _map_svg(_h((50,), width=4) + _dots([(x, y) for x in (16, 50, 84) for y in (38, 62)], _GRAY, 4))),
+    ("area_border", "border", "{特定|とくてい}{地区界|ちくかい}", "とくていちくかい", "{公園|こうえん}、{牧場|ぼくじょう}、{飛行場|ひこうじょう}などの{広|ひろ}さを{表|あらわ}す{線|せん}です。", _map_svg(_h((50,), "#999", 4, "15 7"))),
+    ("contour", "land", "{主|しゅ}{曲線|きょくせん}（{等高線|とうこうせん}）", "しゅきょくせん。とうこうせん", "{高|たか}さが{同|おな}じところを{結|むす}んだ{線|せん}です。10メートルごとにかきます。", _map_svg(_p(_RINGS, _OCHRE, 3))),
+    ("contour_bold", "land", "{計|けい}{曲線|きょくせん}（{等高線|とうこうせん}）", "けいきょくせん。とうこうせん", "50メートルごとにかく、{太|ふと}い{等高線|とうこうせん}です。", _map_svg(_p(_LOOP, _OCHRE, 7))),
+    ("contour_dash", "land", "{補助|ほじょ}{曲線|きょくせん}（{等高線|とうこうせん}）", "ほじょきょくせん。とうこうせん", "ふつうの{等高線|とうこうせん}だけでは{形|かたち}が{分|わ}かりにくいところにかく、{点線|てんせん}です。", _map_svg(_p("M10 50Q14 28 50 28Q88 28 90 50Q86 72 50 72Q14 72 10 50Z", _OCHRE, 3, 'stroke-dasharray="11 6"'))),
+    ("hollow_big", "land", "おう{地|ち}（{大|だい}）", "おうち、だい", "まわりより{低|ひく}い、{大|おお}きなくぼ{地|ち}です。{内側|うちがわ}に{短|みじか}い{線|せん}をかきます。", _map_svg(_p("M8 50Q12 20 50 20Q88 20 92 50Q88 80 50 80Q12 80 8 50Z", _OCHRE, 3) + _p("M50 20V30M50 80V70M8 50H18M92 50H82M21 30L28 37M79 30L72 37M21 70L28 63M79 70L72 63", _OCHRE, 3))),
+    ("hollow_small", "land", "おう{地|ち}（{小|しょう}）", "おうち、しょう", "まわりより{低|ひく}い、{小|ちい}さなくぼ{地|ち}です。{矢印|やじるし}で{示|しめ}します。", _map_svg(_p("M18 48Q22 30 50 30Q78 32 78 50Q74 66 48 66Q18 66 18 48Z", _OCHRE, 3) + _p("M92 12L56 46", _OCHRE, 5) + '<path d="M46 56L52 38L66 50Z" fill="#c0943a"/>')),
+    ("gully", "land", "{雨裂|うれつ}", "うれつ", "{雨|あめ}の{水|みず}で{地面|じめん}がけずられてできた、みぞです。", _map_svg(_p("M6 34Q30 10 48 34T94 34M6 54Q30 30 48 54T94 54M6 74Q30 50 48 74T94 74", _OCHRE, 3) + _p("M54 22L44 84", _OCHRE, 6))),
+    ("rock_cliff", "land", "{岩|いわ}がけ", "いわがけ", "{岩|いわ}でできたがけです。", _map_svg(_cliff(_OCHRE))),
+    ("rock_big", "land", "{岩|いわ}（{大|だい}）", "いわ、だい", "{大|おお}きな{岩|いわ}です。", _map_svg(f'<g fill="none" stroke="{_OCHRE}" stroke-width="3">{_ROCK}<path d="M34 46q6 6 12 0M54 42q6 6 12 0M42 60q6 6 12 0"/></g>')),
+    ("rock_small", "land", "{岩|いわ}（{小|しょう}）", "いわ、しょう", "{小|ちい}さな{岩|いわ}です。", _map_svg(_p("M18 26Q28 18 42 28L38 40H22ZM60 32Q72 22 84 32Q80 46 66 42ZM24 66Q34 56 46 66Q40 76 26 74ZM60 64Q72 56 82 66Q76 78 62 74Z", _OCHRE, 4))),
+    ("gravel", "land", "{砂|すな}れき{地|ち}", "されきち", "{砂|すな}や{小石|こいし}が{広|ひろ}がっているところです。", _map_svg(_scatter(_OCHRE))),
+    ("wetland", "land", "{湿地|しっち}", "しっち", "{水|みず}を{多|おお}くふくんだ、じめじめした{土地|とち}です。", _map_svg(_p("M20 20H54M62 20H80M8 30H38M46 30H86M16 40H60M68 40H94M6 50H40M50 50H90M18 60H66M74 60H92M8 70H46M54 70H84M24 80H72", _BLUE, 3))),
+    ("snow", "land", "{万年雪|まんねんゆき}", "まんねんゆき", "{夏|なつ}になってもとけずに{残|のこ}る{雪|ゆき}です。", _map_svg(_scatter(_BLUE))),
+    ("waterfall", "land", "{滝|たき}", "たき", "{川|かわ}の{水|みず}が、{高|たか}いところから{落|お}ちるところです。", _map_svg('<path d="M54 6L94 28L46 94L6 72Z" fill="#bccbe8"/>' + _p("M54 6L6 72M94 28L46 94", _BLUE, 3) + _p("M40 26L80 48", _GRAY, 7) + _dots([(36, 40), (47, 46), (58, 52), (69, 58), (32, 50), (43, 56), (54, 62)], _GRAY, 4))),
+    ("earth_cliff", "land", "{土|つち}がけ", "つちがけ", "{土|つち}でできたがけです。{地面|じめん}をけずったところと、{土|つち}をもったところがあります。", _map_svg(_h((40,), _OCHRE, 4) + "".join(_p(f"M{x} 40V58", _OCHRE, 3) for x in range(6, 98, 11)))),
+    ("depth_line", "depth", "{等深線|とうしんせん}（{主|しゅ}{曲線|きょくせん}）", "とうしんせん。しゅきょくせん", "{水|みず}の{深|ふか}さが{同|おな}じところを{結|むす}んだ{線|せん}です。", _map_svg(_p(_RINGS, _BLUE, 3))),
+    ("depth_bold", "depth", "{等深線|とうしんせん}（{計|けい}{曲線|きょくせん}）", "とうしんせん。けいきょくせん", "{水|みず}の{深|ふか}さを{読|よ}みやすくするための、{太|ふと}い{線|せん}です。", _map_svg(_p(_LOOP, _BLUE, 7))),
+    ("depth_dash", "depth", "{等深線|とうしんせん}（{補助|ほじょ}{曲線|きょくせん}）", "とうしんせん。ほじょきょくせん", "ふつうの{線|せん}だけでは{形|かたち}が{分|わ}かりにくいところにかく、{点線|てんせん}です。", _map_svg(_p("M10 50Q14 28 50 28Q88 28 90 50Q86 72 50 72Q14 72 10 50Z", _BLUE, 3, 'stroke-dasharray="11 6"'))),
+    ("depth_hollow", "depth", "おう{地|ち}（{水|みず}の{底|そこ}）", "みずのそこの、おうち", "{水|みず}の{底|そこ}にある、まわりより{深|ふか}いくぼ{地|ち}です。", _map_svg(_p("M18 48Q22 30 50 30Q78 32 78 50Q74 66 48 66Q18 66 18 48Z", _BLUE, 3) + _p("M92 12L56 46", _BLUE, 5) + '<path d="M46 56L52 38L66 50Z" fill="#2f66b3"/>')),
+    ("depth_cliff_big", "depth", "{湖底|こてい}{急斜面|きゅうしゃめん}（{大|だい}）", "こていきゅうしゃめん、だい", "{湖|みずうみ}の{底|そこ}にある、{大|おお}きくて{急|きゅう}な{坂|さか}です。", _map_svg(_cliff(_BLUE))),
+    ("depth_cliff_small", "depth", "{湖底|こてい}{急斜面|きゅうしゃめん}（{小|しょう}）", "こていきゅうしゃめん、しょう", "{湖|みずうみ}の{底|そこ}にある、{小|ちい}さくて{急|きゅう}な{坂|さか}です。", _map_svg(_h((40,), _BLUE, 4) + "".join(_p(f"M{x} 40V58", _BLUE, 3) for x in range(6, 98, 11)))),
+    ("tideland", "depth", "{干潟|ひがた}", "ひがた", "{潮|しお}が{引|ひ}くと{出|で}てきて、{満|み}ちると{海|うみ}にかくれる、{砂|すな}やどろの{土地|とち}です。", _map_svg('<path d="M4 46Q42 46 44 12H56Q58 46 96 46V88H4Z" fill="#bccbe8"/>' + _p("M4 46Q42 46 44 12M56 12Q58 46 96 46", _BLUE, 3) + _p("M4 62Q34 62 44 48M56 48Q66 62 96 62", _BLUE, 3, 'stroke-dasharray="8 5"') + _dots([(10, 54), (18, 53), (26, 54), (34, 52), (66, 52), (74, 54), (82, 53), (90, 54)], "#c8743c", 2))),
+    ("tide_rock", "depth", "{隠顕岩|いんけんがん}", "いんけんがん", "{潮|しお}が{引|ひ}くと{見|み}えて、{満|み}ちると{水|みず}にかくれる{岩|いわ}です。", _map_svg(f'<rect x="2" y="12" width="96" height="76" fill="#bccbe8"/><g fill="none" stroke="{_OCHRE}" stroke-width="4" stroke-dasharray="12 4">{_ROCK}</g>')),
+    ("border_pref", "border", "{都府県界|とふけんかい}", "とふけんかい", "{都府県|とふけん}と{都府県|とふけん}の{境|さかい}の{線|せん}です。", _map_svg(_dots([(10, 50), (90, 50)], _GRAY, 6) + _p("M32 50H68", _GRAY, 8) + _p("M22 38L32 50L22 62M78 38L68 50L78 62", _GRAY, 4))),
+    ("border_hokkaido", "border", "{北海道|ほっかいどう}の{振興局界|しんこうきょくかい}", "ほっかいどうの、しんこうきょくかい", "{北海道|ほっかいどう}を{分|わ}けた、{振興局|しんこうきょく}と{振興局|しんこうきょく}の{境|さかい}の{線|せん}です。", _map_svg(_p("M4 50H34M78 50H96", _GRAY, 8) + _dots([(45, 50), (56, 50), (67, 50)], _GRAY, 5))),
+    ("border_city", "border", "{市区|しく}{町村界|ちょうそんかい}", "しくちょうそんかい", "{市|し}や{区|く}、{町|まち}、{村|むら}の{境|さかい}の{線|せん}です。", _map_svg(_p("M4 50H36M70 50H96", _GRAY, 5) + _dots([(47, 50), (59, 50)], _GRAY, 5))),
+    ("border_island", "border", "{所属界|しょぞくかい}", "しょぞくかい", "{海|うみ}や{湖|みずうみ}にある{島|しま}が、どこのものかを{示|しめ}す{線|せん}です。", _map_svg(_p("M4 50H28M72 50H96", _GRAY, 6) + _dots([(40, 50)], _GRAY, 5))),
+    ("height_point", "number", "{標高点|ひょうこうてん}", "ひょうこうてん", "{点|てん}があるところの{高|たか}さを、メートルで{書|か}いたものです。", _map_svg(_dots([(12, 38), (24, 68)], "#231815", 4) + _t("124.7", 56, 47, 27) + _t("125", 56, 77, 27))),
+    ("water_height", "number", "{水面|すいめん}{標高|ひょうこう}", "すいめんひょうこう", "{湖|みずうみ}などの{水面|すいめん}の{高|たか}さを{書|か}いたものです。", _map_svg(_p("M4 50H18M82 50H96", "#231815", 4) + _t("125", 50, 61, 32))),
+    ("water_depth", "number", "{水深|すいしん}", "すいしん", "{点|てん}があるところの{水|みず}の{深|ふか}さを{書|か}いたものです。", _map_svg(_dots([(20, 56)], "#1230e0", 5) + _t("27", 60, 65, 42, "#1230e0"))),
 )}
 
 
@@ -6219,9 +6516,13 @@ button.challenge small{display:block;color:var(--muted);font-weight:500;font-siz
 .symbol-list-note{margin:0 0 8px;font-size:.9rem;line-height:2}
 .symbol-list-actions{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}
 #symbol-list h3{margin:12px 0 6px;font-size:1rem;line-height:2}
+#symbol-list h3 small{display:block;color:var(--muted);font-weight:500;font-size:.8rem}
+#symbol-list details{margin:6px 0;border:1px solid var(--edge);border-radius:12px;background:var(--panel);padding:0 8px}
+#symbol-list summary{min-height:48px;padding:8px 4px;font-weight:700;line-height:2;cursor:pointer}
+#symbol-list details[open]{padding-bottom:10px}
 #symbol-list rt{font-size:.55em}
 .symbol-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));grid-auto-flow:dense;gap:8px}
-.symbol-grid button{display:grid;justify-items:center;align-content:space-between;gap:4px;min-width:0;padding:8px 2px;background:#fffef5;color:var(--ink);border-color:var(--edge);font-size:.88rem;line-height:1.9;white-space:nowrap}
+.symbol-grid button{display:grid;justify-items:center;align-content:space-between;gap:4px;min-width:0;padding:8px 2px;background:#fffef5;color:var(--ink);border-color:var(--edge);font-size:.88rem;line-height:1.9;overflow-wrap:anywhere;text-wrap:balance}
 .symbol-grid button svg{display:block;width:58px;height:58px}
 .symbol-grid button[aria-expanded=true]{background:#fff1d6;border-color:#8a5b19}
 .symbol-detail{grid-column:1/-1;display:flex;align-items:center;gap:12px;padding:10px;background:#fffef5;border:2px solid #8a5b19;border-radius:12px}
@@ -6248,6 +6549,7 @@ button.challenge small{display:block;color:var(--muted);font-weight:500;font-siz
 #region-test-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0;padding:0;list-style:none}
 #region-test-choices li{display:grid;place-items:center;min-height:42px;min-width:0;padding:4px 2px;text-align:center;
  background:var(--panel);border:1px solid var(--edge);border-radius:11px;font-weight:700;white-space:nowrap}
+#emblem-test-figure.symbols + #region-test-map-frame + div #region-test-choices li{white-space:normal;line-height:1.9;overflow-wrap:anywhere;text-wrap:balance}
 #region-test-choices .region-correct{background:#dcefdf;border-color:#317951;color:#155238}
 #region-test-choices .region-incorrect{background:#fce7df;border-color:#a9442e;color:#812f1e}
 #region-test-voice p{margin:5px 0;color:var(--muted);font-size:.85rem}
@@ -6932,21 +7234,23 @@ const REGION_TEST_PROMPT = "色がついたのは、どの地方？";
 const EMBLEM_TEST_PROMPT = "このマークは、どこの都道府県のマーク？";
 let regionPromptHtml = null;
 function emblemTest() { return regionTest?.kind === "emblems"; }
-// 地図記号名人（kind="symbols"）。身近な記号（step 1）が全部正解になると、step 2 の記号も出る。
+// 地図記号名人（kind="symbols"）。今の段階（step）の記号が全部正解になると、次の段階の記号も出る。
 const SYMBOL_TEST_PROMPT = "この{地図|ちず}{記号|きごう}は、{何|なに}を{表|あらわ}す？";
 function symbolTest() { return regionTest?.kind === "symbols"; }
 function markPlain(text) { return String(text).replace(/\{([^|{}]+)\|[^{}]+\}/g, "$1"); }
 function markRuby(text) { return String(text).replace(/\{([^|{}]+)\|([^{}]+)\}/g, "<ruby>$1<rt>$2</rt></ruby>"); }
 function symbolPool() {
-  const results = load("symbol-results") || {}, keys = Object.keys(args.symbols), first = keys.filter(key => args.symbols[key].step === 1);
-  return first.every(key => results[key]?.last === true) ? keys : first;
+  const results = load("symbol-results") || {}, keys = Object.keys(args.symbols);
+  let step = 1;
+  while (keys.some(key => args.symbols[key].step > step) && keys.every(key => args.symbols[key].step > step || results[key]?.last === true)) step++;
+  return keys.filter(key => args.symbols[key].step <= step);
 }
 // 地図記号の一覧。チャレンジの前に見て、押した記号の絵と説明を読み上げる。
 let symbolListKey = null;
 function readSymbolListItem() {
   if (stage !== "symbol-list" || !symbolListKey) return;
-  const item = args.symbols[symbolListKey];
-  speakText(markPlain(item.name).replace(/（.*/u, "") + "。" + markPlain(item.origin));
+  const extra = args.symbol_extras[symbolListKey], item = extra || args.symbols[symbolListKey];
+  speakText((extra ? item.reading : markPlain(item.name).replace(/（.*/u, "")) + "。" + markPlain(item.origin));
 }
 function toggleSymbolDetail(key, button) {
   cancelSpeech();
@@ -6956,21 +7260,19 @@ function toggleSymbolDetail(key, button) {
   if (!symbolListKey) return;
   const detail = document.createElement("div");
   detail.className = "symbol-detail";
-  detail.innerHTML = args.symbols[key].picture + "<p>" + markRuby(args.symbols[key].origin) + "</p>";
+  const item = args.symbols[key] || args.symbol_extras[key];
+  detail.innerHTML = (item.picture || item.svg) + "<p>" + markRuby(item.origin) + "</p>";
   button.setAttribute("aria-expanded", "true");
   button.after(detail);
   readSymbolListItem();
 }
 function showSymbolList() {
   symbolListKey = null;
-  const all = symbolPool().length === Object.keys(args.symbols).length;
-  const groups = [[1, "{身近|みぢか}な{記号|きごう}"], [2, all ? "{次|つぎ}の{記号|きごう}" :
-    "{次|つぎ}の{記号|きごう}（{身近|みぢか}な{記号|きごう}が{全部|ぜんぶ}できたら、チャレンジに{出|で}るよ）"]];
-  $("symbol-list-groups").replaceChildren(...groups.flatMap(([step, title]) => {
-    const heading = document.createElement("h3"), grid = document.createElement("div");
-    heading.innerHTML = markRuby(title);
-    grid.className = "symbol-grid";
-    grid.append(...Object.entries(args.symbols).filter(([, item]) => item.step === step).map(([key, item]) => {
+  const open = Math.max(...symbolPool().map(key => args.symbols[key].step));
+  const grid = entries => {
+    const box = document.createElement("div");
+    box.className = "symbol-grid";
+    box.append(...entries.map(([key, item]) => {
       const button = document.createElement("button");
       button.type = "button";
       button.setAttribute("aria-expanded", "false");
@@ -6978,8 +7280,24 @@ function showSymbolList() {
       button.onclick = () => toggleSymbolDetail(key, button);
       return button;
     }));
-    return [heading, grid];
-  }));
+    return box;
+  };
+  const steps = ["{身近|みぢか}な{記号|きごう}", "{次|つぎ}の{記号|きごう}", "もっと{知|し}りたい{記号|きごう}", "{少|すこ}しむずかしい{記号|きごう}"].flatMap((title, index) => {
+    const heading = document.createElement("h3");
+    heading.innerHTML = markRuby(title) + (index + 1 > open ? "<small>🔒 " + markRuby("{前|まえ}の{記号|きごう}が{全部|ぜんぶ}できたら、チャレンジに{出|で}るよ") + "</small>" : "");
+    return [heading, grid(Object.entries(args.symbols).filter(([, item]) => item.step === index + 1))];
+  });
+  // 線や面で表す記号など。数が多いので、なかまの名前を押すと開く。
+  const more = document.createElement("h3");
+  more.innerHTML = markRuby("ほかの{記号|きごう}") + "<small>" + markRuby("{見|み}るだけだよ。チャレンジには{出|で}ないよ") + "</small>";
+  const groups = args.symbol_groups.map(([group, title]) => {
+    const entries = Object.entries(args.symbol_extras).filter(([, item]) => item.group === group);
+    const box = document.createElement("details"), label = document.createElement("summary");
+    label.innerHTML = markRuby(title) + `（${entries.length}）`;
+    box.append(label, grid(entries));
+    return box;
+  });
+  $("symbol-list-groups").replaceChildren(...steps, more, ...groups);
   display("symbol-list");
   $("symbol-list-title").focus({preventScroll:true});
   $("symbol-list").scrollIntoView({block:"start"});
@@ -10211,7 +10529,7 @@ def static_component_args():
         legacy_menus=list(THREE_QUESTION_MENUS.values()), legacy_quiz_skills=list(THREE_QUESTION_SKILLS),
         region_test_menu=REGION_TEST_MENU, region_test_version=REGION_TEST_VERSION,
         emblem_test_menu=EMBLEM_TEST_MENU, emblem_test_version=EMBLEM_TEST_VERSION, emblem_test_count=EMBLEM_TEST_COUNT,
-        symbols=symbol_component_data(), symbol_test_menu=SYMBOL_TEST_MENU, symbol_test_version=SYMBOL_TEST_VERSION,
+        symbols=symbol_component_data(), symbol_extras=SYMBOL_EXTRAS, symbol_groups=[list(group) for group in SYMBOL_GROUPS], symbol_test_menu=SYMBOL_TEST_MENU, symbol_test_version=SYMBOL_TEST_VERSION,
         symbol_test_count=SYMBOL_TEST_COUNT)
 
 
